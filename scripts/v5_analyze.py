@@ -155,12 +155,17 @@ def s26(setname):
     meta["basis_name"] = meta["basis"].str.split("|").str[0]
     mcols = ["domain", "loop", "basis_name", "cfg", "n_rows", "n_worlds", "n_states", "points", "grad_sec", "cpu_sec", "num_rank_1e-3",
              "num_rank_1e-6", "k_e90", "k_free", "energy_r16", "energy_r48", "energy_r64"]
-    mm = meta[mcols].rename(columns={"basis_name": "basis", "loop": "tgt"})
+    # 5-point families are listed under both W and G names (G == W): drop the exact duplicates before any cost sum
+    mm = meta[mcols].rename(columns={"basis_name": "basis", "loop": "tgt"}).drop_duplicates()
     # ---- basis_ablation.csv: everything, per pair and pairs pooled
     T = pd.concat([summarize(Wp, keys).assign(pair=lambda x: x.src.astype(str) + "->" + x.tgt.astype(str)),
                    summarize(Wa, [k for k in keys if k not in ("src", "tgt")]).assign(pair="both")], ignore_index=True)
     gk2 = gk.copy()
     gk2["pair"] = gk2.src.astype(str) + "->" + gk2.tgt.astype(str)
+    gkb = gk.groupby(["domain", "basis", "cfg", "rank"], observed=True)[["frac_s_in", "frac_t_in", "cos_sin_tin"]].mean().reset_index().assign(pair="both")
+    gk2 = pd.concat([gk2, gkb])
+    gk2 = pd.concat([gk2, gk2.groupby(["basis", "cfg", "rank", "pair"], observed=True)[["frac_s_in", "frac_t_in", "cos_sin_tin"]].mean().reset_index()
+                     .assign(domain="pooled")])
     T = T.merge(gk2.drop(columns=["src", "tgt"]).rename(columns={"domain": "scope"}), on=["scope", "basis", "cfg", "rank", "pair"], how="left")
     T.to_csv(O / "basis_ablation.csv", index=False)
     # ---- contrasts
@@ -214,6 +219,31 @@ def s26(setname):
 RANK_ORDER = ["4", "8", "12", "16", "24", "32", "48", "64", "96", "128"]
 
 
+def s26posthoc(setname):
+    """POST HOC (not in the frozen plan): the rank-48 equivalences of B6 with B3 / B7c / B8 could be a ceiling effect.
+    Paired world contrasts at low ranks from the saved world means; reported as exploratory, no decision depends on them."""
+    O = outdir(setname)
+    p = O / "s26_world_means.parquet"
+    if not p.exists():
+        return
+    Wp = pd.read_parquet(p)
+    keys = ["basis", "cfg", "rank", "input", "cond"]
+    Wa = Wp.groupby(keys + ["domain", "world"], observed=True)[["success", "succ_elig", "margin_change"]].mean().reset_index()
+    rows = []
+    comps = [(("B3_mid", "W"), ("B6_path", "W")), (("B6_path", "W"), ("B7c_covpath", "W")), (("B6_path", "W"), ("B8_wrongpath", "W")),
+             (("B3_mid", "G"), ("B5_interior", "G")), (("B3_mid", "W"), ("B8_wrongpath", "W")), (("B6_path", "W"), ("B1_clean", "G"))]
+    for r in ["4", "8", "12", "16", "24", "32", "48"]:
+        for (a, ca), (b, cb) in comps:
+            sa = {"basis": a, "cfg": ca, "rank": r, "cond": "F3", "input": "s"}
+            sb = {"basis": b, "cfg": cb, "rank": r, "cond": "F3", "input": "s"}
+            rows += [dict(x, rank=r, cond="F3", exp="posthoc_low_rank") for x in contrast(Wa, sa, sb, f"{a}|{ca} - {b}|{cb}")]
+    C = pd.DataFrame(rows)
+    C["note"] = "post hoc, not preregistered; exploratory"
+    C.to_csv(O / "s26_posthoc_lowrank.csv", index=False)
+    P = C[C.scope == "pooled"].assign(v=lambda d: d.apply(lambda r: f"{100*r['diff']:+.1f} [{100*r.lo:+.1f}, {100*r.hi:+.1f}]", axis=1))
+    print(P.pivot_table(index="contrast", columns="rank", values="v", aggfunc="first")[["4", "8", "12", "16", "24", "48"]].to_string())
+
+
 def fig_s26(setname, T, mm, F):
     setup()
     sel = [("B6_path", "W"), ("B1_clean", "G"), ("B3_mid", "G"), ("B2_end", "G"), ("B7c_covpath", "W"), ("B10_deltapca", "G"),
@@ -242,29 +272,50 @@ def fig_s26(setname, T, mm, F):
                 ax.set_ylabel(ylab)
             if ri == 1:
                 ax.set_xlabel("basis rank")
-    axes[0, 0].legend(frameon=False, fontsize=6, loc="lower right")
+    h, lab = axes[0, 0].get_legend_handles_labels()
     fig.suptitle("Stage 26 — keep-only (F3) and remove (F4) by basis and rank; band = 95% world-bootstrap CI", x=0.01, ha="left", fontsize=9)
-    fig.tight_layout()
+    fig.tight_layout(rect=(0, 0.06, 1, 1))
+    fig.legend(h, lab, loc="lower center", ncol=8, frameon=False, fontsize=6.5)
     save(fig, F / "basis_rank_curves")
     # cost-accuracy: x = gradient states (summed over loops) ; y = F3(s) rank 48 pooled
-    fig, axes = plt.subplots(1, 2, figsize=(9, 3.6))
-    for ai, cond in enumerate(["F3", "F6"]):
-        ax = axes[ai]
-        sub = T[(T.cond == cond) & (T.input == "s") & (T["rank"] == "48") & (T.scope == "pooled") & (T.pair == "both")]
-        cost = mm.groupby(["basis", "cfg"])["n_states"].sum().reset_index()
-        sub = sub.merge(cost, on=["basis", "cfg"], how="left")
-        for k, r in sub.iterrows():
-            fam = r.basis
-            c = cols.get(fam, CONTROL)
-            x = max(r.n_states, 1)
-            ax.plot([x, x], [100 * r.lo, 100 * r.hi], color=c, lw=1.2)
-            ax.plot(x, 100 * r["mean"], "o", color=c, ms=4.5, mec="white", mew=0.6)
-            ax.annotate(f"{fam.split('_')[0]}|{r.cfg}", (x, 100 * r["mean"]), fontsize=5.5, color=INK2, xytext=(3, 2),
-                        textcoords="offset points")
-        ax.set_xscale("log")
-        ax.set_xlabel("gradient states used to build the basis (0 → plotted at 1: no gradients)")
-        ax.set_ylabel(f"{cond}(s) success, rank 48 (%)")
-        ax.set_title(f"{cond}: success vs gradient cost (weekday+month pooled)", loc="left")
+    sub = T[(T.input == "s") & (T["rank"] == "48") & (T.scope == "pooled") & (T.pair == "both") & T.cond.isin(["F3", "F6"])]
+    cost = mm.groupby(["basis", "cfg"])["n_states"].sum().reset_index()
+    sub = sub.merge(cost, on=["basis", "cfg"], how="left")
+    sub["row"] = sub.basis + " |" + sub.cfg
+    order = sub[sub.cond == "F3"].sort_values("mean").row.tolist()
+    ypos = {r: k for k, r in enumerate(order)}
+    fig, axes = plt.subplots(1, 3, figsize=(11, 0.28 * len(order) + 1.4), sharey=True, gridspec_kw={"width_ratios": [2.2, 1.2, 1.2]})
+    ax = axes[0]
+    for cond, c, mkr in [("F3", SLOTS[0], "o"), ("F6", SLOTS[1], "s")]:
+        x = sub[sub.cond == cond]
+        for _, r in x.iterrows():
+            y = ypos[r.row]
+            ax.plot([100 * r.lo, 100 * r.hi], [y, y], color=c, lw=1.2)
+            ax.plot(100 * r["mean"], y, mkr, color=c, ms=4.5, mec="white", mew=0.6)
+        ax.plot([], [], mkr, color=c, label={"F3": "F3 keep P_R s", "F6": "F6 P_R s rescaled to ‖s‖"}[cond])
+    ax.set_yticks(range(len(order)))
+    ax.set_yticklabels(order, fontsize=7)
+    ax.set_xlabel("success, rank 48 (%)")
+    ax.set_title("success (weekday+month pooled, 95% CI)", loc="left")
+    ax.legend(frameon=False, fontsize=6.5, loc="lower right")
+    ax = axes[1]
+    x = sub[sub.cond == "F3"]
+    for _, r in x.iterrows():
+        y = ypos[r.row]
+        if r.n_states and r.n_states > 0:
+            ax.plot([1, r.n_states], [y, y], color=CONTROL, lw=1)
+            ax.plot(r.n_states, y, "o", color=INK2, ms=4)
+        else:
+            ax.annotate("no gradients", (1.2, y), fontsize=6.5, color=INK2, va="center")
+    ax.set_xscale("log")
+    ax.set_xlim(1, 3e4)
+    ax.set_xlabel("gradient states (both loops, both domains)")
+    ax.set_title("cost", loc="left")
+    ax = axes[2]
+    for _, r in x.iterrows():
+        ax.plot(100 * r.frac_s_in, ypos[r.row], "o", color=INK2, ms=4)
+    ax.set_xlabel("energy of s inside R (%)")
+    ax.set_title("retained energy", loc="left")
     fig.tight_layout()
     save(fig, F / "basis_cost_accuracy")
 
@@ -533,9 +584,12 @@ def fig_s28(S, F):
         ax.plot(100 * x.retained_energy_mean, 100 * x["mean"], marker="o", ms=3.5, color=cols[c], lw=1.6, label=lbl[c])
         for _, r in x.iterrows():
             ax.plot([100 * r.retained_energy_mean] * 2, [100 * r.lo, 100 * r.hi], color=cols[c], lw=1)
-            if r.r in (16, 48, 128):
-                ax.annotate(f"r{r.r}", (100 * r.retained_energy_mean, 100 * r["mean"]), fontsize=6, color=INK2, xytext=(3, -8),
-                            textcoords="offset points")
+            lab_ranks = {"N5": {(8,): (-16, 4), (48,): (-14, 5)}, "N8": {(16,): (5, -9), (48,): (5, -9)},
+                         "N6": {(4,): (5, -3), (48,): (-4, 6)}, "N7": {(16,): (0, -10), (128,): (0, -10)}}[c]
+            for (rr,), off in lab_ranks.items():
+                if r.r == rr:
+                    ax.annotate(f"r{rr}", (100 * r.retained_energy_mean, 100 * r["mean"]), fontsize=6, color=INK2, xytext=off,
+                                textcoords="offset points")
     n4 = S[(S.cond == "N4") & (S.pair == "deploy-pooled") & S.deploy & (S.scope == "pooled")]
     if len(n4):
         ax.axhline(100 * n4["mean"].iloc[0], color=INK2, ls="--", lw=1, label="N4 S3 transplant (100 % energy)")
@@ -543,7 +597,7 @@ def fig_s28(S, F):
     ax.set_xlabel("retained energy of the S3 update ‖P x‖²/‖x‖² (%)")
     ax.set_ylabel("success (%), deployment pairs, weekday+month")
     ax.set_title("Stage 28 — non-oracle projected editing: success vs retained energy (rank sweep)", loc="left")
-    ax.legend(frameon=False, fontsize=6.5, loc="lower right")
+    ax.legend(frameon=False, fontsize=6.5, loc="upper left", bbox_to_anchor=(0.0, 0.9))
     fig.tight_layout()
     save(fig, F / "nonoracle_energy_success")
 
@@ -584,6 +638,7 @@ def s29(setname):
     gm["basis_name"] = gm.basis
     S["basis_name"] = np.where(S.basis == "-", "-", S.basis)
     S = S.merge(gm.drop(columns=["basis"]), on=["scope", "src", "tgt", "basis_name"], how="left")
+    S.loc[S["rank"] != "48", ["frac_s_in", "frac_t_in", "cos_sin_tin", "frac_s_Rprime"]] = np.nan   # geometry computed at rank 48 only
     S.to_csv(O / "dense_functional_reference.csv", index=False)
     rows = []
     for (i, j) in [(7, 14), (14, 7), (4, 11), (11, 4)]:
@@ -642,7 +697,8 @@ def fig_s29(setname, S, F):
         if len(x):
             r = x.iloc[0]
             ax.plot(100 * r.frac_s_in, 100 * r["mean"], "s", color=SLOTS[1], ms=6, mec="white", mew=0.6)
-            ax.annotate(f"Qwen L{i}→L{j}", (100 * r.frac_s_in, 100 * r["mean"]), fontsize=6.5, color=INK2, xytext=(4, 2), textcoords="offset points")
+            ax.annotate(f"Qwen L{i}→L{j}", (100 * r.frac_s_in, 100 * r["mean"]), fontsize=6.5, color=INK2,
+                        xytext=(4, -10) if (i, j) == (11, 4) else (4, 3), textcoords="offset points")
     T = None
     p = outdir(setname) / "basis_ablation.csv"
     if p.exists():
@@ -652,9 +708,9 @@ def fig_s29(setname, S, F):
                   & T.scope.isin(PRIMARY)]
             for _, r in x.iterrows():
                 ax.plot(100 * r.frac_s_in, 100 * r["mean"], "o", color=SLOTS[0], ms=6, mec="white", mew=0.6)
-                ax.annotate(f"Ouro {r.scope} L{i}→L{j}", (100 * r.frac_s_in, 100 * r["mean"]), fontsize=6.5, color=INK2, xytext=(4, -9),
-                            textcoords="offset points")
-    ax.plot([], [], "o", color=SLOTS[0], label="Ouro-1.4B (loops, Stage 26)")
+        ax.annotate("Ouro-1.4B: weekday / month × L1→L3 / L3→L1", (8, 97), fontsize=6.5, color=INK2, xytext=(6, -2),
+                    textcoords="offset points", va="top")
+    ax.plot([], [], "o", color=SLOTS[0], label="Ouro-1.4B (loops, Stage 26; per domain and pair)")
     ax.plot([], [], "s", color=SLOTS[1], label="Qwen2.5-1.5B (layers, Stage 29; pooled domains)")
     ax.set_xlabel("energy of s retained in the B6 path basis, rank 48 (%)")
     ax.set_ylabel("F3(s) success (%)")
@@ -666,8 +722,425 @@ def fig_s29(setname, S, F):
     save(fig, F / "dense_vs_looped_energy")
 
 
+# ============================================================================= Stage 30
+REALISTIC = ["E_wrongcls", "F_wrongdom", "G_editres", "H_lowq"]
+S30_TYPES = ["A_iso", "B_cov", "C_inR", "D_outR"] + REALISTIC
+
+
+def s30(setname):
+    mode, ns = SETS[setname]
+    O, F = outdir(setname), figdir(setname)
+    Ws, geos = [], []
+    for d in PRIMARY:
+        tag = f"{mode}_{ns}_{d}_s30"
+        df = load(tag, d)
+        if df is None:
+            continue
+        im = item_means(df, ["input", "type", "beta", "cond"])
+        Ws.append(world_level(im, ["input", "type", "beta", "cond"]))
+        g = pd.read_csv(RUNS / f"{tag}_geometry.csv")
+        g["domain"] = d
+        geos.append(g)
+    if not Ws:
+        return
+    W = pd.concat(Ws)
+    W.to_parquet(O / "s30_world_means.parquet")
+    geo = pd.concat(geos)
+    S = summarize(W, ["input", "type", "beta", "cond"])
+    gm = geo.groupby(["input", "type", "beta"])[["frac_e_inR", "frac_x_inR", "cos_e_x"]].mean().reset_index()
+    S = S.merge(gm, on=["input", "type", "beta"], how="left")
+    S.to_csv(O / "functional_noise_sensitivity.csv", index=False)
+    rows = []
+    for inp in ["sem", "pred"]:
+        for ty in S30_TYPES:
+            for beta in [0.1, 0.25, 0.5, 1.0, 2.0]:
+                for b in ["corrupt", "PCA", "SHRINK", "RAND", "FPn", "PCAm"]:
+                    rows += [dict(x, input=inp, type=ty, beta=beta, realistic=ty in REALISTIC, b_method=b)
+                             for x in contrast(W, {"input": inp, "type": ty, "beta": beta, "cond": "FP"},
+                                               {"input": inp, "type": ty, "beta": beta, "cond": b}, f"FP - {b}")]
+    C = pd.DataFrame(rows)
+    C.to_csv(O / "semantic_interference.csv", index=False)
+    # decision F: realistic x beta in {0.5, 1}: FP - corrupt, FP - PCA, FP - SHRINK all CI lower > 0 (pooled)
+    dec = []
+    for inp in ["sem", "pred"]:
+        cells = 0
+        for ty in REALISTIC:
+            for beta in [0.5, 1.0]:
+                x = C[(C.input == inp) & (C.type == ty) & (C.beta == beta) & (C.scope == "pooled") & C.b_method.isin(["corrupt", "PCA", "SHRINK"])]
+                ok = bool(len(x) == 3 and (x.lo > 0).all())
+                cells += ok
+                dec.append({"input": inp, "type": ty, "beta": beta, "all_three_CI_lower_gt_0": ok,
+                            **{f"FP-{r.b_method}": r["diff"] for _, r in x.iterrows()}})
+        dec.append({"input": inp, "type": "TOTAL", "beta": np.nan, "all_three_CI_lower_gt_0": cells >= 5, "cells_passing": cells})
+    pd.DataFrame(dec).to_csv(O / "s30_decision_F.csv", index=False)
+    fig_s30(S, F)
+    print("s30 decision F:")
+    print(pd.DataFrame(dec)[lambda x: x.type == "TOTAL"].to_string(index=False))
+
+
+def fig_s30(S, F):
+    setup()
+    meth = [("corrupt", "corrupted input (no projection)", INK2), ("FP", "functional projection P_R", SLOTS[0]),
+            ("PCA", "Δ-PCA projection", SLOTS[6]), ("FPn", "P_R rescaled to ‖y‖", SLOTS[1]), ("SHRINK", "scalar shrinkage to ‖P_R y‖", CONTROL)]
+    for inp, nm in [("sem", "functional_denoising"), ("pred", "functional_denoising_pred")]:
+        fig, axes = plt.subplots(2, 4, figsize=(12, 5.6), sharex=True, sharey=True)
+        for k, ty in enumerate(S30_TYPES):
+            ax = axes.flat[k]
+            for c, lab, col in meth:
+                x = S[(S.input == inp) & (S.type.isin([ty, "none"])) & (S.cond == c) & (S.scope == "pooled")].sort_values("beta")
+                ax.fill_between(x.beta, 100 * x.lo, 100 * x.hi, color=col, alpha=0.12, lw=0)
+                ax.plot(x.beta, 100 * x["mean"], marker="o", ms=3, lw=1.5, color=col, label=lab)
+            ax.set_title(ty.replace("_", " ") + (" (realistic)" if ty in REALISTIC else " (synthetic)"), loc="left")
+            ax.set_xscale("symlog", linthresh=0.1)
+            ax.set_xticks([0, 0.1, 0.25, 0.5, 1, 2], ["0", ".1", ".25", ".5", "1", "2"])
+            if k % 4 == 0:
+                ax.set_ylabel("success (%)")
+            if k >= 4:
+                ax.set_xlabel("perturbation norm β (× ‖y0‖)")
+        h, lab = axes.flat[0].get_legend_handles_labels()
+        fig.legend(h, lab, loc="lower center", ncol=5, frameon=False, fontsize=7)
+        fig.suptitle(f"Stage 30 — does projection onto R remove interference? input = {'semantic s (oracle)' if inp == 'sem' else 'predicted N4 (non-oracle)'}; "
+                     "weekday+month, 95% CI", x=0.01, ha="left", fontsize=9)
+        fig.tight_layout(rect=(0, 0.05, 1, 1))
+        save(fig, F / nm)
+
+
+# ============================================================================= Stage 31
+def s31(setname):
+    mode, ns = SETS[setname]
+    O, F = outdir(setname), figdir(setname)
+    tag0 = f"{mode}_{ns}_s31"
+    if not (RUNS / f"{tag0}_bases.csv").exists():
+        return
+    import glob
+    Ws = []
+    for f in sorted(glob.glob(str(RUNS / f"{tag0}_*_runs.parquet"))):
+        tag = Path(f).name.replace("_runs.parquet", "")
+        rest = tag[len(tag0) + 1:]
+        if rest.startswith("classes_"):
+            _, d, n = rest.split("_")
+            N = int(n[1:])
+        else:
+            d, N = rest.split("_")[1], len(CLASSES[rest.split("_")[1]])
+        df = load(tag, d, n_cls=N)
+        if "world" not in df.columns or df["world"].isna().any():
+            df["world"] = df["item"] // max(N - 1, 1)
+        df["rank"] = df["rank"].astype(str)
+        df["N"] = N
+        im = item_means(df, ["exp", "N", "basis", "rank", "input", "cond", "src", "tgt"])
+        Ws.append(world_level(im, ["exp", "N", "basis", "rank", "input", "cond", "src", "tgt"]))
+    W = pd.concat(Ws)
+    W.to_parquet(O / "s31_world_means.parquet")
+    S = summarize(W, ["exp", "N", "basis", "rank", "input", "cond", "src", "tgt"])
+    geo_f = RUNS / f"{tag0}_geometry.csv"
+    if geo_f.exists():
+        g = pd.read_csv(geo_f, dtype={"rank": str}).rename(columns={"domain": "scope"})
+        S = S.merge(g[["exp", "scope", "basis", "rank", "src", "tgt", "dim", "frac_s_in", "frac_t_in"]], on=["exp", "scope", "basis", "rank", "src", "tgt"], how="left")
+    S.to_csv(O / "s31_rank_curves.csv", index=False)
+    meta = pd.read_csv(RUNS / f"{tag0}_bases.csv")
+    meta.to_csv(O / "s31_bases.csv", index=False)
+    # minimal rank for q of the reference (C for s, A for t), per (exp, N, basis, pair, scope)
+    rows = []
+    for key, g in S[S.cond == "F3"].groupby(["exp", "N", "basis", "input", "src", "tgt", "scope"]):
+        exp, N, b, inp, i, j, sc = key
+        ref = S[(S.exp == exp) & (S.N == N) & (S.cond == ("C" if inp == "s" else "A")) & (S.src == i) & (S.tgt == j) & (S.scope == sc)]
+        if len(ref) == 0:
+            continue
+        refv = ref["mean"].iloc[0]
+        g = g[g["rank"] != "free"].assign(r=lambda x: x["rank"].astype(int)).sort_values("r")
+        row = {"exp": exp, "N": N, "basis": b, "input": inp, "src": i, "tgt": j, "scope": sc, "reference": refv,
+               "max_success": g["mean"].max()}
+        for q in (0.9, 0.95, 0.99):
+            ok = g[g["mean"] >= q * refv]
+            row[f"min_rank_{int(q * 100)}"] = int(ok.r.iloc[0]) if len(ok) else np.nan
+            if len(ok) and "frac_s_in" in ok:
+                row[f"energy_at_{int(q * 100)}"] = ok[("frac_s_in" if inp == "s" else "frac_t_in")].iloc[0]
+        m = meta[(meta.exp == ("classes" if exp.startswith("classes") else exp)) & (meta.basis == b) & (meta.loop == j)]
+        if exp.startswith("classes"):
+            m = m[(m.N == N) & (m.domain == sc)]
+        if len(m):
+            for c in ("n_rows", "num_rank_1e-3", "num_rank_1e-6", "k_e90", "k_e95", "k_e99"):
+                row[c] = m[c].iloc[0]
+        rows.append(row)
+    D = pd.DataFrame(rows)
+    D.to_csv(O / "functional_dimension.csv", index=False)
+    fig_s31(D, S, meta, F)
+    x = D[(D.exp.str.startswith("classes")) & (D.input == "s")].pivot_table(index=["scope", "N"], columns=["basis", "tgt"], values="min_rank_95")
+    print("s31 min rank for 95% of C (input s):")
+    print(x.to_string())
+
+
+def fig_s31(D, S, meta, F):
+    setup()
+    fig, axes = plt.subplots(1, 4, figsize=(13, 3.9))
+    cols = {"B6": SLOTS[0], "B1": SLOTS[1], "B6_fix750": SLOTS[2]}
+    lbl = {"B6": "B6 path (30 worlds)", "B1": "B1 clean (150 worlds)", "B6_fix750": "B6 path, 750 rows for every N"}
+    mk = {"month": "o", "weekday": "s"}
+    ax = axes[0]
+    for (b, d), g in D[D.exp.str.startswith("classes") & (D.input == "s") & (D.tgt == 3) & D.scope.isin(["month", "weekday"])].groupby(["basis", "scope"]):
+        g = g.sort_values("N")
+        ax.plot(g.N, g.min_rank_95, marker=mk[d], ms=4, lw=1.5, color=cols.get(b, CONTROL), label=f"{lbl.get(b, b)} — {d}")
+    ax.set_xlabel("number of classes N")
+    ax.set_ylabel("min rank for 95 % of C (F3(s))")
+    ax.set_title("functional dimension vs N (target L3)", loc="left")
+    ax = axes[1]
+    for (b, d), g in meta[(meta.exp == "classes") & (meta.loop == 3)].groupby(["basis", "domain"]):
+        g = g.sort_values("N")
+        ax.plot(g.N, g.k_e90, marker=mk.get(d, "o"), ms=4, lw=1.5, color=cols.get(b, CONTROL))
+    ax.set_xlabel("number of classes N")
+    ax.set_ylabel("spectral k for 90 % energy")
+    ax.set_title("gradient-spectrum dimension vs N (L3)", loc="left")
+    ax = axes[2]
+    sat = meta[meta.exp == "saturation"].copy()
+    sat["fam"] = sat.basis.str.split("_").str[0]
+    for (fam, j), g in sat.groupby(["fam", "loop"]):
+        g = g.sort_values("n_worlds")
+        ax.plot(g.n_worlds, g.k_e90, marker="o", ms=3.5, lw=1.4, color=cols.get(fam, CONTROL), ls="-" if j == 3 else ":", label=f"{fam} L{j}")
+    ax.set_xscale("log")
+    ax.set_xlabel("training worlds W (month)")
+    ax.set_ylabel("spectral k for 90 % energy")
+    ax.set_title("training-world saturation", loc="left")
+    ax.legend(frameon=False, fontsize=6)
+    ax = axes[3]
+    cand = meta[meta.exp == "candidates"].copy()
+    cand["K"] = cand.basis.str.extract(r"K(\d+)").astype(int)
+    for j, g in cand.groupby("loop"):
+        g = g.sort_values("K")
+        ax.plot(g.K, g.k_e90, marker="o", ms=3.5, lw=1.4, color=SLOTS[0], ls="-" if j == 3 else ":", label=f"B6 L{j} (6600 rows)")
+    ax.set_xlabel("output-candidate margins per state K (month)")
+    ax.set_ylabel("spectral k for 90 % energy")
+    ax.set_title("dimension vs number of candidates", loc="left")
+    ax.legend(frameon=False, fontsize=6)
+    h, lab = axes[0].get_legend_handles_labels()
+    fig.tight_layout(rect=(0, 0.1, 1, 1))
+    fig.legend(h, lab, loc="lower left", ncol=3, frameon=False, fontsize=6.5, bbox_to_anchor=(0.01, 0.0))
+    save(fig, F / "energy_dimension_scaling")
+
+
+# ============================================================================= Stage 32
+def s32(setname):
+    mode, ns = SETS[setname]
+    O, F = outdir(setname), figdir(setname)
+    Ws, Wps, geos, metas = [], [], [], []
+    for d in PRIMARY:
+        tag = f"{mode}_{ns}_{d}_s32"
+        df = load(tag, d)
+        if df is None:
+            continue
+        im = item_means(df, ["basis", "rank", "input", "cond", "src", "tgt"])
+        Ws.append(world_level(im, ["basis", "rank", "input", "cond"]))
+        Wps.append(world_level(im, ["basis", "rank", "input", "cond", "src", "tgt"]))
+        g = pd.read_parquet(RUNS / f"{tag}_geometry.parquet")
+        g["domain"] = d
+        geos.append(g)
+        m = pd.read_csv(RUNS / f"{tag}_bases.csv")
+        m["domain"] = d
+        metas.append(m)
+    if not Ws:
+        return
+    W, Wp, geo = pd.concat(Ws), pd.concat(Wps), pd.concat(geos)
+    Wp.to_parquet(O / "s32_world_means_per_pair.parquet")
+    S = pd.concat([summarize(W, ["basis", "rank", "input", "cond"]).assign(pair="both"),
+                   summarize(Wp, ["basis", "rank", "input", "cond", "src", "tgt"]).assign(pair=lambda x: x.src.astype(str) + "->" + x.tgt.astype(str))],
+                  ignore_index=True)
+    gm = pd.concat([geo.groupby(["domain", "basis", "rank"])[["dim", "frac_s_in", "frac_t_in", "cos_sin_tin"]].mean().reset_index(),
+                    geo.groupby(["basis", "rank"])[["dim", "frac_s_in", "frac_t_in", "cos_sin_tin"]].mean().reset_index().assign(domain="pooled")])
+    gm["dim_over_hidden"] = gm["dim"] / 2048
+    S = S.merge(gm.rename(columns={"domain": "scope"}), on=["scope", "basis", "rank"], how="left")
+    S.to_csv(O / "o26_functional_replication.csv", index=False)
+    pd.concat(metas).to_csv(O / "o26_bases.csv", index=False)
+    rows = []
+    C_ = {"basis": "-", "rank": "-", "input": "s", "cond": "C"}
+    for b, r in [("path_item", "item"), ("B6_path|G", "48"), ("B1_clean|G", "48"), ("B10_deltapca|G", "48"), ("local", "item")]:
+        f3 = {"basis": b, "rank": r, "input": "s", "cond": "F3"}
+        rows += [dict(x, basis=b) for x in contrast(W, C_, f3, f"C - F3[{b}]")]
+        rows += [dict(x, basis=b) for x in contrast(W, f3, {**f3, "cond": "F4"}, f"F3 - F4 [{b}]")]
+    rows += contrast(W, {"basis": "B6_path|G", "rank": "48", "input": "s", "cond": "F3"},
+                     {"basis": "B1_clean|G", "rank": "48", "input": "s", "cond": "F3"}, "F3 B6|G - B1|G")
+    rows += contrast(W, C_, {"basis": "-", "rank": "-", "input": "s", "cond": "R1"}, "C - R1")
+    C = pd.DataFrame(rows)
+    C.to_csv(O / "s32_contrasts.csv", index=False)
+    print("s32:")
+    print(C[["contrast", "scope", "mean_a", "mean_b", "diff", "lo", "hi", "n_worlds"]].round(4).to_string(index=False))
+
+
+# ============================================================================= recompute check
+def recompute(setname):
+    """Recompute headline numbers from the raw run files with plain pandas (independent of the summarize/contrast path)."""
+    mode, ns = SETS[setname]
+    O = outdir(setname)
+    rows = []
+
+    def direct(tag, d, sel, N=None):
+        r = pd.read_parquet(RUNS / f"{tag}_runs.parquet", columns=["block", "item", "success"])
+        b = pd.read_parquet(RUNS / f"{tag}_blocks.parquet")
+        m = r.merge(b, on="block")
+        for k, v in sel.items():
+            m = m[m[k].astype(str) == str(v)]
+        m = m.assign(world=m["item"] // (N or len(CLASSES[d])))
+        return m.groupby(["world", "item"])["success"].mean().groupby("world").mean()
+    if (O / "s26_contrasts.csv").exists():
+        C = pd.read_csv(O / "s26_contrasts.csv")
+        for d in PRIMARY:
+            tag = f"{mode}_{ns}_{d}_s26"
+            a = direct(tag, d, {"basis": "B6_path", "cfg": "W", "rank": "48", "cond": "F3", "input": "s"})
+            b = direct(tag, d, {"basis": "B1_clean", "cfg": "G", "rank": "48", "cond": "F3", "input": "s"})
+            v = C[(C.contrast == "B6|G - B1_clean|G") & (C.exp == "D_same_rank_same_budget") & (C.cond == "F3") & (C.scope == d)]["diff"].iloc[0]
+            rows.append({"table": "s26_contrasts", "item": f"H26-D {d}", "csv": v, "recomputed": (a - b).mean()})
+    if (O / "s28_contrasts.csv").exists():
+        C = pd.read_csv(O / "s28_contrasts.csv")
+        for d in PRIMARY:
+            tag = f"{mode}_{ns}_{d}_s28"
+            r = pd.read_parquet(RUNS / f"{tag}_runs.parquet", columns=["block", "item", "success"])
+            b = pd.read_parquet(RUNS / f"{tag}_blocks.parquet")
+            m = r.merge(b, on="block")
+            m = m[m.deploy & (m["rank"].astype(str) == "48")].assign(world=lambda x: x["item"] // len(CLASSES[d]))
+            w = m.groupby(["cond", "world", "item"])["success"].mean().groupby(["cond", "world"]).mean().unstack("cond")
+            v = C[(C.contrast == "N4 - N5") & (C.scope == d)]["diff"].iloc[0]
+            rows.append({"table": "s28_contrasts", "item": f"H28 N4-N5 {d}", "csv": v, "recomputed": (w["N4"] - w["N5"]).mean()})
+    R = pd.DataFrame(rows)
+    if len(R):
+        R["abs_diff"] = (R.csv - R.recomputed).abs()
+        R.to_csv(O / "table_recompute_consistency.csv", index=False)
+        print(R.to_string())
+        assert (R.abs_diff < 1e-9).all(), "recompute mismatch"
+
+
+# ============================================================================= key tables for the report
+def keytables(setname):
+    O = outdir(setname)
+    L = [f"# Pilot v5 key tables ({setname})", "", "Values in %; [95 % world-cluster bootstrap CI]; pooled = weekday+month stratified.", ""]
+
+    def ci(r, sc=100):
+        return f"{sc * r['mean']:.1f} [{sc * r['lo']:.1f}, {sc * r['hi']:.1f}]"
+
+    def dci(r, sc=100):
+        return f"{sc * r['diff']:+.1f} [{sc * r['lo']:+.1f}, {sc * r['hi']:+.1f}]"
+    if (O / "s26_contrasts.csv").exists():
+        T = pd.read_csv(O / "basis_ablation.csv", dtype={"rank": str})
+        C = pd.read_csv(O / "s26_contrasts.csv", dtype={"rank": str})
+        L += ["## S26 F3(s) / F4(s) / F6(s) / F3(t) at rank 48 (pairs averaged)", "",
+              "| basis | cfg | F3(s) pooled | F3(s) weekday | F3(s) month | F4(s) pooled | F6(s) pooled | F3(t) pooled | energy of s in R (%) | gradient rows/loop wd/mo |",
+              "|---|---|---|---|---|---|---|---|---|---|"]
+        meta = pd.read_csv(O / "s26_basis_meta.csv")
+        for b, cf in [("B6_path", "W"), ("B1_clean", "W"), ("B1_clean", "G"), ("B2_end", "G"), ("B3_mid", "G"), ("B4_startend", "G"),
+                      ("B5_interior", "G"), ("B7_randpath", "W"), ("B7c_covpath", "W"), ("B8_wrongpath", "W"), ("B9_otherworld", "W"),
+                      ("B10_deltapca", "G"), ("B12_actpca", "G"), ("B13_editorout", "G"), ("B11_random", "-"), ("B0_local", "-")]:
+            rk = "N-1" if b == "B0_local" else "48"
+            g = T[(T.basis == b) & (T.cfg == cf) & (T["rank"] == rk) & (T.pair == "both")]
+
+            def v(c, inp, sc):
+                x = g[(g.cond == c) & (g.input == inp) & (g.scope == sc)]
+                return ci(x.iloc[0]) if len(x) else "–"
+            gs = g[(g.cond == "F3") & (g.input == "s") & (g.scope == "pooled")]
+            en = f"{100 * gs.frac_s_in.mean():.1f}" if len(gs) and "frac_s_in" in gs else "–"
+            mr = meta[(meta.basis == b) & (meta.cfg == cf)].groupby("domain")["n_rows"].mean()
+            mr = "/".join(str(int(mr[d])) for d in PRIMARY if d in mr and pd.notna(mr[d])) or "–"
+            L.append(f"| {b} | {cf} | {v('F3', 's', 'pooled')} | {v('F3', 's', 'weekday')} | {v('F3', 's', 'month')} | {v('F4', 's', 'pooled')} | "
+                     f"{v('F6', 's', 'pooled')} | {v('F3', 't', 'pooled')} | {en} | {mr} |")
+        L += ["", "### S26 contrasts (F3(s), rank 48)", "", "| exp | contrast | pooled | weekday | month | equiv ±3 (pooled) |", "|---|---|---|---|---|---|"]
+        x = C[(C["rank"] == "48") & (C.cond == "F3") & (C.exp != "D_per_pair")]
+        for (e, c), g in x.groupby(["exp", "contrast"], sort=False):
+            def cc(sc):
+                y = g[g.scope == sc]
+                return dci(y.iloc[0]) if len(y) else "–"
+            eq = g[g.scope == "pooled"]["equivalent_3pp"]
+            L.append(f"| {e} | {c} | {cc('pooled')} | {cc('weekday')} | {cc('month')} | {bool(eq.iloc[0]) if len(eq) else '–'} |")
+        y = C[C.exp == "D_per_pair"]
+        L += ["", "per pair H26-D: " + "; ".join(f"{r.get('pair', '')} {r.scope} {dci(r)}" for _, r in y.iterrows()), ""]
+    if (O / "cross_domain_macro.csv").exists():
+        M = pd.read_csv(O / "cross_domain_macro.csv")
+        L += ["## S27 macro losses (native − transferred)", "", M.round(4).to_markdown(index=False), ""]
+        G = pd.read_csv(O / "cross_domain_transfer_gaps.csv")
+        x = G[(G.cond == "F3") & (G.input == "s") & G.train.str.endswith("B6nat") & (G.scope != "pooled")]
+        L += ["### S27 per (train, test) F3(s) rank 48 loss", "", "| test | train | native | transferred | loss |", "|---|---|---|---|---|"]
+        for _, r in x.iterrows():
+            L.append(f"| {r.test} | {r.train} | {100 * r.mean_a:.1f} | {100 * r.mean_b:.1f} | {dci(r)} |")
+        for nm in ("cross_template_transfer", "cross_code_vocabulary_transfer"):
+            T = pd.read_csv(O / f"{nm}.csv", dtype={"rank": str})
+            y = T[(T["rank"] == "48") & (T.pair == "both") & T.cond.isin(["F3", "F4", "N5"]) & (T.scope == T.test_domain)]
+            L += ["", f"### {nm}", "", "| test | basis | cond | input | success | gap (native − this) |", "|---|---|---|---|---|---|"]
+            for _, r in y.iterrows():
+                gap = f"{100 * r.gap:+.1f} [{100 * r.gap_lo:+.1f}, {100 * r.gap_hi:+.1f}]" if pd.notna(r.get("gap")) else "native / ref"
+                L.append(f"| {r.test} | {r.basis} | {r.cond} | {r.input} | {ci(r)} | {gap} |")
+        for nm in ("cross_loop_basis_transfer", "cross_class_holdout"):
+            T = pd.read_csv(O / f"{nm}.csv")
+            L += ["", f"### {nm}", "", T.round(4).to_markdown(index=False)]
+        L.append("")
+    if (O / "s28_contrasts.csv").exists():
+        S = pd.read_csv(O / "nonoracle_editor_results.csv", dtype={"rank": str})
+        C = pd.read_csv(O / "s28_contrasts.csv")
+        L += ["## S28 non-oracle (rank 48)", "", "| cond | deploy pooled | L1→L2 | L1→L3 | L2→L3 | offline L3→L1 | energy |", "|---|---|---|---|---|---|---|"]
+        for c in ["N0", "N1", "N2", "N3", "N4", "N5", "N5n", "N4s", "N6", "N6m", "N7", "N7m", "N8", "N8m", "N9", "N9n", "N10", "N11",
+                  "L48", "RRR48", "O1", "O2", "O3"]:
+            g = S[(S.cond == c) & (S["rank"] == "48") & (S.scope == "pooled")]
+
+            def v(pair, dep=True):
+                y = g[(g.pair == pair) & (g.deploy == dep)]
+                return ci(y.iloc[0]) if len(y) else "–"
+            en = g[(g.pair == "deploy-pooled") & g.deploy]["retained_energy_mean"]
+            L.append(f"| {c} | {v('deploy-pooled')} | {v('1->2')} | {v('1->3')} | {v('2->3')} | {v('3->1', False)} | "
+                     f"{(f'{100 * en.iloc[0]:.1f}' if len(en) and pd.notna(en.iloc[0]) else '–')} |")
+        L += ["", "| contrast | pooled | weekday | month |", "|---|---|---|---|"]
+        for c, g in C.groupby("contrast", sort=False):
+            def cc(sc):
+                y = g[g.scope == sc]
+                return dci(y.iloc[0]) if len(y) else "–"
+            L.append(f"| {c} | {cc('pooled')} | {cc('weekday')} | {cc('month')} |")
+        L.append("")
+    if (O / "s29_contrasts.csv").exists():
+        S = pd.read_csv(O / "dense_functional_reference.csv", dtype={"rank": str})
+        C = pd.read_csv(O / "s29_contrasts.csv")
+        L += ["## S29 Qwen (alpha 1, rank 48, pooled)", "", "| pair | A | C | R1 | F3 B6 (s) | F4 B6 (s) | F6 B6 | F3 B6 (t) | F3 B1 | F3 B10 | F3 B11 | energy B6 |",
+              "|---|---|---|---|---|---|---|---|---|---|---|---|"]
+        for (i, j) in [(7, 14), (14, 7), (4, 11), (11, 4)]:
+            g = S[(S.src == i) & (S.tgt == j) & (S.alpha == 1.0) & (S.scope == "pooled") & S["rank"].isin(["48", "-"])]
+
+            def v(c, inp, b):
+                y = g[(g.cond == c) & (g.input == inp) & (g.basis == b)]
+                return ci(y.iloc[0]) if len(y) else "–"
+            e = g[(g.basis == "B6_path|G") & (g.cond == "F3") & (g.input == "s")]["frac_s_in"]
+            L.append(f"| L{i}→L{j} | {v('A', 't', '-')} | {v('C', 's', '-')} | {v('R1', 's', '-')} | {v('F3', 's', 'B6_path|G')} | {v('F4', 's', 'B6_path|G')} | "
+                     f"{v('F6', 's', 'B6_path|G')} | {v('F3', 't', 'B6_path|G')} | {v('F3', 's', 'B1_clean|G')} | {v('F3', 's', 'B10_deltapca|G')} | "
+                     f"{v('F3', 's', 'B11_random|-')} | {(f'{100 * e.iloc[0]:.1f}' if len(e) else '–')} |")
+        L += ["", C[C.scope == "pooled"][["src", "tgt", "contrast", "mean_a", "mean_b", "diff", "lo", "hi"]].round(4).to_markdown(index=False), ""]
+        # the sweep's projected conditions are stored as F3_B6 (input s) and F3t_B6 (input t); plain F3 exists only at alpha 1
+        A = S[(S.scope == "pooled") & S.cond.isin(["A", "C", "R1", "F3_B6", "F3t_B6"]) & S["rank"].isin(["48", "-"])]
+        L += ["### S29 amplitude sweep (pooled)", "", (A.pivot_table(index=["src", "tgt", "cond", "input"], columns="alpha", values="mean") * 100).round(1).to_markdown(), ""]
+    if (O / "s30_decision_F.csv").exists():
+        C = pd.read_csv(O / "semantic_interference.csv")
+        L += ["## S30 FP − X (pooled), realistic types", "", "| input | type | beta | FP−corrupt | FP−PCA | FP−SHRINK | FP−FPn |", "|---|---|---|---|---|---|---|"]
+        for (inp, ty, beta), g in C[(C.scope == "pooled") & C.beta.isin([0.25, 0.5, 1.0, 2.0])].groupby(["input", "type", "beta"]):
+            def cc(b):
+                y = g[g.b_method == b]
+                return dci(y.iloc[0]) if len(y) else "–"
+            L.append(f"| {inp} | {ty} | {beta} | {cc('corrupt')} | {cc('PCA')} | {cc('SHRINK')} | {cc('FPn')} |")
+        D = pd.read_csv(O / "s30_decision_F.csv")
+        L += ["", D.round(4).to_markdown(index=False), ""]
+        S = pd.read_csv(O / "functional_noise_sensitivity.csv")
+        g = S[(S.scope == "pooled") & (S.cond == "corrupt")][["input", "type", "beta", "frac_e_inR", "frac_x_inR"]].drop_duplicates(["input", "type"])
+        L += ["### S30 energy of perturbation / signal inside R", "", g.round(4).to_markdown(index=False), ""]
+    if (O / "functional_dimension.csv").exists():
+        D = pd.read_csv(O / "functional_dimension.csv")
+        L += ["## S31 functional dimension (min rank for 90/95/99 % of reference; input s)", "",
+              D[D.input == "s"].round(4).to_markdown(index=False), ""]
+        M = pd.read_csv(O / "s31_bases.csv")
+        L += ["### S31 spectra", "", M[["exp", "domain", "N", "loop", "basis", "n_rows", "num_rank_1e-3", "num_rank_1e-6", "k_e90", "k_e95", "k_e99", "energy_r48"]].round(3).to_markdown(index=False), ""]
+    if (O / "s32_contrasts.csv").exists():
+        S = pd.read_csv(O / "o26_functional_replication.csv", dtype={"rank": str})
+        x = S[(S.pair == "both") & S.scope.isin(["pooled", "weekday", "month"])]
+        L += ["## S32 Ouro-2.6B (pairs averaged)", "", "| basis | rank | input | cond | scope | success | dim | dim/2048 | energy s | energy t |", "|---|---|---|---|---|---|---|---|---|---|"]
+        for _, r in x.iterrows():
+            L.append(f"| {r.basis} | {r['rank']} | {r.input} | {r.cond} | {r.scope} | {ci(r)} | {r.get('dim', np.nan):.1f} | {r.get('dim_over_hidden', np.nan):.4f} | "
+                     f"{100 * r.get('frac_s_in', np.nan):.2f} | {100 * r.get('frac_t_in', np.nan):.2f} |")
+        C = pd.read_csv(O / "s32_contrasts.csv")
+        L += ["", C[["contrast", "scope", "mean_a", "mean_b", "diff", "lo", "hi", "n_worlds"]].round(4).to_markdown(index=False), ""]
+    (O / "report_tables.md").write_text("\n".join(L) + "\n")
+    print("report_tables.md:", len(L), "lines")
+
+
 # ============================================================================= main
-STAGES = {"s26": s26, "s27": s27, "s28": s28, "s29": s29}
+STAGES = {"s26": s26, "s26posthoc": s26posthoc, "s27": s27, "s28": s28, "s29": s29, "s30": s30, "s31": s31, "s32": s32, "recompute": recompute, "keytables": keytables}
 
 
 def main():

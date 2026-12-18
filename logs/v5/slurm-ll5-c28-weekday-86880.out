@@ -1,0 +1,27 @@
+name, memory.total [MiB], driver_version
+NVIDIA B300 SXM6 AC, 275040 MiB, 615.71.09
+CMD: scripts/v5_s28.py confirm weekday
+Fri Dec 18 10:55:36 PM +08 2026
+  flushed 60900 runs (total 60900, 12315 runs/s)
+  flushed 60900 runs (total 121800, 12789 runs/s)
+  s28 weekday L1->L3: 68 blocks (62s)
+  flushed 60900 runs (total 182700, 12760 runs/s)
+  flushed 60900 runs (total 243600, 12842 runs/s)
+  s28 weekday L2->L3: 136 blocks (78s)
+  flushed 60900 runs (total 304500, 10366 runs/s)
+  flushed 60900 runs (total 365400, 7252 runs/s)
+  flushed 60900 runs (total 426300, 7250 runs/s)
+  s28 weekday L1->L2: 204 blocks (127s)
+  flushed 60900 runs (total 487200, 7250 runs/s)
+  flushed 60900 runs (total 548100, 7252 runs/s)
+  s28 weekday L3->L2: 272 blocks (150s)
+  flushed 60900 runs (total 609000, 5692 runs/s)
+  flushed 60900 runs (total 669900, 5041 runs/s)
+  s28 weekday L3->L1: 340 blocks (199s)
+  flushed 60900 runs (total 730800, 5047 runs/s)
+  flushed 60900 runs (total 791700, 5043 runs/s)
+  flushed 60900 runs (total 852600, 5047 runs/s)
+  s28 weekday L2->L1: 408 blocks (243s)
+  flushed 4200 runs (total 856800, 4690 runs/s)
+done 244 s 856800 runs
+Fri Dec 18 10:59:48 PM +08 2026

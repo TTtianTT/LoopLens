@@ -1,0 +1,179 @@
+{
+ "mode": "confirm",
+ "domain": "weekday",
+ "calib": {
+  "domain": "weekday",
+  "namespace": "calib",
+  "template": "T2",
+  "codeset": "letters",
+  "n_worlds": 100,
+  "n_items": 700,
+  "n_valid": 700,
+  "clean_acc": 0.9142857142857143,
+  "eligible": 0.8371428571428572,
+  "worlds_sha256": "50524fb2493c1eac0e5a44e66e5d8be1a338f3df39e1c732f59496dd59c68b67",
+  "cache_gb": 0.1892352,
+  "sec": 1.402339220046997
+ },
+ "calib_table": [
+  {
+   "cond": "A",
+   "src": 2,
+   "tgt": 2,
+   "success": 1.0
+  },
+  {
+   "cond": "A",
+   "src": 4,
+   "tgt": 4,
+   "success": 0.9965870307167235
+  },
+  {
+   "cond": "A",
+   "src": 7,
+   "tgt": 7,
+   "success": 0.9982935153583617
+  },
+  {
+   "cond": "A",
+   "src": 9,
+   "tgt": 9,
+   "success": 0.9982935153583617
+  },
+  {
+   "cond": "A",
+   "src": 11,
+   "tgt": 11,
+   "success": 0.9948805460750854
+  },
+  {
+   "cond": "A",
+   "src": 14,
+   "tgt": 14,
+   "success": 0.9880546075085325
+  },
+  {
+   "cond": "A",
+   "src": 16,
+   "tgt": 16,
+   "success": 0.9658703071672355
+  },
+  {
+   "cond": "A",
+   "src": 18,
+   "tgt": 18,
+   "success": 0.9368600682593856
+  },
+  {
+   "cond": "A",
+   "src": 21,
+   "tgt": 21,
+   "success": 0.0017064846416382253
+  },
+  {
+   "cond": "C",
+   "src": 4,
+   "tgt": 11,
+   "success": 0.9129692832764505
+  },
+  {
+   "cond": "C",
+   "src": 7,
+   "tgt": 14,
+   "success": 0.689419795221843
+  },
+  {
+   "cond": "C",
+   "src": 11,
+   "tgt": 4,
+   "success": 0.9948805460750854
+  },
+  {
+   "cond": "C",
+   "src": 14,
+   "tgt": 7,
+   "success": 0.9914675767918089
+  }
+ ],
+ "eligible_calib": 0.8371428571428572,
+ "valid_targets": [
+  2,
+  4,
+  7,
+  9,
+  11,
+  14,
+  16,
+  18
+ ],
+ "run_pairs": [
+  [
+   7,
+   14
+  ],
+  [
+   14,
+   7
+  ],
+  [
+   4,
+   11
+  ],
+  [
+   11,
+   4
+  ]
+ ],
+ "train": {
+  "domain": "weekday",
+  "namespace": "edtrain",
+  "template": "T2",
+  "codeset": "letters",
+  "n_worlds": 150,
+  "n_items": 1050,
+  "n_valid": 1050,
+  "clean_acc": 0.9276190476190476,
+  "eligible": 0.8571428571428571,
+  "worlds_sha256": "c828c943882840b97ed3bdac0315ee0e267267b56035ad6301f7e02c75756e9d",
+  "cache_gb": 0.2838528,
+  "sec": 0.7195758819580078
+ },
+ "test": {
+  "domain": "weekday",
+  "namespace": "confirm5",
+  "template": "T2",
+  "codeset": "letters",
+  "n_worlds": 300,
+  "n_items": 2100,
+  "n_valid": 2100,
+  "clean_acc": 0.9095238095238095,
+  "eligible": 0.8252380952380952,
+  "worlds_sha256": "7db389a3e3270f21f1ad4bef46fef060fb27eab5d3e7dcda76de0bf4f614347d",
+  "cache_gb": 0.5677056,
+  "sec": 1.3780145645141602
+ },
+ "bases_sec_L4": 7.040379524230957,
+ "bases_sec_L7": 6.066586017608643,
+ "bases_sec_L11": 5.450987815856934,
+ "bases_sec_L14": 4.9576029777526855,
+ "n_runs": 495600,
+ "inference_sec": 80.15011858940125,
+ "sec": 157.2274112701416,
+ "peak_mem_gb": 13.533472256,
+ "env": {
+  "time": "2026-12-18 22:58:20",
+  "host": "node01",
+  "python": "3.12.3",
+  "torch": "2.11.0+cu128",
+  "torch_cuda": "12.8",
+  "transformers": "4.54.1",
+  "slurm_job_id": "86882",
+  "gpu": "NVIDIA B300 SXM6 AC",
+  "gpu_count_visible": 1,
+  "driver": "615.71.09",
+  "model_id": "Qwen/Qwen2.5-1.5B",
+  "model_revision": "8faed761d45a263340a0528343f099c05c9a4323",
+  "dtype": "torch.float32"
+ },
+ "config_sha256": "7958f06a3ae6141498588dc5374825e3e47bbd8e6127f4c211d4800f06f561b0"
+}

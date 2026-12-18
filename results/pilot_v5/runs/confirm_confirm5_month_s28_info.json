@@ -1,0 +1,127 @@
+{
+ "mode": "confirm",
+ "domain": "month",
+ "train": {
+  "domain": "month",
+  "namespace": "edtrain",
+  "template": "T2",
+  "codeset": "letters",
+  "n_worlds": 240,
+  "n_items": 2880,
+  "n_valid": 2880,
+  "clean_acc": 1.0,
+  "eligible": 1.0,
+  "worlds_sha256": "27856db5b2901c4273a18cdf4c5cc048d91d309fe68fa6a6ae6c3b707068ed5c",
+  "cache_gb": 10.3809024,
+  "sec": 3.601191282272339
+ },
+ "test": {
+  "domain": "month",
+  "namespace": "confirm5",
+  "template": "T2",
+  "codeset": "letters",
+  "n_worlds": 300,
+  "n_items": 3600,
+  "n_valid": 3600,
+  "clean_acc": 0.9997222222222222,
+  "eligible": 0.9994444444444445,
+  "worlds_sha256": "e9a58778c0596c63dbb6f2e114d488a2f9cadd5332be6710e0a08efc9032457c",
+  "cache_gb": 12.976128,
+  "sec": 2.435464382171631
+ },
+ "bases_sec_loop3": 14.440663576126099,
+ "bases_sec_loop2": 18.163547039031982,
+ "bases_sec_loop1": 22.19940710067749,
+ "n_runs": 1468800,
+ "inference_sec": 235.34795093536377,
+ "sec": 425.5586884021759,
+ "peak_mem_gb": 41.647188992,
+ "env": {
+  "time": "2026-12-18 23:02:48",
+  "host": "node01",
+  "python": "3.12.3",
+  "torch": "2.11.0+cu128",
+  "torch_cuda": "12.8",
+  "transformers": "4.54.1",
+  "slurm_job_id": "86881",
+  "gpu": "NVIDIA B300 SXM6 AC",
+  "gpu_count_visible": 1,
+  "driver": "615.71.09",
+  "model_id": "ByteDance/Ouro-1.4B",
+  "model_revision": "574fa66cb8bf5abdc979642d01cf2b79b16bfab1",
+  "dtype": "torch.bfloat16",
+  "attn_implementation": "sdpa",
+  "T": 4,
+  "L": 24,
+  "d": 2048
+ },
+ "config_sha256": "7958f06a3ae6141498588dc5374825e3e47bbd8e6127f4c211d4800f06f561b0",
+ "rank": 48,
+ "n1_alpha": {
+  "1": 1.0,
+  "2": 1.0,
+  "3": 1.25
+ },
+ "grad_cache": {
+  "sem|0.0|it3_post": {
+   "n": 1800,
+   "sec": 5.033013820648193
+  },
+  "sem|0.25|it3_post": {
+   "n": 360,
+   "sec": 0.9764120578765869
+  },
+  "sem|0.5|it3_post": {
+   "n": 360,
+   "sec": 0.8833389282226562
+  },
+  "sem|0.75|it3_post": {
+   "n": 360,
+   "sec": 0.8955309391021729
+  },
+  "sem|1.0|it3_post": {
+   "n": 360,
+   "sec": 0.9047057628631592
+  },
+  "sem|0.0|it2_post": {
+   "n": 1800,
+   "sec": 7.007081747055054
+  },
+  "sem|0.25|it2_post": {
+   "n": 360,
+   "sec": 1.5244414806365967
+  },
+  "sem|0.5|it2_post": {
+   "n": 360,
+   "sec": 1.4680678844451904
+  },
+  "sem|0.75|it2_post": {
+   "n": 360,
+   "sec": 1.469496726989746
+  },
+  "sem|1.0|it2_post": {
+   "n": 360,
+   "sec": 1.4701578617095947
+  },
+  "sem|0.0|it1_post": {
+   "n": 1800,
+   "sec": 9.546476125717163
+  },
+  "sem|0.25|it1_post": {
+   "n": 360,
+   "sec": 2.064713716506958
+  },
+  "sem|0.5|it1_post": {
+   "n": 360,
+   "sec": 2.0345842838287354
+  },
+  "sem|0.75|it1_post": {
+   "n": 360,
+   "sec": 2.0287015438079834
+  },
+  "sem|1.0|it1_post": {
+   "n": 360,
+   "sec": 2.029294967651367
+  }
+ }
+}

@@ -1,4 +1,136 @@
 {
+ "results/pilot_v5/runs/confirm_confirm5_month_s26_runs.parquet": {
+  "sha256": "90337c9652621b1aa32dc6303f0dbddbe593c9baf20a80303878f6a83fb0b3cb",
+  "bytes": 142967370
+ },
+ "results/pilot_v5/runs/confirm_confirm5_month_s28_runs.parquet": {
+  "sha256": "2b208b6f6a272ab1dcb28f11d4b9b15782dce9f368a01ff4b43dac5c4190ecf0",
+  "bytes": 27691709
+ },
+ "results/pilot_v5/runs/confirm_confirm5_month_s29_calib_runs.parquet": {
+  "sha256": "5aa0bd10026edd0449859f9ab9ecfe0037ce022b73ec20a42286a3636ce57ff7",
+  "bytes": 436452
+ },
+ "results/pilot_v5/runs/confirm_confirm5_month_s29_runs.parquet": {
+  "sha256": "59143aef46903093c4e868d11f7e2cc230c8f4aad0c4b97481440564ccf8aaf9",
+  "bytes": 20519792
+ },
+ "results/pilot_v5/runs/confirm_confirm5_month_s30_runs.parquet": {
+  "sha256": "41914011911625f10c64e00b79b326639476189399a24ae9caf008836166407e",
+  "bytes": 43787498
+ },
+ "results/pilot_v5/runs/confirm_confirm5_month_s32_runs.parquet": {
+  "sha256": "5aacfc16cb06bfa3b759cef5351e6b606b9fe5268d50e35f9426852a1891d590",
+  "bytes": 9654290
+ },
+ "results/pilot_v5/runs/confirm_confirm5_s27code_month_T2_words_runs.parquet": {
+  "sha256": "bedc02ccdc99bb0bb848f54e6a6c6b038947c6b8545aac36bc3d7ef0e0e26c97",
+  "bytes": 6481756
+ },
+ "results/pilot_v5/runs/confirm_confirm5_s27code_weekday_T2_words_runs.parquet": {
+  "sha256": "f4cba57d55d0e768af75ae23a42175da4009adc562f916c83c4a6b2dc305c9be",
+  "bytes": 3921793
+ },
+ "results/pilot_v5/runs/confirm_confirm5_s27dom_month_runs.parquet": {
+  "sha256": "75b9e0160b56346abab921539954947796e71b0f1b50a422e5610899576166fe",
+  "bytes": 20538829
+ },
+ "results/pilot_v5/runs/confirm_confirm5_s27dom_symbol_runs.parquet": {
+  "sha256": "30a7826342d450fe7a265684412d6ab9f8ac6e84ded82eb3f6e9296a3cc30139",
+  "bytes": 15396718
+ },
+ "results/pilot_v5/runs/confirm_confirm5_s27dom_weekday_runs.parquet": {
+  "sha256": "b7cb9e29937b539eb474c98fc8733302251e49257528c0cff15d577308fe9220",
+  "bytes": 12263597
+ },
+ "results/pilot_v5/runs/confirm_confirm5_s27tpl_month_T1_letters_runs.parquet": {
+  "sha256": "7cec6a5b2b52f537cc9907f05382d305cbcc5b2fac3977288c5b684fcf109050",
+  "bytes": 6420795
+ },
+ "results/pilot_v5/runs/confirm_confirm5_s27tpl_month_T3_letters_runs.parquet": {
+  "sha256": "ccd17e338727e5f5dda5979916541f6e69ba97bf6009651d1438ae2ba360e693",
+  "bytes": 6403202
+ },
+ "results/pilot_v5/runs/confirm_confirm5_s27tpl_weekday_T1_letters_runs.parquet": {
+  "sha256": "56fa4402147480b775a8413fdcd0e2a504c94d6e3b34ca55428167f75a4bb36e",
+  "bytes": 3935959
+ },
+ "results/pilot_v5/runs/confirm_confirm5_s27tpl_weekday_T3_letters_runs.parquet": {
+  "sha256": "47a8dbe76b07145b4fb4e2d5a786f781116205ba0ad2ec7f162eb0a77e335c63",
+  "bytes": 3884557
+ },
+ "results/pilot_v5/runs/confirm_confirm5_s31_classes_month_N10_runs.parquet": {
+  "sha256": "e425a597521f3acaa2c2b1e24707818e672c8a7930b7c6eb4bfb36f6f96c98b8",
+  "bytes": 10565163
+ },
+ "results/pilot_v5/runs/confirm_confirm5_s31_classes_month_N12_runs.parquet": {
+  "sha256": "6954fe3ae0046503f1aacc94f15d553621a082b5727973268d8d381777f1045a",
+  "bytes": 13664066
+ },
+ "results/pilot_v5/runs/confirm_confirm5_s31_classes_month_N2_runs.parquet": {
+  "sha256": "f18f50c5efbb2c0d0166089b844fc21e5dbff8ceb27d0b7731b39f67ea651c3b",
+  "bytes": 1432606
+ },
+ "results/pilot_v5/runs/confirm_confirm5_s31_classes_month_N4_runs.parquet": {
+  "sha256": "ac245d5965dab88a9827dac5938a70e36ef9750edd14f46d653c1554ae776c88",
+  "bytes": 4298352
+ },
+ "results/pilot_v5/runs/confirm_confirm5_s31_classes_month_N6_runs.parquet": {
+  "sha256": "ccdea84c1560f9ab8f88b4e214f4ae8abf1bcedc5b4502799b3d9a28e33b404a",
+  "bytes": 6816469
+ },
+ "results/pilot_v5/runs/confirm_confirm5_s31_classes_month_N7_runs.parquet": {
+  "sha256": "4fe3070bdd647040bf528005c17de78ee1df4929a68398c4a65b2a8e5c7b17b7",
+  "bytes": 7664108
+ },
+ "results/pilot_v5/runs/confirm_confirm5_s31_classes_weekday_N2_runs.parquet": {
+  "sha256": "bb9185f9527e918c624fad25a5ff9dcabf166cbbd021a8277200bf31026f01b0",
+  "bytes": 1439440
+ },
+ "results/pilot_v5/runs/confirm_confirm5_s31_classes_weekday_N4_runs.parquet": {
+  "sha256": "44e9b306c6aa79f33b05551022ce18df100b24d0196e2a8951918e0a06f910ae",
+  "bytes": 4211902
+ },
+ "results/pilot_v5/runs/confirm_confirm5_s31_classes_weekday_N6_runs.parquet": {
+  "sha256": "ad7ec53e064a0cbab04163509e885910e9c8546ae4f6b58128bd9abfab83bf64",
+  "bytes": 6764500
+ },
+ "results/pilot_v5/runs/confirm_confirm5_s31_classes_weekday_N7_runs.parquet": {
+  "sha256": "2491900e4e91739dd8e3b5dbe5482af96b444c529ed5825b63bd2ea267a2342d",
+  "bytes": 8695076
+ },
+ "results/pilot_v5/runs/confirm_confirm5_s31_std_month_runs.parquet": {
+  "sha256": "fad9a499f4028c2590d01c32f883bec9635062b47b7a94d3dbec6072139ca37e",
+  "bytes": 26010151
+ },
+ "results/pilot_v5/runs/confirm_confirm5_s31_std_weekday_runs.parquet": {
+  "sha256": "a51c885916d7449ea1c03a16e3e9186bf18c1ab706850d66d1917023f34153b7",
+  "bytes": 3489920
+ },
+ "results/pilot_v5/runs/confirm_confirm5_weekday_s26_runs.parquet": {
+  "sha256": "14ca37723ecbf82e48895eb55cf64a8ffc880220125553c05fb1e050aa85d85d",
+  "bytes": 83456597
+ },
+ "results/pilot_v5/runs/confirm_confirm5_weekday_s28_runs.parquet": {
+  "sha256": "90c875bbba6ed02d045f278a34b29b62f48e5d1160ce0b756c12a015069f6882",
+  "bytes": 15876563
+ },
+ "results/pilot_v5/runs/confirm_confirm5_weekday_s29_calib_runs.parquet": {
+  "sha256": "b0286a4d2746a5b43e2b90de0646a02fecfce07c901ecafae761e0b82dd1b565",
+  "bytes": 257701
+ },
+ "results/pilot_v5/runs/confirm_confirm5_weekday_s29_runs.parquet": {
+  "sha256": "74bdb92ef5d804b4e9534a0072ea33aedf5373a77743430f634f006d164d891d",
+  "bytes": 13143131
+ },
+ "results/pilot_v5/runs/confirm_confirm5_weekday_s30_runs.parquet": {
+  "sha256": "d313d530922812917ae85a402383e3692f263d9c180f035aca0216431fa1b3dd",
+  "bytes": 26198118
+ },
+ "results/pilot_v5/runs/confirm_confirm5_weekday_s32_runs.parquet": {
+  "sha256": "16d5e9485c719b6a576690fef1f7084a250e9237247a90e38644eb4306b3d504",
+  "bytes": 6443976
+ },
  "results/pilot_v5/runs/explore_confirm4_month_s26_runs.parquet": {
   "sha256": "f2257b28c6edada627828e812339690021198d3af837c17a06a167e57ecaa2e1",
   "bytes": 23693375
@@ -246,6 +378,74 @@
  "results/pilot_v5/runs/smoke_confirm4_weekday_s30_runs.parquet": {
   "sha256": "ccad2e47af92d6e8ea672dfdd661b0720c4b6a1d79c7caecccdd64ce1bd93142",
   "bytes": 444196
+ },
+ "results/pilot_v5/runs/confirm_confirm5_month_s26_geometry.parquet": {
+  "sha256": "fb9f317e901a40b339581e399fbaa9f7fa92c4360b470f5e9ba5d7264795be32",
+  "bytes": 24269032
+ },
+ "results/pilot_v5/runs/confirm_confirm5_month_s28_geometry.parquet": {
+  "sha256": "59e28773d8e0ab677a7925403e6391767bb7d2ab24e7cf577d07b6ddcff34207",
+  "bytes": 12889195
+ },
+ "results/pilot_v5/runs/confirm_confirm5_month_s29_geometry.parquet": {
+  "sha256": "91b50aca26742240f76a8f64dd5cbb8ca73d04f7014024f74d941364bef0a4db",
+  "bytes": 1268831
+ },
+ "results/pilot_v5/runs/confirm_confirm5_month_s32_geometry.parquet": {
+  "sha256": "de475ce3eec51bc1ca9c1acd368ffd0f3ffd6f542a28e3eca2b3e843cbf8b46a",
+  "bytes": 1392567
+ },
+ "results/pilot_v5/runs/confirm_confirm5_s27code_month_T2_words_geometry.parquet": {
+  "sha256": "b361116d5ca891347bfbadbc00520d43d297c298ab7581927e7550b9019a516b",
+  "bytes": 933580
+ },
+ "results/pilot_v5/runs/confirm_confirm5_s27code_weekday_T2_words_geometry.parquet": {
+  "sha256": "20a0b60133d790dc9612f35a2096944e5addf8ecbe539565fbca7d9106a3ff27",
+  "bytes": 544040
+ },
+ "results/pilot_v5/runs/confirm_confirm5_s27dom_month_geometry.parquet": {
+  "sha256": "42410d02e3673b3b1f6df724c1b2ff57f36c58eb065de00e3ec89055c412e2d2",
+  "bytes": 4164393
+ },
+ "results/pilot_v5/runs/confirm_confirm5_s27dom_symbol_geometry.parquet": {
+  "sha256": "aee1b810078639da05e6cf5a9bc9a311ddee0384544e9195fe432b15817a0586",
+  "bytes": 3282174
+ },
+ "results/pilot_v5/runs/confirm_confirm5_s27dom_weekday_geometry.parquet": {
+  "sha256": "b357fa8ddff7aadcfb1aeae832d6c8360c6c93a17a4a65c3f3e22c514d3078ae",
+  "bytes": 2449453
+ },
+ "results/pilot_v5/runs/confirm_confirm5_s27tpl_month_T1_letters_geometry.parquet": {
+  "sha256": "1e079dcfa05b22f0defcce5e265b7334861c34f85672cbf5c6315bc5d9a3b1bf",
+  "bytes": 932704
+ },
+ "results/pilot_v5/runs/confirm_confirm5_s27tpl_month_T3_letters_geometry.parquet": {
+  "sha256": "cca650c79fd172d5fc545013409236a594898cc929f46e438b7bc4e6075f5d32",
+  "bytes": 933325
+ },
+ "results/pilot_v5/runs/confirm_confirm5_s27tpl_weekday_T1_letters_geometry.parquet": {
+  "sha256": "11f68b491f1407994f3211c033b42f7ad2f75d00451954eb6247a6af626c7db7",
+  "bytes": 544400
+ },
+ "results/pilot_v5/runs/confirm_confirm5_s27tpl_weekday_T3_letters_geometry.parquet": {
+  "sha256": "507e5009ed92ecdb0c6f5a1252dcabe2c09d24b8fc06ff90fbd3f46cd7236aec",
+  "bytes": 545596
+ },
+ "results/pilot_v5/runs/confirm_confirm5_weekday_s26_geometry.parquet": {
+  "sha256": "579113b598a277349716af5c0eaed54e394455b647d7ad4df105b60b4c5ef2d6",
+  "bytes": 13874397
+ },
+ "results/pilot_v5/runs/confirm_confirm5_weekday_s28_geometry.parquet": {
+  "sha256": "0071a0900829874df59afa993b74a49b200db8c9faea39fbd3393089350f0f1a",
+  "bytes": 7463389
+ },
+ "results/pilot_v5/runs/confirm_confirm5_weekday_s29_geometry.parquet": {
+  "sha256": "9d657f2e8e7ff283683b8e29891022e5b8a3b9c6506e1e7e20e57a4d7b910cde",
+  "bytes": 737619
+ },
+ "results/pilot_v5/runs/confirm_confirm5_weekday_s32_geometry.parquet": {
+  "sha256": "6e679f5ce695c4600f911460502d13dbae329d33aa98c4ff1d4ea57aeb342967",
+  "bytes": 832558
  },
  "results/pilot_v5/runs/explore_confirm4_month_s26_geometry.parquet": {
   "sha256": "5ae2c294da058f503e638db2ab4a2c6b674f825b2c8c5eb122b93cfd230dee3c",

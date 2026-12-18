@@ -31,10 +31,22 @@ All GPU work as single-GPU `sbatch` jobs (`scripts/slurm/gpu_job.sbatch`, B300);
 | 86869 | ll5-s31x | COMPLETED | 00:07:14 | 1 | 0.121 | 28.6 |
 | 86870 | ll5-s32x-month | COMPLETED | 00:02:37 | 1 | 0.044 | 50.9 |
 | 86873 | ll5-s31smoke2 | COMPLETED | 00:05:23 | 1 | 0.090 | 28.6 |
+| 86877 | ll5-c26-weekday | COMPLETED | 00:17:00 | 1 | 0.283 | 27.5 |
+| 86878 | ll5-c26-month | COMPLETED | 00:35:16 | 1 | 0.588 | 37.6 |
+| 86879 | ll5-c27 | COMPLETED | 00:23:40 | 1 | 0.394 | 34.8 |
+| 86880 | ll5-c28-weekday | COMPLETED | 00:04:13 | 1 | 0.070 | 30.1 |
+| 86881 | ll5-c28-month | COMPLETED | 00:07:15 | 1 | 0.121 | 41.6 |
+| 86882 | ll5-c29-weekday | COMPLETED | 00:02:46 | 1 | 0.046 | 13.5 |
+| 86883 | ll5-c29-month | COMPLETED | 00:04:46 | 1 | 0.079 | 15.7 |
+| 86884 | ll5-c32-weekday | COMPLETED | 00:04:41 | 1 | 0.078 | 54.2 |
+| 86885 | ll5-c32-month | COMPLETED | 00:10:54 | 1 | 0.182 | 74.1 |
+| 86886 | ll5-c30-weekday | COMPLETED | 00:03:52 | 1 | 0.064 | 13.2 |
+| 86887 | ll5-c30-month | COMPLETED | 00:05:58 | 1 | 0.099 | 18.8 |
+| 86888 | ll5-c31 | COMPLETED | 00:19:11 | 1 | 0.320 | 28.6 |
 
-**v5 total: 1.33 GPU-h** (cap 6.0); cumulative v1-v5 = 1.69 + 3.78 + 3.38 + 2.71 + 1.33 = 12.89 GPU-h.
+**v5 total: 3.65 GPU-h** (cap 6.0); cumulative v1-v5 = 1.69 + 3.78 + 3.38 + 2.71 + 3.65 = 15.21 GPU-h.
 Failed / cancelled jobs: 1 ([{'job': '86855', 'name': 'll5-s30smoke-weekday', 'state': 'FAILED', 'elapsed': '00:00:55', 'gpus': 1, 'gpu_h': 0.015277777777777777, 'start': '2026-12-18T22:31:12', 'end': '2026-12-18T22:32:07'}])
 
-Disk (new): `cache/pilot_v5` 274M, `results/pilot_v5` 127M, `figures/v5` 1.7M.
+Disk (new): `cache/pilot_v5` 407M, `results/pilot_v5` 761M, `figures/v5` 5.3M.
 
 Seeds: random directions / bases `seed_for(namespace, domain, stage, ...)` = SeedSequence([20261219, sha256(parts)]) (see configs/pilot_v5_confirm.json); bootstrap seed 3101 (B = 2000); world generator `looplens-codebook/{ns}/{domain}/{k}`.
