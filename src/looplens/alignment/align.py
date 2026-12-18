@@ -93,17 +93,18 @@ def fit_all(Hs_tr, Ht_tr, Hs_va, Ht_va, methods=("A0", "A1", "A2", "A3", "A4", "
         out["A5"] = best[1]
     if "A6" in methods:
         sol = RRRSolver(Hs_tr, Ht_tr)  # residual regression Y = Ht - Hs with its own centring
-        for r in lowranks:
-            best = None
-            for lam in LAMS:
-                ed = sol.fit(lam, [r])[r]
+        best = {}
+        for lam in LAMS:  # one SVD per lambda serves all ranks
+            eds = sol.fit(lam, list(lowranks))
+            for r, ed in eds.items():
                 W = np.eye(A.shape[1]) + ed.left @ ed.right
                 # z = h + (h - mx) L R + my  ==  (h - mx) W + (mx + my)
                 m = AffineMap(W, ed.mx, ed.mx + ed.my, f"A6_r{r}", {"lam_rel": lam, "rank": r})
                 e = rel_mse(m, Hs_va, Ht_va)
-                if best is None or e < best[0]:
-                    best = (e, m)
-            out[f"A6_r{r}"] = best[1]
+                if r not in best or e < best[r][0]:
+                    best[r] = (e, m)
+        for r in lowranks:
+            out[f"A6_r{r}"] = best[r][1]
     return out
 
 

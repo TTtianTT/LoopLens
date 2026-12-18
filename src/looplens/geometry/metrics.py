@@ -2,6 +2,15 @@
 from __future__ import annotations
 
 import numpy as np
+import scipy.linalg
+
+
+def robust_svd(M, compute_uv=True):
+    """numpy gesdd, falling back to LAPACK gesvd when gesdd fails to converge (logged by caller)."""
+    try:
+        return np.linalg.svd(M, full_matrices=False, compute_uv=compute_uv)
+    except np.linalg.LinAlgError:
+        return scipy.linalg.svd(M, full_matrices=False, compute_uv=compute_uv, lapack_driver="gesvd")
 
 
 def linear_cka(X, Y):
@@ -19,7 +28,7 @@ def cos_rows(A, B):
 
 def spectrum(X):
     Xc = X - X.mean(0)
-    s = np.linalg.svd(Xc, compute_uv=False)
+    s = robust_svd(Xc, compute_uv=False)
     return s ** 2 / max(len(X) - 1, 1)
 
 
@@ -35,12 +44,12 @@ def participation_ratio(lam):
 
 def basis(M, k):
     """Orthonormal basis (d x k) of the top-k principal directions of rows of M (rows already centred)."""
-    U, s, Vt = np.linalg.svd(M, full_matrices=False)
+    U, s, Vt = robust_svd(M)
     return Vt[:k].T
 
 
 def principal_angles(Q1, Q2):
-    s = np.linalg.svd(Q1.T @ Q2, compute_uv=False)
+    s = robust_svd(Q1.T @ Q2, compute_uv=False)
     return np.degrees(np.arccos(np.clip(s, -1, 1)))
 
 
@@ -52,7 +61,7 @@ def captured_variance(Q, M):
 
 def procrustes(Xs, Xt):
     """Orthogonal Q minimising ||Xs Q - Xt||_F (inputs already centred)."""
-    U, _, Vt = np.linalg.svd(Xs.T @ Xt, full_matrices=False)
+    U, _, Vt = robust_svd(Xs.T @ Xt)
     return U @ Vt
 
 

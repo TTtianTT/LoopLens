@@ -76,11 +76,7 @@ def main():
                                          n_train=len(H[j][0]), n_val=len(H[j][1]), d=H[j][0].shape[1],
                                          lam_rel=(A.info or {}).get("lam_rel")))
                 for name, A in shf.items():
-                    B = A.__class__(None, A.m_tgt, A.m_src) if name == "A4" else None
-                    if name == "A4":
-                        B = reverse_of("A4", A, {})
-                    else:
-                        B = shf_rev[name]
+                    B = reverse_of("A4", A, {}) if name == "A4" else shf_rev[name]
                     entry["shuf_" + name] = (A, B)
                     map_rows.append(dict(group=g, src_site=j, tgt_site=i, method="shuf_" + name,
                                          val_rel_mse=rel_mse(A, H[j][1], H[i][1]), cycle_err_val=cycle_error(A, B, H[j][1])))
