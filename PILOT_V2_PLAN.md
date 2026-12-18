@@ -181,3 +181,15 @@ These are operational diagnostics, not an additive causal decomposition. Factor-
 * New disk < 30 GB (clean states at 8 sites only; Stage 10 keeps only summaries).
 
 Priority if budget or time runs short: P0 (Stages 7, 8, confirmation) → P1 (Stages 9, 10, 11) → P2 (Stages 12, 13).
+
+## 8. Deviations logged during execution (appended after the runs; §1–7 above are unchanged)
+
+| # | stage | planned | done instead | why | effect on claims |
+|---|---|---|---|---|---|
+| 1 | 9 | Task B (implicit codebook lookup), degraded to 4-way / 2-way if clean accuracy < 0.6 | Task B failed at every width (weekday 7-way 6.3%, 4-way 27% vs chance 25%, 2-way 51% vs 50%; month similar) → reported **INCONCLUSIVE**. Added **Task C** (no codebook): "[lead-in] Today is X. {Tomorrow / Yesterday / The day after tomorrow} is" scored over the class words | Ouro-1.4B cannot compose "op(X) → look up the code" in one step | Task C is a non-codebook, operation-on-X control; it is not the implicit-lookup test the brief asked for |
+| 2 | 9 | edit one neutral suffix token | no candidate neutral position qualified (loop-2 post-norm oracle patch ≤ 35%, mostly 0%; multi-position suffix patch ≤ 1.4% for Task A) → single-position neutral-token editing **INCONCLUSIVE**; causal tests reported at X (lexical) and at the pre-registered fallback position for completeness | the answer is not routed through any single later token at one loop | H-lex cannot be tested with single-position edits in this model/task |
+| 3 | 10 | FP64 SVD/CKA | FP32 (TF32 off) after the first job (86389) produced no output in 8 min and was cancelled | throughput | ≤ 1e-5 relative differences; job 86389 counted in the GPU ledger |
+| 4 | 12 | quarter-boundary sites as "loop" analogues | also report that Qwen's quarter-3 sites (layers 18, 21) are not causal mediators at the query token (native and target patch < 80%); pooled Qwen numbers use only valid targets | the dense model moves the answer off the query token earlier | reference only |
+| 5 | 13 | test on v1 test worlds | v1 test worlds, post-norm sites, loops 1–3 only (no L12, no confirmation run) | budget/time; Stage 13 is P2 and exploratory | no Stage-13 claim is confirmatory |
+| 6 | 8 | — | added a descriptive flag `direct_failed` (native − C2 ≥ 10 pp) next to the plan's Case A rule, because Case A also fires when C2 is already at ceiling | reporting clarity | case counts are reported both ways |
+| 7 | 7 | — | Stage-8 per-run parquet files (~175 MB) are kept out of git (sha256 manifest); a per-world parquet with all metrics is committed instead | repository size | all Stage-8 tables are recomputable from the per-world file (`tests/test_v2_tables.py`) |

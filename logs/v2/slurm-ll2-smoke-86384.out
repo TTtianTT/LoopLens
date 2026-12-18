@@ -1,0 +1,42 @@
+name, memory.total [MiB], driver_version
+NVIDIA B300 SXM6 AC, 275040 MiB, 615.71.09
+CMD: scripts/v2_smoke.py
+Fri Dec 18 04:14:27 PM +08 2026
+weekday {'weekday_fast_vs_official_maxdiff': 0.0, 'weekday_identity_replace_maxdiff': 0.0, 'weekday_runs_per_s_bs256': 1068.8087273433985, 'weekday_runs_per_s_bs512': 1052.3946138563779, 'weekday_runs_per_s_bs1024': 1090.455913507167, 'weekday_prompt_len': 39}
+month {'month_fast_vs_official_maxdiff': 0.0, 'month_identity_replace_maxdiff': 0.0, 'month_runs_per_s_bs256': 701.3389603595799, 'month_runs_per_s_bs512': 723.2992956448059, 'month_runs_per_s_bs1024': 734.7973965811273, 'month_prompt_len': 59}
+{
+ "env": {
+  "time": "2026-12-18 16:14:48",
+  "host": "node01",
+  "python": "3.12.3",
+  "torch": "2.11.0+cu128",
+  "torch_cuda": "12.8",
+  "transformers": "4.54.1",
+  "slurm_job_id": "86384",
+  "gpu": "NVIDIA B300 SXM6 AC",
+  "gpu_count_visible": 1,
+  "driver": "615.71.09",
+  "model_id": "ByteDance/Ouro-1.4B",
+  "model_revision": "574fa66cb8bf5abdc979642d01cf2b79b16bfab1",
+  "dtype": "torch.bfloat16",
+  "attn_implementation": "sdpa",
+  "T": 4,
+  "L": 24,
+  "d": 2048
+ },
+ "weekday_fast_vs_official_maxdiff": 0.0,
+ "weekday_identity_replace_maxdiff": 0.0,
+ "weekday_runs_per_s_bs256": 1068.8087273433985,
+ "weekday_runs_per_s_bs512": 1052.3946138563779,
+ "weekday_runs_per_s_bs1024": 1090.455913507167,
+ "weekday_prompt_len": 39,
+ "month_fast_vs_official_maxdiff": 0.0,
+ "month_identity_replace_maxdiff": 0.0,
+ "month_runs_per_s_bs256": 701.3389603595799,
+ "month_runs_per_s_bs512": 723.2992956448059,
+ "month_runs_per_s_bs1024": 734.7973965811273,
+ "month_prompt_len": 59,
+ "peak_mem_gb": 6.857484288,
+ "sec": 61.45194911956787
+}
+Fri Dec 18 04:15:35 PM +08 2026

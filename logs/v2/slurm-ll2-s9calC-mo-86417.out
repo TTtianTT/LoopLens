@@ -1,0 +1,13 @@
+name, memory.total [MiB], driver_version
+NVIDIA B300 SXM6 AC, 275040 MiB, 615.71.09
+CMD: scripts/v2_stage9_lexical.py calibC month
+Fri Dec 18 04:50:40 PM +08 2026
+month C {"n_items": 10800, "n_valid_pairs": 10800, "clean_acc": 0.7139814814814814, "clean_acc_by_op_ph": {"+1|0": 1.0, "+1|1": 1.0, "+1|2": 1.0, "+2|0": 0.1925, "+2|1": 0.23333333333333334, "+2|2": 0.0008333333333333334, "-1|0": 1.0, "-1|1": 1.0, "-1|2": 0.9991666666666666}, "eligible": 0.6857407407407408, "chance": 0.08333333333333333, "note": "fallback task (no codebook): Task B as specified failed calibration; deviation logged"}
+site      it1_L12  it1_post  it2_L12  it2_post  it3_L12  it3_post
+position                                                         
+X           0.711     0.711     0.71     0.707    0.708     0.633
+last        0.000     0.000     0.00     0.000    0.000     0.007
+n1          0.000     0.000     0.00     0.000    0.000     0.000
+extracted C 8640
+done 68.698979139328
+Fri Dec 18 04:51:54 PM +08 2026

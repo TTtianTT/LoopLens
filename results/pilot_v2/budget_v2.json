@@ -1,0 +1,260 @@
+{
+ "v2_gpu_hours": 3.778055555555556,
+ "v1_gpu_hours": 1.69,
+ "cumulative_gpu_hours": 5.468055555555556,
+ "cap_v2": 6.0,
+ "jobs": [
+  {
+   "job": 86384,
+   "name": "ll2-smoke",
+   "state": "COMPLETED",
+   "elapsed": "00:01:09",
+   "gpu_hours": 0.019166666666666665,
+   "command": "scripts/v2_smoke.py",
+   "log": "logs/v2/slurm-ll2-smoke-86384.out"
+  },
+  {
+   "job": 86385,
+   "name": "ll2-val-wd",
+   "state": "COMPLETED",
+   "elapsed": "00:02:17",
+   "gpu_hours": 0.03805555555555556,
+   "command": "scripts/v2_stage8_transplant.py val weekday",
+   "log": "logs/v2/slurm-ll2-val-wd-86385.out"
+  },
+  {
+   "job": 86386,
+   "name": "ll2-val-month",
+   "state": "COMPLETED",
+   "elapsed": "00:04:55",
+   "gpu_hours": 0.08194444444444444,
+   "command": "scripts/v2_stage8_transplant.py val month",
+   "log": "logs/v2/slurm-ll2-val-month-86386.out"
+  },
+  {
+   "job": 86387,
+   "name": "ll2-val-symbol",
+   "state": "COMPLETED",
+   "elapsed": "00:05:39",
+   "gpu_hours": 0.09416666666666666,
+   "command": "scripts/v2_stage8_transplant.py val symbol",
+   "log": "logs/v2/slurm-ll2-val-symbol-86387.out"
+  },
+  {
+   "job": 86388,
+   "name": "ll2-s9cal-wd",
+   "state": "COMPLETED",
+   "elapsed": "00:02:35",
+   "gpu_hours": 0.043055555555555555,
+   "command": "scripts/v2_stage9_lexical.py calib weekday",
+   "log": "logs/v2/slurm-ll2-s9cal-wd-86388.out"
+  },
+  {
+   "job": 86389,
+   "name": "ll2-s10",
+   "state": "CANCELLED by 2006",
+   "elapsed": "00:07:56",
+   "gpu_hours": 0.1322222222222222,
+   "command": "scripts/v2_stage10_layerwise.py",
+   "log": "logs/v2/slurm-ll2-s10-86389.out"
+  },
+  {
+   "job": 86391,
+   "name": "ll2-s8test-weekday",
+   "state": "COMPLETED",
+   "elapsed": "00:07:51",
+   "gpu_hours": 0.13083333333333333,
+   "command": "scripts/v2_stage8_transplant.py run weekday test 300",
+   "log": "logs/v2/slurm-ll2-s8test-weekday-86391.out"
+  },
+  {
+   "job": 86392,
+   "name": "ll2-s8test-month",
+   "state": "COMPLETED",
+   "elapsed": "00:18:30",
+   "gpu_hours": 0.30833333333333335,
+   "command": "scripts/v2_stage8_transplant.py run month test 300",
+   "log": "logs/v2/slurm-ll2-s8test-month-86392.out"
+  },
+  {
+   "job": 86393,
+   "name": "ll2-s8test-symbol",
+   "state": "COMPLETED",
+   "elapsed": "00:21:21",
+   "gpu_hours": 0.35583333333333333,
+   "command": "scripts/v2_stage8_transplant.py run symbol test 300",
+   "log": "logs/v2/slurm-ll2-s8test-symbol-86393.out"
+  },
+  {
+   "job": 86394,
+   "name": "ll2-s7clean-int",
+   "state": "COMPLETED",
+   "elapsed": "00:01:02",
+   "gpu_hours": 0.017222222222222222,
+   "command": "scripts/v2_stage8_transplant.py clean integer test 300",
+   "log": "logs/v2/slurm-ll2-s7clean-int-86394.out"
+  },
+  {
+   "job": 86395,
+   "name": "ll2-s9calB-wd",
+   "state": "COMPLETED",
+   "elapsed": "00:00:33",
+   "gpu_hours": 0.009166666666666667,
+   "command": "scripts/v2_stage9_lexical.py calibB weekday",
+   "log": "logs/v2/slurm-ll2-s9calB-wd-86395.out"
+  },
+  {
+   "job": 86396,
+   "name": "ll2-s11",
+   "state": "COMPLETED",
+   "elapsed": "00:51:25",
+   "gpu_hours": 0.8569444444444444,
+   "command": "scripts/v2_stage11_jacobian.py weekday month",
+   "log": "logs/v2/slurm-ll2-s11-86396.out"
+  },
+  {
+   "job": 86397,
+   "name": "ll2-s9calC-wd",
+   "state": "COMPLETED",
+   "elapsed": "00:01:20",
+   "gpu_hours": 0.022222222222222223,
+   "command": "scripts/v2_stage9_lexical.py calibC weekday",
+   "log": "logs/v2/slurm-ll2-s9calC-wd-86397.out"
+  },
+  {
+   "job": 86398,
+   "name": "ll2-s12prep",
+   "state": "COMPLETED",
+   "elapsed": "00:00:29",
+   "gpu_hours": 0.008055555555555555,
+   "command": "scripts/v2_stage12_dense.py prep",
+   "log": "logs/v2/slurm-ll2-s12prep-86398.out"
+  },
+  {
+   "job": 86399,
+   "name": "ll2-s10",
+   "state": "COMPLETED",
+   "elapsed": "00:15:33",
+   "gpu_hours": 0.25916666666666666,
+   "command": "scripts/v2_stage10_layerwise.py",
+   "log": "logs/v2/slurm-ll2-s10-86399.out"
+  },
+  {
+   "job": 86400,
+   "name": "ll2-s8conf-weekday",
+   "state": "COMPLETED",
+   "elapsed": "00:07:40",
+   "gpu_hours": 0.12777777777777777,
+   "command": "scripts/v2_stage8_transplant.py run weekday confirm2 300",
+   "log": "logs/v2/slurm-ll2-s8conf-weekday-86400.out"
+  },
+  {
+   "job": 86401,
+   "name": "ll2-s8conf-month",
+   "state": "COMPLETED",
+   "elapsed": "00:18:04",
+   "gpu_hours": 0.3011111111111111,
+   "command": "scripts/v2_stage8_transplant.py run month confirm2 300",
+   "log": "logs/v2/slurm-ll2-s8conf-month-86401.out"
+  },
+  {
+   "job": 86402,
+   "name": "ll2-s8conf-symbol",
+   "state": "COMPLETED",
+   "elapsed": "00:20:48",
+   "gpu_hours": 0.3466666666666667,
+   "command": "scripts/v2_stage8_transplant.py run symbol confirm2 300",
+   "log": "logs/v2/slurm-ll2-s8conf-symbol-86402.out"
+  },
+  {
+   "job": 86403,
+   "name": "ll2-s7conf-int",
+   "state": "COMPLETED",
+   "elapsed": "00:00:38",
+   "gpu_hours": 0.010555555555555556,
+   "command": "scripts/v2_stage8_transplant.py clean integer confirm2 300",
+   "log": "logs/v2/slurm-ll2-s7conf-int-86403.out"
+  },
+  {
+   "job": 86406,
+   "name": "ll2-s9test-wd",
+   "state": "COMPLETED",
+   "elapsed": "00:07:06",
+   "gpu_hours": 0.11833333333333333,
+   "command": "scripts/v2_stage9_lexical.py test weekday A,C",
+   "log": "logs/v2/slurm-ll2-s9test-wd-86406.out"
+  },
+  {
+   "job": 86407,
+   "name": "ll2-s12test",
+   "state": "COMPLETED",
+   "elapsed": "00:00:55",
+   "gpu_hours": 0.015277777777777777,
+   "command": "scripts/v2_stage12_dense.py test",
+   "log": "logs/v2/slurm-ll2-s12test-86407.out"
+  },
+  {
+   "job": 86408,
+   "name": "ll2-s13-weekday",
+   "state": "COMPLETED",
+   "elapsed": "00:01:07",
+   "gpu_hours": 0.01861111111111111,
+   "command": "scripts/v2_stage13_shared.py test weekday",
+   "log": "logs/v2/slurm-ll2-s13-weekday-86408.out"
+  },
+  {
+   "job": 86409,
+   "name": "ll2-s13-month",
+   "state": "COMPLETED",
+   "elapsed": "00:02:11",
+   "gpu_hours": 0.03638888888888889,
+   "command": "scripts/v2_stage13_shared.py test month",
+   "log": "logs/v2/slurm-ll2-s13-month-86409.out"
+  },
+  {
+   "job": 86410,
+   "name": "ll2-s13-symbol",
+   "state": "COMPLETED",
+   "elapsed": "00:02:26",
+   "gpu_hours": 0.04055555555555555,
+   "command": "scripts/v2_stage13_shared.py test symbol",
+   "log": "logs/v2/slurm-ll2-s13-symbol-86410.out"
+  },
+  {
+   "job": 86415,
+   "name": "ll2-s9cal-mo",
+   "state": "COMPLETED",
+   "elapsed": "00:05:51",
+   "gpu_hours": 0.0975,
+   "command": "scripts/v2_stage9_lexical.py calib month",
+   "log": "logs/v2/slurm-ll2-s9cal-mo-86415.out"
+  },
+  {
+   "job": 86416,
+   "name": "ll2-s9calB-mo",
+   "state": "COMPLETED",
+   "elapsed": "00:00:43",
+   "gpu_hours": 0.011944444444444445,
+   "command": "scripts/v2_stage9_lexical.py calibB month",
+   "log": "logs/v2/slurm-ll2-s9calB-mo-86416.out"
+  },
+  {
+   "job": 86417,
+   "name": "ll2-s9calC-mo",
+   "state": "COMPLETED",
+   "elapsed": "00:01:15",
+   "gpu_hours": 0.020833333333333332,
+   "command": "scripts/v2_stage9_lexical.py calibC month",
+   "log": "logs/v2/slurm-ll2-s9calC-mo-86417.out"
+  },
+  {
+   "job": 86422,
+   "name": "ll2-s9test-mo",
+   "state": "COMPLETED",
+   "elapsed": "00:15:22",
+   "gpu_hours": 0.2561111111111111,
+   "command": "scripts/v2_stage9_lexical.py test month A,C",
+   "log": "logs/v2/slurm-ll2-s9test-mo-86422.out"
+  }
+ ]
+}

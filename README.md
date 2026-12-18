@@ -10,6 +10,18 @@ semantic editors trained in one loop work in another?
 * Report (Chinese): [`PILOT_V1_REPORT.md`](PILOT_V1_REPORT.md)
 * Results: `results/pilot_v1/stage{0..6}/` · Figures: `figures/` (PDF + PNG)
 
+**Pilot v2** (branch `cc/pilot-v2`): audit of the v1 "readable but not writable" claim, delta transplantation
+(where does cross-loop editor transfer fail?), lexical controls, loop-1 layerwise dynamics, Jacobian responses, a
+dense-Transformer reference and shared editors.
+
+* Plan (written before any v2 run, incl. logged deviations): [`PILOT_V2_PLAN.md`](PILOT_V2_PLAN.md)
+* Report (Chinese): [`PILOT_V2_REPORT.md`](PILOT_V2_REPORT.md) · run log + GPU ledger: `results/pilot_v2/RUN_LOG.md`, `budget_v2.json`
+* Frozen confirmation config: `configs/pilot_v2_stage8.json` · confirmation-world manifest: `manifests/pilot_v2_confirm_manifest.json`
+* Results: `results/pilot_v2/` (Stage 7 `v1_claim_audit.md`, `matched_probe_editor.csv`; Stage 8 `delta_transplant_*`;
+  `stage9/` … `stage13/`) · Figures: `figures/v2/` (PDF + PNG)
+* Code: `src/looplens/v2/` (fast batched interventions, lexical tasks, dense adapter), `scripts/v2_*.py`;
+  entry point `scripts/run_all.sh v2 <step>`
+
 ## Layout
 
 ```
@@ -43,7 +55,13 @@ scripts/run_all.sh smoke        # unit tests + Stage-0 audit (sbatch) -> MODEL_A
 scripts/run_all.sh stage 1      # data + extraction      (stages 0–6 available)
 scripts/run_all.sh analyze      # regenerate every summary table and figure from saved results
 scripts/run_all.sh budget       # GPU-hour ledger (sacct) -> results/pilot_v1/budget.json
+scripts/run_all.sh v2 test      # Pilot v2 steps: smoke prep val freeze test confirm s7 s9 s10 s11 s12 s13 analyze budget
+scripts/run_all.sh v2 analyze   # regenerate every v2 table/figure from results/pilot_v2 (+ cache for Stage 7/12)
 ```
+
+Pilot v2 per-run Stage-8 parquet files (~175 MB) are not in git; `results/pilot_v2/stage8/RUNS_MANIFEST.json`
+lists their sha256, and `delta_transplant_per_world.parquet` (committed) holds every per-world metric needed to recompute
+the Stage-8 tables (`tests/test_v2_tables.py`).
 
 Resume: every extraction writes `<file>.done.json`; re-running a stage skips completed parts.
 

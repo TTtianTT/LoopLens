@@ -1,0 +1,95 @@
+{
+ "note": "Per-run Stage-8 parquet files are not committed (size). Regenerate with scripts/run_all.sh v2 {val,test,confirm}; delta_transplant_per_world.parquet (committed) holds every per-world metric used by the tables.",
+ "files": {
+  "runs_run_confirm2_month_L12.parquet": {
+   "bytes": 14749176,
+   "rows": 356400,
+   "sha256": "69ff83d0a83c01d592aaceb9aabf3763a0be0bd581363922e448e7e1233bc7b1"
+  },
+  "runs_run_confirm2_month_post.parquet": {
+   "bytes": 14946819,
+   "rows": 356400,
+   "sha256": "ee252eb6d856381b4cfb4c842a32020ccb5927287d4cbebc57c58636885456ce"
+  },
+  "runs_run_confirm2_symbol_L12.parquet": {
+   "bytes": 14701117,
+   "rows": 356400,
+   "sha256": "7e2512fe19951972787a27ed1010f7e0b2558d900602003154dbdb4004afbb7d"
+  },
+  "runs_run_confirm2_symbol_post.parquet": {
+   "bytes": 14961418,
+   "rows": 356400,
+   "sha256": "b5918116ab06900840cbc3605a179a213fdbd81903b9f6d61684a61d85ea35ff"
+  },
+  "runs_run_confirm2_weekday_L12.parquet": {
+   "bytes": 9049160,
+   "rows": 207900,
+   "sha256": "9a1111ee1b8f55e12a89cdf36da7c466a7118c592249974629e71a730d997b52"
+  },
+  "runs_run_confirm2_weekday_post.parquet": {
+   "bytes": 8943499,
+   "rows": 207900,
+   "sha256": "fc6d8355f6bb12e762f03aed7d328fb2e110b994fb5c9b7f382c28b01109e14a"
+  },
+  "runs_run_test_month_L12.parquet": {
+   "bytes": 14772871,
+   "rows": 356400,
+   "sha256": "48f66c40c049c5622ca7caf4bdf48a0c5e8f73cf88b5d4816fe38e77e87b40b7"
+  },
+  "runs_run_test_month_post.parquet": {
+   "bytes": 14943681,
+   "rows": 356400,
+   "sha256": "812eeece867afde0ab2e87999abe7b72ae83b7efe441e3f646fb09994f5b8dec"
+  },
+  "runs_run_test_symbol_L12.parquet": {
+   "bytes": 14715933,
+   "rows": 356400,
+   "sha256": "d9a9d729886f2937dbf2142468bf233bb4f87d00655b17a537a0256a42226ec8"
+  },
+  "runs_run_test_symbol_post.parquet": {
+   "bytes": 14953165,
+   "rows": 356400,
+   "sha256": "82a189f3e78f24addaf8b749467fc134c0550dc30bc2a3aa35960e69132b9d9f"
+  },
+  "runs_run_test_weekday_L12.parquet": {
+   "bytes": 9039856,
+   "rows": 207900,
+   "sha256": "12b0ee6775731d2431cf66c5d34f861b56be8d0f04ac6de5f425efd611d80ec8"
+  },
+  "runs_run_test_weekday_post.parquet": {
+   "bytes": 8959263,
+   "rows": 207900,
+   "sha256": "b575e13354fb45b0e7882ee698a082a62e9c6cdd381a3cccb325e179c1c8f068"
+  },
+  "runs_val_edtrain_month_L12.parquet": {
+   "bytes": 3988933,
+   "rows": 93312,
+   "sha256": "675b21e9906d9cf44917bb97fbc8b51e76be9dd680d26bed3989cad1e2d86ecd"
+  },
+  "runs_val_edtrain_month_post.parquet": {
+   "bytes": 3917521,
+   "rows": 93312,
+   "sha256": "4d60fbdc3fbb8b4418bda4e4a497734fc656da59da9203c50fae2e4def0aab49"
+  },
+  "runs_val_edtrain_symbol_L12.parquet": {
+   "bytes": 3972953,
+   "rows": 93312,
+   "sha256": "b1f391c09e147ac61d7ab040c1c4be8a1fd4e73017a0c4ce167838173979dc6f"
+  },
+  "runs_val_edtrain_symbol_post.parquet": {
+   "bytes": 3935375,
+   "rows": 93312,
+   "sha256": "5fdec570297ea16089062e0194c1ef612c8c67b322ec8d05600c4551f96fdfc4"
+  },
+  "runs_val_edtrain_weekday_L12.parquet": {
+   "bytes": 2328251,
+   "rows": 54432,
+   "sha256": "d3034e90199b87a4bc852f9f38ba038827d9a4eb1fa6761004e7d319358dc66b"
+  },
+  "runs_val_edtrain_weekday_post.parquet": {
+   "bytes": 2285452,
+   "rows": 54432,
+   "sha256": "2e2c9d32501e1cc1841f4546086d0fd22cbb0cfb676d7eba9e68337c515db31b"
+  }
+ }
+}

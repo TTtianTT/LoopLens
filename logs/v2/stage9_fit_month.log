@@ -1,0 +1,6 @@
+month A X {'emb': 1.0, 'it1_post': 1.0, 'it2_post': 1.0, 'it3_post': 1.0, 'it4_post': 1.0, 'it1_L12': 1.0, 'it2_L12': 1.0, 'it3_L12': 1.0, 'it4_L12': 1.0}
+month A n1 {'emb': 0.083, 'it1_post': 1.0, 'it2_post': 1.0, 'it3_post': 1.0, 'it4_post': 1.0, 'it1_L12': 1.0, 'it2_L12': 1.0, 'it3_L12': 1.0, 'it4_L12': 1.0}
+month A last {'emb': 0.083, 'it1_post': 1.0, 'it2_post': 1.0, 'it3_post': 1.0, 'it4_post': 1.0, 'it1_L12': 1.0, 'it2_L12': 1.0, 'it3_L12': 1.0, 'it4_L12': 1.0}
+month C X {'emb': 1.0, 'it1_post': 1.0, 'it2_post': 1.0, 'it3_post': 1.0, 'it4_post': 1.0, 'it1_L12': 1.0, 'it2_L12': 1.0, 'it3_L12': 1.0, 'it4_L12': 1.0}
+month C n1 {'emb': 0.083, 'it1_post': 0.343, 'it2_post': 0.34, 'it3_post': 0.332, 'it4_post': 0.339, 'it1_L12': 0.34, 'it2_L12': 0.343, 'it3_L12': 0.339, 'it4_L12': 0.341}
+month C last {'emb': 0.083, 'it1_post': 1.0, 'it2_post': 1.0, 'it3_post': 1.0, 'it4_post': 1.0, 'it1_L12': 0.999, 'it2_L12': 0.999, 'it3_L12': 1.0, 'it4_L12': 1.0}

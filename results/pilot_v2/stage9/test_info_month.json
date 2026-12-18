@@ -1,0 +1,36 @@
+{
+ "domain": "month",
+ "A": {
+  "n_items": 3600,
+  "n_valid": 3600,
+  "clean_acc": 1.0,
+  "eligible": 1.0
+ },
+ "C": {
+  "n_items": 3600,
+  "n_valid": 3600,
+  "clean_acc": 0.7102777777777778,
+  "eligible": 0.6830555555555555
+ },
+ "sec": 914.2780590057373,
+ "peak_mem_gb": 4.965223424,
+ "env": {
+  "time": "2026-12-18 17:13:44",
+  "host": "node01",
+  "python": "3.12.3",
+  "torch": "2.11.0+cu128",
+  "torch_cuda": "12.8",
+  "transformers": "4.54.1",
+  "slurm_job_id": "86422",
+  "gpu": "NVIDIA B300 SXM6 AC",
+  "gpu_count_visible": 1,
+  "driver": "615.71.09",
+  "model_id": "ByteDance/Ouro-1.4B",
+  "model_revision": "574fa66cb8bf5abdc979642d01cf2b79b16bfab1",
+  "dtype": "torch.bfloat16",
+  "attn_implementation": "sdpa",
+  "T": 4,
+  "L": 24,
+  "d": 2048
+ }
+}

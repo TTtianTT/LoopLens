@@ -1,0 +1,109 @@
+name, memory.total [MiB], driver_version
+NVIDIA B300 SXM6 AC, 275040 MiB, 615.71.09
+CMD: scripts/v2_stage8_transplant.py run symbol test 300
+Fri Dec 18 04:24:37 PM +08 2026
+{'mode': 'run', 'domain': 'symbol', 'namespace': 'test', 'n_worlds': 300, 'n_items': 3600, 'n_valid_pairs': 3600, 'clean_acc': 0.9972222222222222, 'eligible': 0.9944444444444445, 'worlds_hash': '04236a9184ee29e0f07266bc200f15b474e7556695b6a11328815994daabd320'} 46s
+post runs 356400 56s
+tgt_loop                             1      2      3
+cond                   src_loop                     
+C0_identity            1         0.000    NaN    NaN
+                       2           NaN  0.000    NaN
+                       3           NaN    NaN  0.000
+C10_wrong_class        1         0.001  0.001  0.006
+                       2         0.001  0.001  0.002
+                       3         0.002  0.001  0.002
+C11_class_mean         1         0.997  0.690  0.159
+                       2         0.996  0.998  0.940
+                       3         0.994  0.998  0.948
+C12o_scalar_orc        1         0.998  0.997  0.956
+                       2         0.995  0.997  0.953
+                       3         0.993  0.997  0.972
+C12p_scalar_pred       1         0.998  0.997  0.951
+                       2         0.996  0.998  0.940
+                       3         0.995  0.997  0.962
+C1_native              1         0.998    NaN    NaN
+                       2           NaN  0.998    NaN
+                       3           NaN    NaN  0.962
+C2_direct              1           NaN  0.834  0.537
+                       2         0.934    NaN  0.925
+                       3         0.725  0.990    NaN
+C2ctr_direct_tgtcenter 1           NaN  0.983  0.799
+                       2         0.998    NaN  0.946
+                       3         0.998  0.997    NaN
+C2std_direct_tgtstd    1           NaN  0.988  0.721
+                       2         0.998    NaN  0.942
+                       3         0.998  0.996    NaN
+C3_pred_transplant     1           NaN  0.687  0.149
+                       2         0.996    NaN  0.924
+                       3         0.995  0.997    NaN
+C4_oracle_src_delta    1           NaN  0.736  0.226
+                       2         0.995    NaN  0.953
+                       3         0.993  0.997    NaN
+C5_target_patch        1         0.998    NaN    NaN
+                       2           NaN  0.997    NaN
+                       3           NaN    NaN  0.972
+C6_nm_pred_transplant  1           NaN  0.997  0.951
+                       2         0.998    NaN  0.942
+                       3         0.998  0.998    NaN
+C7_nm_oracle_src       1           NaN  0.998  0.956
+                       2         0.998    NaN  0.953
+                       3         0.997  0.997    NaN
+C8_random_nm           1         0.020    NaN    NaN
+                       2           NaN  0.022    NaN
+                       3           NaN    NaN  0.025
+C9_wrong_world         1         0.998  0.690  0.164
+                       2         0.991  0.995  0.898
+                       3         0.991  0.994  0.917
+L12 runs 356400 670s
+tgt_loop                             1      2      3
+cond                   src_loop                     
+C0_identity            1         0.000    NaN    NaN
+                       2           NaN  0.000    NaN
+                       3           NaN    NaN  0.000
+C10_wrong_class        1         0.000  0.000  0.001
+                       2         0.000  0.000  0.001
+                       3         0.000  0.000  0.001
+C11_class_mean         1         0.997  0.998  0.949
+                       2         0.997  0.997  0.960
+                       3         0.998  0.997  0.958
+C12o_scalar_orc        1         0.998  0.997  0.986
+                       2         0.997  0.997  0.992
+                       3         0.997  0.996  0.993
+C12p_scalar_pred       1         0.998  0.998  0.982
+                       2         0.998  0.998  0.983
+                       3         0.998  0.998  0.980
+C1_native              1         0.998    NaN    NaN
+                       2           NaN  0.998    NaN
+                       3           NaN    NaN  0.980
+C2_direct              1           NaN  0.944  0.603
+                       2         0.997    NaN  0.979
+                       3         0.999  0.997    NaN
+C2ctr_direct_tgtcenter 1           NaN  0.988  0.797
+                       2         0.998    NaN  0.978
+                       3         0.998  0.998    NaN
+C2std_direct_tgtstd    1           NaN  0.993  0.853
+                       2         0.997    NaN  0.978
+                       3         0.998  0.998    NaN
+C3_pred_transplant     1           NaN  0.998  0.974
+                       2         0.998    NaN  0.978
+                       3         0.998  0.998    NaN
+C4_oracle_src_delta    1           NaN  0.997  0.986
+                       2         0.997    NaN  0.992
+                       3         0.997  0.996    NaN
+C5_target_patch        1         0.998    NaN    NaN
+                       2           NaN  0.997    NaN
+                       3           NaN    NaN  0.993
+C6_nm_pred_transplant  1           NaN  0.998  0.969
+                       2         0.998    NaN  0.980
+                       3         0.998  0.998    NaN
+C7_nm_oracle_src       1           NaN  0.997  0.987
+                       2         0.998    NaN  0.992
+                       3         0.997  0.997    NaN
+C8_random_nm           1         0.000    NaN    NaN
+                       2           NaN  0.000    NaN
+                       3           NaN    NaN  0.000
+C9_wrong_world         1         0.997  0.995  0.928
+                       2         0.997  0.996  0.939
+                       3         0.998  0.996  0.928
+done 1274.5892770290375
+Fri Dec 18 04:45:58 PM +08 2026

@@ -1,0 +1,79 @@
+{
+ "domain": "weekday",
+ "tasks": {
+  "A": {
+   "n_items": 700,
+   "n_valid_pairs": 700,
+   "clean_acc": 1.0,
+   "clean_acc_by_op_ph": {
+    "id|0": 1.0
+   },
+   "eligible": 1.0,
+   "selected_position": "n1",
+   "selected_it2post_patch": 0.0,
+   "qualifies": false
+  },
+  "B": {
+   "n_items": 6300,
+   "n_valid_pairs": 6300,
+   "clean_acc": 0.06301587301587301,
+   "clean_acc_by_op_ph": {
+    "+1|0": 0.07571428571428572,
+    "+1|1": 0.04,
+    "+1|2": 0.12857142857142856,
+    "+2|0": 0.06714285714285714,
+    "+2|1": 0.054285714285714284,
+    "+2|2": 0.1,
+    "-1|0": 0.027142857142857142,
+    "-1|1": 0.01,
+    "-1|2": 0.06428571428571428
+   },
+   "eligible": 0.0014285714285714286,
+   "selected_position": "last",
+   "selected_it2post_patch": 0.3472222222222222,
+   "qualifies": false,
+   "original_7way_failed": true,
+   "degradation_trials": {
+    "4": {
+     "clean_acc_src": 0.2733333333333333,
+     "clean_acc_cf": 0.18642857142857142,
+     "eligible": 0.017380952380952382,
+     "chance": 0.25
+    },
+    "2": {
+     "clean_acc_src": 0.5073809523809524,
+     "clean_acc_cf": 0.5016666666666667,
+     "eligible": 0.11023809523809523,
+     "chance": 0.5
+    }
+   },
+   "n_way_used": null,
+   "decision": "INCONCLUSIVE: clean accuracy < 0.6 even at 2-way"
+  },
+  "C": {
+   "n_items": 6300,
+   "n_valid_pairs": 6300,
+   "clean_acc": 0.7695238095238095,
+   "clean_acc_by_op_ph": {
+    "+1|0": 0.85,
+    "+1|1": 1.0,
+    "+1|2": 1.0,
+    "+2|0": 0.2357142857142857,
+    "+2|1": 0.48714285714285716,
+    "+2|2": 0.41285714285714287,
+    "-1|0": 0.94,
+    "-1|1": 1.0,
+    "-1|2": 1.0
+   },
+   "eligible": 0.6893650793650794,
+   "chance": 0.14285714285714285,
+   "note": "fallback task (no codebook): Task B as specified failed calibration; deviation logged",
+   "selected_position": "last",
+   "selected_it2post_patch": 0.05873015873015873,
+   "qualifies": false,
+   "capable": true
+  }
+ },
+ "sec": 148.80797910690308,
+ "peak_mem_gb": 4.4842752
+}

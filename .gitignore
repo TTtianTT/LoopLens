@@ -9,3 +9,7 @@ __pycache__/
 *.safetensors
 data/raw/
 logs/srun_*.log
+
+# Pilot v2: per-run Stage-8 files (~175 MB); sha256 in results/pilot_v2/stage8/RUNS_MANIFEST.json
+results/pilot_v2/stage8/runs_*.parquet
+results/pilot_v2/stage10/layerwise_dynamics.partial.csv

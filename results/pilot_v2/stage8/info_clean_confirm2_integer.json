@@ -1,0 +1,12 @@
+{
+ "mode": "clean",
+ "domain": "integer",
+ "namespace": "confirm2",
+ "n_worlds": 300,
+ "n_items": 6000,
+ "n_valid_pairs": 5400,
+ "clean_acc": 0.905,
+ "eligible": 0.8368333333333333,
+ "worlds_hash": "20834da9299c577825f403ae3550ec86ac8dad4e5592c3dd54230861baa321ad",
+ "sec": 31.54311990737915
+}

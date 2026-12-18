@@ -1,0 +1,8 @@
+it1_L07 {'reader_val_acc': 1.0, 'editor_val_mse': 0.015464971944988973, 'state_norm': 44.26349886871733, 'delta_norm': 24.84383971848311}
+it1_L14 {'reader_val_acc': 1.0, 'editor_val_mse': 0.05192298948231661, 'state_norm': 60.81669275751413, 'delta_norm': 29.005940096218026}
+it1_L21 {'reader_val_acc': 1.0, 'editor_val_mse': 0.16707301841747454, 'state_norm': 85.43766423812089, 'delta_norm': 44.44868807695945}
+it1_L28 {'reader_val_acc': 1.0, 'editor_val_mse': 0.411023356670203, 'state_norm': 262.95332157457597, 'delta_norm': 46.65299725334967}
+it1_L04 {'reader_val_acc': 1.0, 'editor_val_mse': 0.0005291992692454992, 'state_norm': 36.38512150106411, 'delta_norm': 20.912267143098962}
+it1_L11 {'reader_val_acc': 1.0, 'editor_val_mse': 0.025911178123315257, 'state_norm': 47.1062266627879, 'delta_norm': 26.21625611588059}
+it1_L18 {'reader_val_acc': 1.0, 'editor_val_mse': 0.15289600103741396, 'state_norm': 71.6658935846167, 'delta_norm': 32.78388031038148}
+it1_L25 {'reader_val_acc': 1.0, 'editor_val_mse': 0.2974076071142304, 'state_norm': 195.43058908827055, 'delta_norm': 60.747690204747244}

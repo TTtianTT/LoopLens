@@ -1,0 +1,33 @@
+{
+ "mode": "run",
+ "domain": "weekday",
+ "namespace": "confirm2",
+ "n_worlds": 300,
+ "n_items": 2100,
+ "n_valid_pairs": 2100,
+ "clean_acc": 0.9995238095238095,
+ "eligible": 0.9990476190476191,
+ "worlds_hash": "c90dd6a387938d2fc64131144e86bbef50ca35bb7f8e39e1ce46fd364f2d27f3",
+ "n_runs_this_job": 415800,
+ "sec": 452.0504195690155,
+ "peak_mem_gb": 4.226231296,
+ "env": {
+  "time": "2026-12-18 16:40:48",
+  "host": "node01",
+  "python": "3.12.3",
+  "torch": "2.11.0+cu128",
+  "torch_cuda": "12.8",
+  "transformers": "4.54.1",
+  "slurm_job_id": "86400",
+  "gpu": "NVIDIA B300 SXM6 AC",
+  "gpu_count_visible": 1,
+  "driver": "615.71.09",
+  "model_id": "ByteDance/Ouro-1.4B",
+  "model_revision": "574fa66cb8bf5abdc979642d01cf2b79b16bfab1",
+  "dtype": "torch.bfloat16",
+  "attn_implementation": "sdpa",
+  "T": 4,
+  "L": 24,
+  "d": 2048
+ }
+}

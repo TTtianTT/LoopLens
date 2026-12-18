@@ -1,0 +1,82 @@
+{
+ "X|it1_post": {
+  "reader_val_acc": 1.0,
+  "editor_val_mse": 0.007298535125901464,
+  "delta_norm": 8.581194260422713
+ },
+ "X|it2_post": {
+  "reader_val_acc": 1.0,
+  "editor_val_mse": 0.017739123110183476,
+  "delta_norm": 11.83290985728193
+ },
+ "X|it3_post": {
+  "reader_val_acc": 1.0,
+  "editor_val_mse": 0.021930591634021578,
+  "delta_norm": 13.382200155198717
+ },
+ "X|it4_post": {
+  "reader_val_acc": 1.0,
+  "editor_val_mse": 0.029442877132733268,
+  "delta_norm": 14.806524306217101
+ },
+ "X|it1_L12": {
+  "reader_val_acc": 1.0,
+  "editor_val_mse": 0.00044022341821638573,
+  "delta_norm": 2.731283898947563
+ },
+ "X|it2_L12": {
+  "reader_val_acc": 1.0,
+  "editor_val_mse": 0.0005365077544361736,
+  "delta_norm": 3.109272311389774
+ },
+ "X|it3_L12": {
+  "reader_val_acc": 1.0,
+  "editor_val_mse": 0.0007032901229027152,
+  "delta_norm": 3.399602961952429
+ },
+ "X|it4_L12": {
+  "reader_val_acc": 1.0,
+  "editor_val_mse": 0.0008797496325403345,
+  "delta_norm": 3.596493086158637
+ },
+ "last|it1_post": {
+  "reader_val_acc": 1.0,
+  "editor_val_mse": 0.005185630485225901,
+  "delta_norm": 4.952007350733482
+ },
+ "last|it2_post": {
+  "reader_val_acc": 1.0,
+  "editor_val_mse": 0.04317585434788596,
+  "delta_norm": 13.91162055033236
+ },
+ "last|it3_post": {
+  "reader_val_acc": 0.9970238095238095,
+  "editor_val_mse": 0.06559208718679646,
+  "delta_norm": 17.878624190014406
+ },
+ "last|it4_post": {
+  "reader_val_acc": 0.9950396825396826,
+  "editor_val_mse": 0.06867638026463675,
+  "delta_norm": 17.724828857422583
+ },
+ "last|it1_L12": {
+  "reader_val_acc": 1.0,
+  "editor_val_mse": 0.00012201688918828872,
+  "delta_norm": 0.6299521423354391
+ },
+ "last|it2_L12": {
+  "reader_val_acc": 1.0,
+  "editor_val_mse": 0.0002658598260242649,
+  "delta_norm": 0.901676336397141
+ },
+ "last|it3_L12": {
+  "reader_val_acc": 1.0,
+  "editor_val_mse": 0.0005952229602803545,
+  "delta_norm": 1.3818610105045177
+ },
+ "last|it4_L12": {
+  "reader_val_acc": 0.9990079365079365,
+  "editor_val_mse": 0.0008245533967405734,
+  "delta_norm": 1.7141599604994626
+ }
+}

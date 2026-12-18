@@ -4,6 +4,8 @@
 #   scripts/run_all.sh stage N          # run one stage (GPU parts via sbatch, CPU parts locally)
 #   scripts/run_all.sh analyze          # recompute all summaries + figures from saved results
 #   scripts/run_all.sh budget           # GPU-hour ledger from sacct
+#   scripts/run_all.sh v2 STEP          # Pilot v2 (see PILOT_V2_PLAN.md); STEP in:
+#        smoke | prep | val | freeze | test | confirm | s7 | s9 | s10 | s11 | s12 | s13 | analyze | budget
 # GPU work is ALWAYS submitted through Slurm (B300q). Extraction steps are resumable: each writes a
 # .done.json marker and is skipped when re-run; delete the marker (and the .npy) to recompute.
 set -euo pipefail
@@ -40,5 +42,35 @@ case "${1:-help}" in
     $PY scripts/analyze_stage2.py; $PY scripts/analyze_stage3.py; $PY scripts/analyze_stage4.py; $PY scripts/analyze_failure_types.py
     $PY scripts/analyze_stage56.py; $PY scripts/write_model_audit.py; $PY scripts/write_run_log.py ;;
   budget) $PY scripts/budget.py ;;
-  *) sed -n 2,7p "$0" ;;
+  v2)
+    # Pilot v2. GPU steps go through sbatch (B300q, 1 GPU). Each step is resumable (per-group parquet / cached states).
+    SBV="sbatch --wait --output=logs/v2/slurm-%x-%j.out scripts/slurm/gpu_job.sbatch"
+    mkdir -p logs/v2
+    case "${2:-}" in
+      smoke)   $SBV scripts/v2_smoke.py ;;
+      prep)    $PY scripts/v2_prep.py ;;                                       # CPU: loop stats, class-mean deltas, std readers
+      val)     for d in weekday month symbol; do $SBV scripts/v2_stage8_transplant.py val $d; done ;;
+      freeze)  $PY scripts/v2_freeze_config.py && $PY scripts/v2_confirm_manifest.py ;;   # writes configs/pilot_v2_stage8.json
+      test)    for d in weekday month symbol; do $SBV scripts/v2_stage8_transplant.py run $d test 300; done
+               $SBV scripts/v2_stage8_transplant.py clean integer test 300 ;;
+      confirm) for d in weekday month symbol; do $SBV scripts/v2_stage8_transplant.py run $d confirm2 300; done   # run ONCE
+               $SBV scripts/v2_stage8_transplant.py clean integer confirm2 300 ;;
+      s7)      $PY scripts/v2_stage7_audit.py && $PY scripts/v2_analyze_misc.py 7 ;;
+      s9)      for d in weekday month; do
+                 $SBV scripts/v2_stage9_lexical.py calib $d; $SBV scripts/v2_stage9_lexical.py calibB $d
+                 $SBV scripts/v2_stage9_lexical.py calibC $d; $PY scripts/v2_stage9_lexical.py fit $d A,C
+                 $SBV scripts/v2_stage9_lexical.py test $d A,C; done
+               $PY scripts/v2_analyze_misc.py 9 ;;
+      s10)     $SBV scripts/v2_stage10_layerwise.py && $PY scripts/v2_analyze_stage10_11.py 10 ;;
+      s11)     $SBV scripts/v2_stage11_jacobian.py && $PY scripts/v2_analyze_stage10_11.py 11 ;;
+      s12)     $SBV scripts/v2_stage12_dense.py prep && $PY scripts/v2_stage12_dense.py fit
+               $SBV scripts/v2_stage12_dense.py test && $PY scripts/v2_analyze_misc.py 12 ;;
+      s13)     for d in weekday month symbol; do $PY scripts/v2_stage13_shared.py fit $d; $SBV scripts/v2_stage13_shared.py test $d; done
+               $PY scripts/v2_analyze_misc.py 13 ;;
+      analyze) $PY scripts/v2_analyze_stage8.py; $PY scripts/v2_stage7_audit.py
+               $PY scripts/v2_analyze_misc.py 7 9 12 13; $PY scripts/v2_analyze_stage10_11.py 10 11 ;;
+      budget)  $PY scripts/v2_analyze_misc.py budget ;;
+      *) sed -n 8,9p "$0"; exit 1 ;;
+    esac ;;
+  *) sed -n 2,9p "$0" ;;
 esac

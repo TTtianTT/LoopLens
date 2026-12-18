@@ -71,8 +71,16 @@ def summarise(df):
             e, l, h = ci[(r.cond, r.src_loop, r.tgt_loop)]
             rows.append(dict(world_set=df.world_set.iloc[0], domain=d, group=g, **r.to_dict(), success=e, lo=l, hi=h,
                              method_class=METHOD_CLASS.get(r.cond, "")))
-        pw.append(piv.stack(["cond", "src_loop", "tgt_loop"], future_stack=True).rename("success").reset_index()
-                  .assign(world_set=df.world_set.iloc[0], domain=d, group=g))
+        # per-world table (committed to git; the per-run files are not): every column of the results table can be
+        # recomputed from it (success CI: world-cluster bootstrap over the per-world means, equal items per world)
+        pwx = x.assign(elig_succ_num=np.where(x.eligible, x.success.astype(float), 0.0)).groupby(
+            ["world", "cond", "src_loop", "tgt_loop"], observed=True).agg(
+            n=("succ", "size"), success=("succ", "mean"), n_eligible=("eligible", "sum"), success_eligible_num=("elig_succ_num", "sum"),
+            local_decode_target=("local_decode_target", "mean"), target_prob=("target_prob", "mean"), margin=("margin", "mean"),
+            margin_change=("margin_change", "mean"), delta_norm=("delta_norm", "mean"), cos_native=("cos_native", "mean"),
+            cos_oracle=("cos_oracle", "mean"), rel_l2_to_target=("rel_l2_to_target", "mean"), retain_source=("retain_source", "mean"),
+            unrelated=("unrelated", "mean"), alt_hit=("alt_hit", "mean")).reset_index()
+        pw.append(pwx.assign(world_set=df.world_set.iloc[0], domain=d, group=g))
     return pd.DataFrame(rows), pd.concat(pw, ignore_index=True)
 
 
@@ -121,7 +129,9 @@ def cases(res, con):
                         caseC=bool(x54.lo > 0 and c5 - c7 >= 0.20),
                         recovery_C7=(c7 - c4) / gap54 if gap54 >= 0.05 else np.nan,
                         recovery_C12o=(c12 - c4) / gap54 if gap54 >= 0.05 else np.nan,
-                        caseD=bool(gap54 >= 0.05 and max(c7, c12) - c4 >= 0.5 * gap54)))
+                        caseD=bool(gap54 >= 0.05 and max(c7, c12) - c4 >= 0.5 * gap54),
+                        # descriptive flag (not a plan rule): did direct transfer actually fail here? (native − C2 ≥ 10 pp)
+                        direct_failed=bool(nat - c2 >= 0.10)))
     return pd.DataFrame(out)
 
 
@@ -173,12 +183,15 @@ def fig_decomposition(res, ws):
                 vals, los, his = [], [], []
                 for (i, j) in pairs:
                     key = (cond, j, j) if cond == "C5_target_patch" else (cond, i, j)
+                    if key not in x.index:  # group not run for this world set
+                        vals.append(np.nan); los.append(np.nan); his.append(np.nan)
+                        continue
                     z = x.loc[key]
                     vals.append(z.success * 100); los.append(z.lo * 100); his.append(z.hi * 100)
                 xs = np.arange(len(pairs)) + (k - 2) * w
                 ax.bar(xs, vals, w * 0.92, color=col, label=lab, yerr=[np.subtract(vals, los), np.subtract(his, vals)],
                        error_kw=dict(lw=0.6, ecolor=P.INK2, capsize=0))
-            nat = [x.loc[("C1_native", j, j)].success * 100 for (i, j) in pairs]
+            nat = [x.loc[("C1_native", j, j)].success * 100 if ("C1_native", j, j) in x.index else np.nan for (i, j) in pairs]
             for n_, v in enumerate(nat):
                 ax.plot([n_ - 0.42, n_ + 0.42], [v, v], color=P.ROLE["native"], lw=1.4, ls="--",
                         label="C1 native editor (target loop)" if n_ == 0 else None)
@@ -188,10 +201,11 @@ def fig_decomposition(res, ws):
             ax.set_title(f"{d} · {g}", loc="left")
             if c_ == 0:
                 ax.set_ylabel("causal success (%)")
-    axes[0, 1].legend(frameon=False, loc="lower right", fontsize=6.5, ncol=2)
+    h, l = axes[0, 0].get_legend_handles_labels()
+    fig.legend(h, l, frameon=False, loc="lower center", ncol=6, fontsize=7, bbox_to_anchor=(0.5, 0.0))
     fig.suptitle(f"Operational decomposition of direct-transfer failure ({ws.replace('_', ' ')} worlds; 95% world-cluster CIs). "
                  "C4, C5, C7 use true counterfactual states (oracle diagnostics).", x=0.01, ha="left", fontsize=8.5)
-    fig.tight_layout()
+    fig.tight_layout(rect=(0, 0.05, 1, 1))
     P.save(fig, FIG / f"delta_transplant_decomposition_{ws}")
 
 
@@ -210,7 +224,7 @@ def main():
     res, con, pw, cs = (pd.concat(x, ignore_index=True) for x in (R, C, W, K))
     res.to_csv(OUT / "delta_transplant_results.csv", index=False)
     con.to_csv(OUT / "delta_transplant_paired_ci.csv", index=False)
-    pw.to_parquet(OUT / "delta_transplant_per_world.parquet")
+    pw.to_parquet(OUT / "delta_transplant_per_world.parquet", compression="zstd", compression_level=9)
     cs.to_csv(OUT / "delta_transplant_cases.csv", index=False)
     for ws in res.world_set.unique():
         for g in ("post", "L12"):
@@ -221,7 +235,9 @@ def main():
     for ext in ("pdf", "png"):
         shutil.copy(FIG / f"delta_transplant_heatmaps_{main_ws}_post.{ext}", OUT / f"delta_transplant_heatmaps.{ext}")
         shutil.copy(FIG / f"delta_transplant_decomposition_{main_ws}.{ext}", OUT / f"delta_transplant_decomposition.{ext}")
-    print(cs.groupby(["world_set", "domain", "group"])[["caseA", "caseB", "caseC", "caseD"]].sum().to_string())
+    cs["caseA_where_direct_failed"] = cs.caseA & cs.direct_failed
+    cs.to_csv(OUT / "delta_transplant_cases.csv", index=False)
+    print(cs.groupby(["world_set", "domain", "group"])[["direct_failed", "caseA", "caseA_where_direct_failed", "caseB", "caseC", "caseD"]].sum().to_string())
 
 
 if __name__ == "__main__":

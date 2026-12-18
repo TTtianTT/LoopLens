@@ -1,0 +1,5 @@
+weekday A X {'emb': 1.0, 'it1_post': 1.0, 'it2_post': 1.0, 'it3_post': 1.0, 'it4_post': 1.0, 'it1_L12': 1.0, 'it2_L12': 1.0, 'it3_L12': 1.0, 'it4_L12': 1.0}
+weekday A n1 {'emb': 0.143, 'it1_post': 1.0, 'it2_post': 1.0, 'it3_post': 1.0, 'it4_post': 1.0, 'it1_L12': 1.0, 'it2_L12': 1.0, 'it3_L12': 1.0, 'it4_L12': 1.0}
+weekday A last {'emb': 0.143, 'it1_post': 1.0, 'it2_post': 1.0, 'it3_post': 1.0, 'it4_post': 1.0, 'it1_L12': 1.0, 'it2_L12': 1.0, 'it3_L12': 1.0, 'it4_L12': 1.0}
+weekday C X {'emb': 1.0, 'it1_post': 1.0, 'it2_post': 1.0, 'it3_post': 1.0, 'it4_post': 1.0, 'it1_L12': 1.0, 'it2_L12': 1.0, 'it3_L12': 1.0, 'it4_L12': 1.0}
+weekday C last {'emb': 0.143, 'it1_post': 1.0, 'it2_post': 1.0, 'it3_post': 0.997, 'it4_post': 0.995, 'it1_L12': 1.0, 'it2_L12': 1.0, 'it3_L12': 1.0, 'it4_L12': 0.999}

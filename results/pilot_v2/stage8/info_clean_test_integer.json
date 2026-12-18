@@ -1,0 +1,12 @@
+{
+ "mode": "clean",
+ "domain": "integer",
+ "namespace": "test",
+ "n_worlds": 300,
+ "n_items": 6000,
+ "n_valid_pairs": 5400,
+ "clean_acc": 0.9116666666666666,
+ "eligible": 0.8431666666666666,
+ "worlds_hash": "32eaeaf51fa14fb088860871da4cdffd53a7b539a7adf53884149672c7f12b87",
+ "sec": 55.446192502975464
+}

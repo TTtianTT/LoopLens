@@ -131,6 +131,9 @@ def matched(world_set="v1_test"):
                         e, lo, hi = paired_diff(nat.astype(float), tr.astype(float), worlds)
                         r[f"probe_gap_{lab}"], r[f"probe_gap_{lab}_lo"], r[f"probe_gap_{lab}_hi"] = e, lo, hi
                     # editor outcomes, same items (key = world, query)
+                    if ed is None and (s8 is None or not (s8.group == group).any()):
+                        rows.append(r)  # no editor runs for this domain/world set (integer confirm2): probe only
+                        continue
                     if ed is not None:
                         e1 = ed[(ed.group_ == group) & (ed.tgt_loop == j)]
                         nat_r = e1[e1.cond == "C1_native"].set_index(["world", "query"]).reindex(keys)

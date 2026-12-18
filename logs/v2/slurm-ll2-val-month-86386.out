@@ -1,0 +1,25 @@
+name, memory.total [MiB], driver_version
+NVIDIA B300 SXM6 AC, 275040 MiB, 615.71.09
+CMD: scripts/v2_stage8_transplant.py val month
+Fri Dec 18 04:18:08 PM +08 2026
+{'mode': 'val', 'domain': 'month', 'namespace': 'edtrain', 'n_worlds': 48, 'n_items': 576, 'n_valid_pairs': 576, 'clean_acc': 1.0, 'eligible': 1.0, 'worlds_hash': '520688760677e18e455ee6cd8095ce4d524bee7c568fe17b9ecde53ee9e5fb82'} 16s
+post runs 93312 18s
+tgt_loop                       1      2      3
+cond             src_loop                     
+C12o_scalar_orc  1         0.828  0.748  0.608
+                 2         0.861  0.806  0.700
+                 3         0.852  0.838  0.748
+C12p_scalar_pred 1         0.815  0.728  0.544
+                 2         0.851  0.779  0.607
+                 3         0.842  0.793  0.629
+L12 runs 93312 153s
+tgt_loop                       1      2      3
+cond             src_loop                     
+C12o_scalar_orc  1         0.830  0.797  0.741
+                 2         0.844  0.828  0.786
+                 3         0.856  0.845  0.813
+C12p_scalar_pred 1         0.798  0.772  0.671
+                 2         0.818  0.785  0.683
+                 3         0.816  0.783  0.683
+done 287.300386428833
+Fri Dec 18 04:23:02 PM +08 2026
