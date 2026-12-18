@@ -1,0 +1,374 @@
+{
+ "pilot": "v4",
+ "plan": "PILOT_V4_PLAN.md",
+ "branch": "cc/pilot-v4",
+ "models": {
+  "main": {
+   "id": "ByteDance/Ouro-1.4B",
+   "revision": "574fa66cb8bf5abdc979642d01cf2b79b16bfab1"
+  },
+  "stage24": {
+   "id": "ByteDance/Ouro-2.6B",
+   "revision": "1ed04250da1a9936042725d302e81c8fa2ab5abd"
+  },
+  "dtype": "bfloat16",
+  "loops": 4,
+  "exit_at_step": 3
+ },
+ "confirmation_set": {
+  "namespace": "confirm4",
+  "worlds": [
+   0,
+   299
+  ],
+  "template": "T2",
+  "position": "query token",
+  "manifest": "manifests/pilot_v4_confirm_manifest.json"
+ },
+ "donor_pool": {
+  "namespace": "edtrain",
+  "worlds": [
+   0,
+   191
+  ]
+ },
+ "validation": {
+  "namespace": "edtrain",
+  "worlds": [
+   192,
+   239
+  ]
+ },
+ "exploration": {
+  "1.4B": "confirm3 0-63 (Stages 20-22), 0-31 (Stage 23)",
+  "2.6B": "o26test 0-63"
+ },
+ "stage20": {
+  "domains": [
+   "weekday",
+   "month",
+   "symbol"
+  ],
+  "site_groups": {
+   "weekday": [
+    "post",
+    "L12"
+   ],
+   "month": [
+    "post",
+    "L12"
+   ],
+   "symbol": [
+    "post"
+   ]
+  },
+  "pairs": [
+   [
+    1,
+    3
+   ],
+   [
+    3,
+    1
+   ],
+   [
+    2,
+    3
+   ]
+  ],
+  "conditions": {
+   "weekday|month": [
+    "A",
+    "C",
+    "E",
+    "H",
+    "J",
+    "K",
+    "R1",
+    "R2",
+    "R3",
+    "R4",
+    "R5",
+    "R6"
+   ],
+   "symbol": [
+    "A",
+    "C",
+    "E",
+    "H",
+    "R1",
+    "R4",
+    "R5"
+   ]
+  },
+  "n_random_directions": 8,
+  "r3_min_intersection_dim": 4,
+  "degenerate_eps": 1e-06,
+  "min_sin_h_t": 1e-06,
+  "seed": "seed_for(namespace, domain, group, i, j, letter) [v3 scheme], direction index k",
+  "primary": "C - R1, post, weekday+month pooled (domain-stratified), pairs averaged within world",
+  "contrasts": [
+   "C-R1",
+   "C-R2",
+   "C-R3",
+   "C-R4",
+   "R1-E",
+   "C-E",
+   "C-R5",
+   "C-R6",
+   "C-H",
+   "C-J",
+   "C-K"
+  ]
+ },
+ "stage21": {
+  "domains": [
+   "weekday",
+   "month"
+  ],
+  "site": "post",
+  "pairs": [
+   [
+    1,
+    3
+   ],
+   [
+    3,
+    1
+   ],
+   [
+    2,
+    3
+   ]
+  ],
+  "donors": {
+   "D1": "A->B",
+   "D2": "A->C",
+   "D3": "C->B",
+   "D4": "C->D",
+   "D5": "B->A",
+   "D6": "random",
+   "D7": "A->B recipient world (= C)"
+  },
+  "groups": {
+   "G1": "norm only",
+   "G2": "v3 C projection on t + donor orthogonal direction",
+   "G3": "span(h,t) double matching + donor residual direction"
+  },
+  "n_D6_directions": {
+   "G1": 2,
+   "G2": 4,
+   "G3": 4
+  },
+  "schedule": "looplens.v4.design.s21_schedule",
+  "factorial": "per world: same_source = D2-D4, same_target = D3-D4, interaction = D1-D2-D3+D4; primary group G3",
+  "metrics": [
+   "success",
+   "retention",
+   "donor-target hit",
+   "unrelated",
+   "dlogit_B",
+   "dlogit_A",
+   "dlogit_donor_target",
+   "d(logit_B - logit_A)"
+  ]
+ },
+ "stage22": {
+  "domains": [
+   "weekday",
+   "month"
+  ],
+  "site": "post",
+  "within_loops": [
+   3,
+   1
+  ],
+  "cross_pairs": [
+   [
+    1,
+    3
+   ],
+   [
+    3,
+    1
+   ],
+   [
+    2,
+    3
+   ]
+  ],
+  "split": "looplens.v4.design.graph_split (seed v4-graph-<domain>, 1/3 of unordered pairs held out, both directions)",
+  "conditions": [
+   "T1",
+   "T2 (oracle ref)",
+   "T3",
+   "T4",
+   "T5",
+   "T6 x2",
+   "T7",
+   "T8"
+  ],
+  "variants": [
+   "raw",
+   "nm"
+  ],
+  "cross_variants": [
+   "raw",
+   "train_scale",
+   "s3_scale",
+   "oracle_nm"
+  ]
+ },
+ "stage23": {
+  "domains": [
+   "weekday",
+   "month"
+  ],
+  "site": "post",
+  "pairs": [
+   [
+    1,
+    3
+   ],
+   [
+    3,
+    1
+   ]
+  ],
+  "worlds": [
+   0,
+   299
+  ],
+  "taus": [
+   0,
+   0.25,
+   0.5,
+   0.75,
+   1.0
+  ],
+  "R_path_energy": 0.99,
+  "R_emp": "uncentred PCA of all ordered class-pair deltas at the target loop, edtrain 0-191, 90%, <= 64",
+  "R_shared": "pooled unit R_path rows on edtrain 0-31, 90%, <= 64",
+  "n_dirs": {
+   "F1": 2,
+   "F2": 2,
+   "F5": 2,
+   "F1x": 4,
+   "F2x": 4,
+   "R1": 4
+  },
+  "gradient": "reverse mode, one backward per margin index (retain_graph), BF16 model; FP32/FD checked in smoke"
+ },
+ "stage24": {
+  "domains": [
+   "weekday",
+   "month"
+  ],
+  "site": "post",
+  "pairs": [
+   [
+    1,
+    3
+   ],
+   [
+    3,
+    1
+   ],
+   [
+    2,
+    3
+   ]
+  ],
+  "conditions": [
+   "A",
+   "C",
+   "C4",
+   "E",
+   "H",
+   "F_cm",
+   "I_cm",
+   "R1",
+   "R4",
+   "N0",
+   "N1",
+   "C3",
+   "S3"
+  ],
+  "n_random_directions": 8,
+  "n1_alpha": {
+   "weekday|1": 1.0,
+   "weekday|3": 1.25,
+   "month|1": 1.0,
+   "month|3": 1.5
+  },
+  "n1_rule": "v2 rule on edtrain 192-239"
+ },
+ "statistics": {
+  "unit": "world",
+  "aggregation": "runs -> item (mean over directions) -> world (mean over items, pairs)",
+  "bootstrap": {
+   "B": 2000,
+   "seed": 3101,
+   "pooled_domains": "stratified by domain"
+  },
+  "primary_success": "unconditional; eligible-only reported"
+ },
+ "decision_rules": {
+  "A": "C-R1 >= 10 pp, CI lower > 0, and C-R1 CI lower > 0 in weekday and in month separately",
+  "B": "C-R1 <= 3 pp (point) and R1-E >= 10 pp with CI lower > 0",
+  "C": "S21 G3: beta_s on dlogit_A CI<0 and |beta_s(dl_A)| >= 2|beta_s(dl_B)|; beta_t on dlogit_B CI>0 and |beta_t(dl_B)| >= 2|beta_t(dl_A)|",
+  "D": "S21 G3: beta_st on d(logit_B - logit_A) CI lower > 0 and beta_st on success >= 5 pp with CI lower > 0",
+  "E": "S22 within-loop raw, loops 3+1 pooled: T3-T6 >= 10 pp and T3-T7 >= 10 pp (CI lower > 0) and T2-T3 CI upper <= 5 pp",
+  "F": "S23: some R (dim <= 64): F1x-R1 >= (C-R1)/2 with CI lower > 0 and C-F2x >= 10 pp with CI lower > 0 (n/a if C-R1 < 5 pp)",
+  "G": "S24: 1.4B Stage 20 outcome class reproduces on 2.6B and C-E CI lower > 0",
+  "note": "none of these establishes a causal role of weight sharing"
+ },
+ "budget": {
+  "cap_gpu_h": 4.0,
+  "stop_rule": "no job submitted whose estimate would exceed the cap; cuts in PLAN order"
+ },
+ "artifacts_sha256": {
+  "PILOT_V4_PLAN.md": "87c89bd808187d6a2d4ac3c0af4597f711531286c68f253d230525b70c8e3390",
+  "manifests/pilot_v4_confirm_manifest.json": "00c30ba3e2068bc42b28966df53830e14251c0c0705ddcdedb05858ff1a22aca",
+  "cache/pilot_v4/o26/o26_prep_info.json": "12980bc25122ceab32a64574301a97ffd34669d0a0c48bc060b89ac84ec17639",
+  "cache/pilot_v4/clean_confirm4_weekday.npz": "6610e3825fdd6c4862ca298a9f5e549fd88969ca363d121b180a91764bfe9304",
+  "cache/pilot_v4/clean_confirm4_month.npz": "4e1062e95090ff12b38c04d31b8fef14810427ea71779fc7f87e5b7fa4a6e1ac",
+  "cache/pilot_v4/clean_confirm4_symbol.npz": "a5356aca516c10051d760c62ab4e7e349c0a8fd50462a8bd656353ed2231f577",
+  "cache/pilot_v4/o26/o26_confirm4_weekday.npz": "d58daf4baf19fc7b4dcbc1c38f7bf859d9c8f10fccaff370ce93689bfaf9d575",
+  "cache/pilot_v4/o26/o26_confirm4_month.npz": "52252680c2e10a2e876268e1f3a0f830090436a3e7a772e5809a238c269e99a5",
+  "cache/pilot_v3/prep_weekday.pt": "f13f1bcb562c6a130a53c036eeec2764c09d67573c3537a00cf2f028bedb9028",
+  "cache/pilot_v3/prep_month.pt": "f520b15bd8e9e3cd62690983b66b8c6b03cf61c8d602bb91fd8ae00cda500040",
+  "cache/pilot_v3/prep_symbol.pt": "9cce92f49b6a1e27e8ba1b82c3b35b5bc79dd6665be4743b331a2d28fd99a97d",
+  "cache/stage4/edtrain_weekday_states.npy": "b05c46041f1af59cd9631bdc35acdc61cbde9b5dfdf5a8d8df8fd51b2f3a89db",
+  "cache/stage4/edtrain_weekday_items.json": "ea702795d8065849be63bdcc958eecf8d3ce3f6186cf00b8897d9328fb087fd1",
+  "cache/stage4/edtrain_weekday_states.done.json": "011cf9589d8b40f07ec16a699841a598558dac761e96efcc2bbc0c64c1bf1987",
+  "cache/stage4/edtrain_month_states.npy": "287f4604daff3e4ed18f03d389efba7d51f83715168cc453593298751accc9df",
+  "cache/stage4/edtrain_month_items.json": "6b106f1d19041c61544657dbc4c9c932537acbf97ff542a22202cf0153abcff3",
+  "cache/stage4/edtrain_month_states.done.json": "f219d030ae3ed4e9ba6e1025e53fb53e5e7cce9d26769a91beeb31e791958ce0",
+  "cache/pilot_v3/stage19/o26_fit_weekday.pt": "db4792fb6e8e1c3128048ef079d3731ac45141e7a285e9f00fc3b15c3f7bbeee",
+  "cache/pilot_v3/stage19/o26_fit_month.pt": "13fd01a609ecbe2b3a81ee04331b2306f4715f5bb86c11f739fec71cf85cbb9a",
+  "cache/pilot_v3/stage19/o26_edtrain_weekday.npz": "b6d2af8c12b39bc27a10502980dcad881f79a6fb5cad30d67eb4cc8760c6f1d2",
+  "cache/pilot_v3/stage19/o26_edtrain_month.npz": "69029e9ae833a1a350c2e47b93d5788c6c8384423f785589d722acb175ef8bd5"
+ },
+ "code_sha256": {
+  "scripts/v4_codebook.py": "d2cef88a3b1cb7661d2c4258de382ae5ecd0d4be4344b342f1b288bf1318f5ea",
+  "scripts/v4_jacobian.py": "5aec24029a8390e677bd1fb356980083a526322d19027f643f067bc859eb242e",
+  "scripts/v4_o26.py": "079691d3d7623184f58f08e8d2d896fc1f1d7af08968980d3f7490270afaee9a",
+  "scripts/v4_freeze.py": "84f1958b2fe27b3afa405c4494b2ad0cbe870d2c028c4071eb4c04f25c66876c",
+  "scripts/v3_codebook.py": "948e07ca36c83fa591485e5f95e90c1b70fc0db84fc3afd94a85196016493ab7",
+  "scripts/v3_stage19.py": "81d3980dc3cfe86b278f5a05188f56f7145f38415b295264cbde2bff573611d2",
+  "src/looplens/v4/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "src/looplens/v4/design.py": "dee0f3b481a897fca6ce1b3ce3b709b59526f4108650544a2721e8bf1fb879f3",
+  "src/looplens/v4/radial.py": "9823c755aaa9d8ff736ff5f38773159565756a6cfbe288f1e1d73674189c163c",
+  "src/looplens/v4/runner.py": "c74b31b856e7f0f81942d961cb880de85a3f5fc23991c390e32b0a9ab150a71d",
+  "src/looplens/v3/controls.py": "99d52695df0d2b17856f430fa3620ce625f6d0e03b82c165b6abf1cd0c875c0a",
+  "src/looplens/v3/freeze.py": "c65ed6e996c0bfe2c1d266b45ef42d05a0bc4f98371c20706756fa7b0b6541d4",
+  "src/looplens/v3/stats.py": "013e7ead5e2bf26ffbd32c6c61bd1ff93ab37d5e55a4d29c275779bffdae0e0a",
+  "src/looplens/v2/core.py": "9e756da5dff5b4b2d8720548a78fb5d2e297d2f7c268367d8650fd2ada9b1bb6",
+  "src/looplens/models/ouro_adapter.py": "f36988780dee07fdd17b26154c424c0af9743f855bbf23f835f309494f587b51",
+  "src/looplens/models/loop_hooks.py": "e27e212881adc0a61511629a480e99c00a4dee69a869190b8a6a8e9eb88e34af",
+  "src/looplens/data/codebook.py": "71f341c6c09945af7f71f12d614c41c59b21b095403386cacb84a031babba3ff",
+  "src/looplens/data/templates.py": "008cc5059eabbe9d1c85647a328859d24c1a4cb097af019b54b6a68d4b69f558"
+ },
+ "sha256_of_content": "e25a80c7e0988c078edb12e8331651c0ac34af9b3a1f734c6d4ca673da9111fa"
+}

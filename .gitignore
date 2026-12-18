@@ -17,3 +17,6 @@ results/pilot_v2/stage10/layerwise_dynamics.partial.csv
 # Pilot v3: per-run files; sha256 in results/pilot_v3/RUNS_MANIFEST.json
 results/pilot_v3/runs/*_runs.parquet
 results/pilot_v3/stage18/runs_*.parquet
+
+# Pilot v4: per-run files; sha256 in results/pilot_v4/RUNS_MANIFEST.json
+results/pilot_v4/runs/*_runs.parquet
