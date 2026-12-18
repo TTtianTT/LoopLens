@@ -757,7 +757,7 @@ sbatch --job-name=ll5-c26-weekday --output=logs/v5/slurm-%x-%j.out scripts/slurm
    - 建议先做便宜的步骤：C 强度匹配的层对、再加 1–2 个 dense 模型、2.6B 中点消融。只有 looped 模型在这些对照下仍系统性更紧凑，才值得单独立项做小规模受控训练（同数据、looped vs 非 looped）。本轮按要求没有训练任何 backbone。
 10. **GPU、分支、提交、报告路径**
     - v5 用 3.65 GPU-h（上限 6；确认 2.33、探索 0.74、smoke 0.59），累计 v1–v5 15.21 GPU-h。
-    - 分支 `cc/pilot-v5`，冻结提交 `9bdab3d`，最终提交见推送记录。
+    - 分支 `cc/pilot-v5`，冻结提交 `9bdab3d`，结果提交 `4a30588`（其后只有一个记录此哈希的报告提交）。
     - 报告 `PILOT_V5_REPORT.md`；计划 `PILOT_V5_PLAN.md`；确认表 `results/pilot_v5/confirm/`（汇总 `report_tables.md`）；图 `figures/v5/`（PDF + PNG；探索版在 `figures/v5/explore/`）；配置 `configs/pilot_v5_confirm.json`；清单 `manifests/pilot_v5_confirm_manifest.json`。
 
 ## 附录 B：探索 vs 确认
