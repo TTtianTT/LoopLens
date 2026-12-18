@@ -67,7 +67,7 @@ Within-loop vs cross-loop accuracy of a reader trained at loop r and applied to 
 - query position +5: within-loop 98.9%, cross-loop 25.0–84.5%
 - query position +6 (final): within-loop 99.9%, cross-loop 21.2–97.5%
 
-The answer is linearly decodable from the question/suffix states (so the information is present), but those states are not causally sufficient (patch 0%): at the query, the model re-reads the context through attention. Decodability without causal sufficiency is exactly why a reader-based success criterion would be misleading here.
+The answer is linearly decodable from the question/suffix states (so the information is present), but those states are not causally sufficient (patch 0%), consistent with the answer being re-read from the context attribute tokens through attention at later positions. Decodability without causal sufficiency is exactly why a reader-based success criterion would be misleading here.
 
 ## 5. What was run instead (labelled lexical replication, never used for Case F)
 
@@ -94,6 +94,28 @@ Editors/transplants at the attribute token (q_attr) — a lexical position. Resu
 - C5_target_patch − C7_nm_src_oracle: +0.3 pp [+0.1, +0.7] (n = 100 worlds)
 - E_cos_random − D_random_nm: +86.0 pp [+84.3, +87.7] (n = 100 worlds)
 - C7_nm_src_oracle − F_wrong_attr_nm: +98.4 pp [+97.4, +99.2] (n = 100 worlds)
+
+### confirmation (bconfirm3)
+
+| condition | L1→L3 | L2→L3 | L3→L1 |
+|---|---|---|---|
+| C5_target_patch | 97.6 [96.7, 98.3] | 97.6 [96.7, 98.3] | 99.2 [98.8, 99.7] |
+| N0_native | 97.8 [97.0, 98.6] | 97.8 [97.0, 98.6] | 99.0 [98.4, 99.5] |
+| C2_direct | 97.2 [96.3, 98.1] | 98.2 [97.5, 98.9] | 98.0 [97.2, 98.7] |
+| C3_pred_transplant | 74.7 [74.3, 74.9] | 98.2 [97.4, 98.8] | 99.5 [99.1, 99.8] |
+| C4_src_oracle | 74.2 [73.7, 74.7] | 96.3 [95.3, 97.2] | 99.3 [98.8, 99.8] |
+| C7_nm_src_oracle | 98.3 [97.6, 99.0] | 98.4 [97.7, 99.1] | 98.8 [98.2, 99.4] |
+| E_cos_random | 81.2 [80.0, 82.3] | 92.5 [91.4, 93.6] | 88.5 [87.4, 89.5] |
+| D_random_nm | 2.6 [1.9, 3.3] | 3.1 [2.4, 3.9] | 0.6 [0.3, 0.9] |
+| F_wrong_attr_nm | 0.1 [0.0, 0.2] | 0.0 [0.0, 0.0] | 0.0 [0.0, 0.0] |
+
+- C7_nm_src_oracle − E_cos_random: +11.1 pp [+10.2, +12.0] (n = 300 worlds)
+- C3_pred_transplant − N0_native: -7.4 pp [-7.9, -7.0] (n = 300 worlds)
+- C2_direct − N0_native: -0.4 pp [-0.8, -0.1] (n = 300 worlds)
+- C7_nm_src_oracle − C4_src_oracle: +8.6 pp [+8.1, +9.1] (n = 300 worlds)
+- C5_target_patch − C7_nm_src_oracle: -0.4 pp [-0.8, -0.1] (n = 300 worlds)
+- E_cos_random − D_random_nm: +85.3 pp [+84.2, +86.3] (n = 300 worlds)
+- C7_nm_src_oracle − F_wrong_attr_nm: +98.5 pp [+97.9, +99.0] (n = 300 worlds)
 
 ## 6. Verdict
 

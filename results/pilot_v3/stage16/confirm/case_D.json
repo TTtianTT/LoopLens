@@ -1,0 +1,10 @@
+{
+ "primary_scalar": "S3_example_norm",
+ "N1_minus_primary": {
+  "diff": 0.010718694885361554,
+  "lo": 0.009075892857142857,
+  "hi": 0.012475914902998236,
+  "n_worlds": 900.0
+ },
+ "case_D": true
+}

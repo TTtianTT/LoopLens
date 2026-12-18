@@ -1,0 +1,4 @@
+stage,n_cells,max_abs_diff_pp,p95_abs_diff_pp,median_abs_diff_pp,worst_cell
+stage14,234,5.095238095238108,1.752430555555552,0.30555555555553116,post|weekday|L1→L3|B_src_oracle
+stage16,504,3.6666666666666847,1.7990079365079348,0.33333333333332993,post|weekday|L2→L3|S8_oracle_norm
+stage17,324,3.9999999999999925,1.3809523809523827,0.3333333333333077,post|weekday|AVG_train_loops|1

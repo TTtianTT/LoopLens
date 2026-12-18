@@ -1,0 +1,44 @@
+{
+ "weekday|it1_post": {
+  "val_mse": 0.013359606972144807,
+  "lam_rel": 0.01,
+  "n_fit_pairs": 1344,
+  "n_val_pairs": 336,
+  "delta_norm": 11.471879619476612
+ },
+ "weekday|it2_post": {
+  "val_mse": 0.024772062352270124,
+  "lam_rel": 0.1,
+  "n_fit_pairs": 1344,
+  "n_val_pairs": 336,
+  "delta_norm": 13.677529586481192
+ },
+ "weekday|it3_post": {
+  "val_mse": 0.022084731530687813,
+  "lam_rel": 0.1,
+  "n_fit_pairs": 1344,
+  "n_val_pairs": 336,
+  "delta_norm": 12.95325887987652
+ },
+ "month|it1_post": {
+  "val_mse": 0.0072030121585279095,
+  "lam_rel": 0.01,
+  "n_fit_pairs": 2304,
+  "n_val_pairs": 576,
+  "delta_norm": 10.036142280376396
+ },
+ "month|it2_post": {
+  "val_mse": 0.02121098120050989,
+  "lam_rel": 0.1,
+  "n_fit_pairs": 2304,
+  "n_val_pairs": 576,
+  "delta_norm": 14.020115383270518
+ },
+ "month|it3_post": {
+  "val_mse": 0.019876452109152246,
+  "lam_rel": 0.1,
+  "n_fit_pairs": 2304,
+  "n_val_pairs": 576,
+  "delta_norm": 13.742534901152185
+ }
+}

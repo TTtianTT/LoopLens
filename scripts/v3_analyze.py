@@ -218,7 +218,7 @@ def s14(setname):
     print(json.dumps(cases, indent=1, default=float))
     # ---------------- figures
     for g in ("post", "L12"):
-        fig, axes = plt.subplots(3, 3, figsize=(10.5, 8.2), sharex=True, sharey=True)
+        fig, axes = plt.subplots(3, 3, figsize=(12, 8.6), sharex=True, sharey=True)
         for r_, d in enumerate(DOMS):
             for c_, (i, j) in enumerate(PAIRS14):
                 ax = axes[r_, c_]
@@ -231,7 +231,11 @@ def s14(setname):
                     ax.plot(100 * v.success, yi, "o", ms=4.5, color=FAMILY[cnd], mec="white", mew=0.6)
                     if cnd in ("C_nm_src_oracle", "E_cos_random", "H_flip_perp"):
                         ax.text(100 * v.hi + 2, yi, f"{100 * v.success:.0f}", va="center", fontsize=6, color=INK2)
-                ax.set_yticks(range(len(ys)), [S14_LBL[c] for c in ys] if c_ == 0 else [])
+                ax.set_yticks(range(len(ys)))
+                if c_ == 0:
+                    ax.set_yticklabels([S14_LBL[c] for c in ys])
+                else:
+                    ax.tick_params(labelleft=False)
                 ax.invert_yaxis() if (r_, c_) == (0, 0) else None
                 ax.set_xlim(-3, 108)
                 ax.grid(axis="x", color="#ececec", lw=0.5)
@@ -712,7 +716,24 @@ def s18():
     print(T.pivot_table(index="cond", columns=["ns", "pair"], values="success").round(3).to_string())
 
 
+# ============================================================================ explore vs confirm consistency
+def consistency():
+    out = []
+    for stage, f, keys in (("stage14", "cosine_matched_controls.csv", ["group", "domain", "pair", "cond"]),
+                           ("stage16", "unlabeled_scaling.csv", ["group", "domain", "pair", "cond"]),
+                           ("stage17", "shared_editor_confirm.csv", ["group", "domain", "method", "loop"])):
+        a = pd.read_csv(RES / stage / "explore" / f)
+        b = pd.read_csv(RES / stage / "confirm" / f)
+        m = a.merge(b, on=keys, suffixes=("_explore", "_confirm"))
+        m["abs_diff"] = (m.success_explore - m.success_confirm).abs()
+        out.append({"stage": stage, "n_cells": len(m), "max_abs_diff_pp": 100 * m.abs_diff.max(),
+                    "p95_abs_diff_pp": 100 * m.abs_diff.quantile(0.95), "median_abs_diff_pp": 100 * m.abs_diff.median(),
+                    "worst_cell": "|".join(str(m.loc[m.abs_diff.idxmax(), k]) for k in keys)})
+    pd.DataFrame(out).to_csv(RES / "explore_vs_confirm_consistency.csv", index=False)
+    print(pd.DataFrame(out).round(2).to_string())
+
+
 if __name__ == "__main__":
     mode = sys.argv[1]
     {"s14": lambda: s14(sys.argv[2]), "s16": lambda: s16(sys.argv[2]), "s17": lambda: s17(sys.argv[2]),
-     "geom": geometry_fig, "s18": s18}[mode]()
+     "geom": geometry_fig, "s18": s18, "consistency": consistency}[mode]()

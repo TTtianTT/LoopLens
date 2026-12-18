@@ -1,0 +1,48 @@
+name, memory.total [MiB], driver_version
+NVIDIA B300 SXM6 AC, 275040 MiB, 615.71.09
+CMD: scripts/v3_codebook.py confirm month
+Fri Dec 18 06:50:33 PM +08 2026
+max |recomputed - cached clean logit| on 65 items: 0.0
+{'cache_max_logit_dev': 0.0, 'mode': 'confirm', 'domain': 'month', 'namespace': 'confirm3', 'n_worlds': 300, 'n_items': 3600, 'n_valid': 3600, 'clean_acc': 0.9997222222222222, 'eligible': 0.9994444444444445, 'worlds_hash': '5e67a0e7a080ea20e0f4b04073044a11d721a232aff4d54b93d0c16c3ec502b4', 'clean_source': '/dataset1/zailong/workspace/LoopLens/cache/pilot_v3/clean_confirm3_month.npz'}
+  flushed 50400 runs (total 50400, 721 runs/s)
+  flushed 50400 runs (total 100800, 723 runs/s)
+  flushed 50400 runs (total 151200, 723 runs/s)
+  flushed 50400 runs (total 201600, 723 runs/s)
+  flushed 50400 runs (total 252000, 723 runs/s)
+  flushed 50400 runs (total 302400, 723 runs/s)
+  flushed 50400 runs (total 352800, 723 runs/s)
+  flushed 50400 runs (total 403200, 723 runs/s)
+  flushed 50400 runs (total 453600, 723 runs/s)
+  flushed 50400 runs (total 504000, 723 runs/s)
+  flushed 50400 runs (total 554400, 723 runs/s)
+  flushed 50400 runs (total 604800, 723 runs/s)
+  flushed 50400 runs (total 655200, 723 runs/s)
+  flushed 50400 runs (total 705600, 723 runs/s)
+  flushed 50400 runs (total 756000, 723 runs/s)
+  flushed 50400 runs (total 806400, 724 runs/s)
+  flushed 50400 runs (total 856800, 723 runs/s)
+  flushed 50400 runs (total 907200, 723 runs/s)
+  flushed 50400 runs (total 957600, 724 runs/s)
+post queued 273 blocks 1481s
+  flushed 50400 runs (total 1008000, 723 runs/s)
+  flushed 50400 runs (total 1058400, 722 runs/s)
+  flushed 50400 runs (total 1108800, 724 runs/s)
+  flushed 50400 runs (total 1159200, 723 runs/s)
+  flushed 50400 runs (total 1209600, 724 runs/s)
+  flushed 50400 runs (total 1260000, 724 runs/s)
+  flushed 50400 runs (total 1310400, 723 runs/s)
+  flushed 50400 runs (total 1360800, 723 runs/s)
+  flushed 50400 runs (total 1411200, 723 runs/s)
+  flushed 50400 runs (total 1461600, 723 runs/s)
+  flushed 50400 runs (total 1512000, 724 runs/s)
+  flushed 50400 runs (total 1562400, 724 runs/s)
+  flushed 50400 runs (total 1612800, 724 runs/s)
+  flushed 50400 runs (total 1663200, 723 runs/s)
+  flushed 50400 runs (total 1713600, 724 runs/s)
+  flushed 50400 runs (total 1764000, 724 runs/s)
+  flushed 50400 runs (total 1814400, 723 runs/s)
+  flushed 50400 runs (total 1864800, 724 runs/s)
+L12 queued 522 blocks 2842s
+  flushed 14400 runs (total 1879200, 723 runs/s)
+done 2862 s 1879200 runs
+Fri Dec 18 07:38:23 PM +08 2026

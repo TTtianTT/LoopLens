@@ -1,0 +1,70 @@
+{
+ "results/pilot_v3/runs/confirm_confirm3_month_runs.parquet": {
+  "sha256": "ec9b2cb65f9fafcce8ab1fe30471ef8bd80c422886a7a84ad0dfea057f9089bb",
+  "bytes": 24032183
+ },
+ "results/pilot_v3/runs/confirm_confirm3_symbol_runs.parquet": {
+  "sha256": "d396dfb602d659ea8d034171562c11faf0c139a9ed1705fadfebe075bdc987ac",
+  "bytes": 23000535
+ },
+ "results/pilot_v3/runs/confirm_confirm3_weekday_runs.parquet": {
+  "sha256": "dfa71c6c206074f2a27731f4b41239d4e2ab3b6e3a834325792ce9ac0f5d2861",
+  "bytes": 14146330
+ },
+ "results/pilot_v3/runs/explore_test_month_runs.parquet": {
+  "sha256": "fc64b49792e6fa077daec3c74dde1f2a9558c54a90463cd6e7ab94d94f1b9280",
+  "bytes": 5165288
+ },
+ "results/pilot_v3/runs/explore_test_symbol_runs.parquet": {
+  "sha256": "53b3da7c2481a8e1d0e9c4888a3d2d48b1bd392a47a896f31a5ff159012e36c1",
+  "bytes": 4920633
+ },
+ "results/pilot_v3/runs/explore_test_weekday_runs.parquet": {
+  "sha256": "07eee868276982c83f399b4c831848f390967fd5e719a826952957ee2f021d81",
+  "bytes": 3145493
+ },
+ "results/pilot_v3/runs/o26_o26test_month_runs.parquet": {
+  "sha256": "668a52738505092845fe73b855e35d97a3111182ec0c1a9674881b5bd00de24d",
+  "bytes": 1075216
+ },
+ "results/pilot_v3/runs/o26_o26test_weekday_runs.parquet": {
+  "sha256": "b8c1ab37d96a2de237018e5e72c664c28ec6c5e774ee95e09942d28357871724",
+  "bytes": 651855
+ },
+ "results/pilot_v3/runs/smoke_test_weekday_runs.parquet": {
+  "sha256": "c40ba09b1b8c52012b9edd9cf97fc91314bd0d4771652769a479dfc5eb272e2d",
+  "bytes": 30121
+ },
+ "results/pilot_v3/runs/surface_test_month_runs.parquet": {
+  "sha256": "306f563ecaa69381c94e279576f617b829da84885c32702e34360294bbe91612",
+  "bytes": 5965400
+ },
+ "results/pilot_v3/runs/surface_test_symbol_runs.parquet": {
+  "sha256": "ad009b698bdbbb53e574798365c151e5a1498ac85495117243fddfde171a600b",
+  "bytes": 5796154
+ },
+ "results/pilot_v3/runs/surface_test_weekday_runs.parquet": {
+  "sha256": "05c7a58682b9bafa6c8187d7446a368a8a239c1674b8f257068062ef260be055",
+  "bytes": 3725808
+ },
+ "results/pilot_v3/runs/val_edtrain_month_runs.parquet": {
+  "sha256": "dcaf032d2057913c0060a381ed15fd799d4e6227da6acf8b2ef3aaac2154055a",
+  "bytes": 1407558
+ },
+ "results/pilot_v3/runs/val_edtrain_symbol_runs.parquet": {
+  "sha256": "cc1a2ddc74ef6e9d22f6fc743accb8393d2b3c30a0d38f4393cfe33bbb9c07c1",
+  "bytes": 1380197
+ },
+ "results/pilot_v3/runs/val_edtrain_weekday_runs.parquet": {
+  "sha256": "606864dc35e38e740a1347cbda85eacc2c8bdedeb802f8e6eb5660b8aa841a9a",
+  "bytes": 850602
+ },
+ "results/pilot_v3/stage18/runs_bcalib.parquet": {
+  "sha256": "2a44057517b41441509113ffc438de27d8a655ee943aae2e533ab201dc255238",
+  "bytes": 186115
+ },
+ "results/pilot_v3/stage18/runs_bconfirm3.parquet": {
+  "sha256": "49bbffb859865f3a3d1fb00e366ac12ce9975d3ef28f275ec3bae1f6a8bd8fbb",
+  "bytes": 541602
+ }
+}

@@ -1,0 +1,203 @@
+month L1→L3 M0 {'nll': np.float64(0.5143), 'brier': 0.1805, 'auroc': 0.7445, 'ece': np.float64(0.0027)}
+month L1→L3 M1 {'nll': np.float64(0.5002), 'brier': 0.165, 'auroc': 0.8037, 'ece': np.float64(0.0007)}
+month L1→L3 M2 {'nll': np.float64(0.3696), 'brier': 0.1137, 'auroc': 0.8991, 'ece': np.float64(0.0162)}
+month L1→L3 M3 {'nll': np.float64(0.3208), 'brier': 0.1016, 'auroc': 0.9239, 'ece': np.float64(0.0012)}
+month L1→L3 M4 {'nll': np.float64(0.3503), 'brier': 0.1074, 'auroc': 0.9111, 'ece': np.float64(0.0185)}
+month L1→L3 M5 {'nll': np.float64(0.2826), 'brier': 0.0871, 'auroc': 0.9444, 'ece': np.float64(0.0156)}
+month L2→L3 M0 {'nll': np.float64(0.5058), 'brier': 0.1776, 'auroc': 0.7479, 'ece': np.float64(0.0035)}
+month L2→L3 M1 {'nll': np.float64(0.4791), 'brier': 0.1579, 'auroc': 0.8188, 'ece': np.float64(0.0015)}
+month L2→L3 M2 {'nll': np.float64(0.3389), 'brier': 0.1041, 'auroc': 0.915, 'ece': np.float64(0.0161)}
+month L2→L3 M3 {'nll': np.float64(0.2924), 'brier': 0.0923, 'auroc': 0.9375, 'ece': np.float64(0.0015)}
+month L2→L3 M4 {'nll': np.float64(0.3192), 'brier': 0.0972, 'auroc': 0.9271, 'ece': np.float64(0.0235)}
+month L2→L3 M5 {'nll': np.float64(0.2735), 'brier': 0.0835, 'auroc': 0.9471, 'ece': np.float64(0.0168)}
+month L3→L1 M0 {'nll': np.float64(0.5303), 'brier': 0.1861, 'auroc': 0.7491, 'ece': np.float64(0.0004)}
+month L3→L1 M1 {'nll': np.float64(0.5229), 'brier': 0.1736, 'auroc': 0.7995, 'ece': np.float64(0.0008)}
+month L3→L1 M2 {'nll': np.float64(0.3728), 'brier': 0.1139, 'auroc': 0.9039, 'ece': np.float64(0.0125)}
+month L3→L1 M3 {'nll': np.float64(0.3259), 'brier': 0.104, 'auroc': 0.9253, 'ece': np.float64(0.0026)}
+month L3→L1 M4 {'nll': np.float64(0.3548), 'brier': 0.1092, 'auroc': 0.9138, 'ece': np.float64(0.0187)}
+month L3→L1 M5 {'nll': np.float64(0.268), 'brier': 0.0824, 'auroc': 0.953, 'ece': np.float64(0.0139)}
+symbol L1→L3 M0 {'nll': np.float64(0.4673), 'brier': 0.1578, 'auroc': 0.7181, 'ece': np.float64(0.0008)}
+symbol L1→L3 M1 {'nll': np.float64(0.4369), 'brier': 0.1392, 'auroc': 0.7897, 'ece': np.float64(0.0012)}
+symbol L1→L3 M2 {'nll': np.float64(0.4144), 'brier': 0.1344, 'auroc': 0.8203, 'ece': np.float64(0.0119)}
+symbol L1→L3 M3 {'nll': np.float64(0.3372), 'brier': 0.1054, 'auroc': 0.8794, 'ece': np.float64(0.0016)}
+symbol L1→L3 M4 {'nll': np.float64(0.3735), 'brier': 0.113, 'auroc': 0.8555, 'ece': np.float64(0.0324)}
+symbol L1→L3 M5 {'nll': np.float64(0.3314), 'brier': 0.0996, 'auroc': 0.8935, 'ece': np.float64(0.0302)}
+symbol L2→L3 M0 {'nll': np.float64(0.457), 'brier': 0.1544, 'auroc': 0.7221, 'ece': np.float64(0.0004)}
+symbol L2→L3 M1 {'nll': np.float64(0.4174), 'brier': 0.1328, 'auroc': 0.8093, 'ece': np.float64(0.0007)}
+symbol L2→L3 M2 {'nll': np.float64(0.3848), 'brier': 0.1251, 'auroc': 0.8441, 'ece': np.float64(0.0124)}
+symbol L2→L3 M3 {'nll': np.float64(0.3091), 'brier': 0.0964, 'auroc': 0.9009, 'ece': np.float64(0.0024)}
+symbol L2→L3 M4 {'nll': np.float64(0.3432), 'brier': 0.1027, 'auroc': 0.8789, 'ece': np.float64(0.0334)}
+symbol L2→L3 M5 {'nll': np.float64(0.3217), 'brier': 0.0957, 'auroc': 0.8955, 'ece': np.float64(0.0253)}
+symbol L3→L1 M0 {'nll': np.float64(0.5222), 'brier': 0.1832, 'auroc': 0.7212, 'ece': np.float64(0.0003)}
+symbol L3→L1 M1 {'nll': np.float64(0.475), 'brier': 0.1541, 'auroc': 0.8193, 'ece': np.float64(0.0013)}
+symbol L3→L1 M2 {'nll': np.float64(0.379), 'brier': 0.1186, 'auroc': 0.891, 'ece': np.float64(0.0122)}
+symbol L3→L1 M3 {'nll': np.float64(0.313), 'brier': 0.0997, 'auroc': 0.9226, 'ece': np.float64(0.0019)}
+symbol L3→L1 M4 {'nll': np.float64(0.3512), 'brier': 0.1065, 'auroc': 0.9043, 'ece': np.float64(0.0215)}
+symbol L3→L1 M5 {'nll': np.float64(0.2861), 'brier': 0.0869, 'auroc': 0.9404, 'ece': np.float64(0.0199)}
+weekday L1→L3 M0 {'nll': np.float64(0.5136), 'brier': 0.18, 'auroc': 0.7534, 'ece': np.float64(0.0007)}
+weekday L1→L3 M1 {'nll': np.float64(0.5088), 'brier': 0.1687, 'auroc': 0.7993, 'ece': np.float64(0.0005)}
+weekday L1→L3 M2 {'nll': np.float64(0.3616), 'brier': 0.1103, 'auroc': 0.9045, 'ece': np.float64(0.0155)}
+weekday L1→L3 M3 {'nll': np.float64(0.3222), 'brier': 0.1018, 'auroc': 0.9248, 'ece': np.float64(0.0016)}
+weekday L1→L3 M4 {'nll': np.float64(0.3475), 'brier': 0.1065, 'auroc': 0.9135, 'ece': np.float64(0.0133)}
+weekday L1→L3 M5 {'nll': np.float64(0.2699), 'brier': 0.0838, 'auroc': 0.9502, 'ece': np.float64(0.0075)}
+weekday L2→L3 M0 {'nll': np.float64(0.504), 'brier': 0.1766, 'auroc': 0.7579, 'ece': np.float64(0.0023)}
+weekday L2→L3 M1 {'nll': np.float64(0.486), 'brier': 0.161, 'auroc': 0.8154, 'ece': np.float64(0.001)}
+weekday L2→L3 M2 {'nll': np.float64(0.3276), 'brier': 0.0999, 'auroc': 0.922, 'ece': np.float64(0.0144)}
+weekday L2→L3 M3 {'nll': np.float64(0.2899), 'brier': 0.0915, 'auroc': 0.9398, 'ece': np.float64(0.0015)}
+weekday L2→L3 M4 {'nll': np.float64(0.3135), 'brier': 0.0957, 'auroc': 0.9304, 'ece': np.float64(0.0187)}
+weekday L2→L3 M5 {'nll': np.float64(0.2635), 'brier': 0.081, 'auroc': 0.9518, 'ece': np.float64(0.0111)}
+weekday L3→L1 M0 {'nll': np.float64(0.5376), 'brier': 0.1887, 'auroc': 0.7476, 'ece': np.float64(0.0012)}
+weekday L3→L1 M1 {'nll': np.float64(0.5415), 'brier': 0.1813, 'auroc': 0.7848, 'ece': np.float64(0.0018)}
+weekday L3→L1 M2 {'nll': np.float64(0.3965), 'brier': 0.1224, 'auroc': 0.8921, 'ece': np.float64(0.0136)}
+weekday L3→L1 M3 {'nll': np.float64(0.3565), 'brier': 0.1147, 'auroc': 0.9121, 'ece': np.float64(0.0028)}
+weekday L3→L1 M4 {'nll': np.float64(0.3834), 'brier': 0.1195, 'auroc': 0.9012, 'ece': np.float64(0.0168)}
+weekday L3→L1 M5 {'nll': np.float64(0.2838), 'brier': 0.0884, 'auroc': 0.947, 'ece': np.float64(0.0246)}
+      domain   pair                            op  actual  predicted_M4_iso  residual     lo     hi  n_worlds  frac_inside_grid  alpha_median  cos_median
+0      month  L1→L3                  E_cos_random   0.473             0.455     0.018  0.005  0.032        60             1.000         1.000       0.547
+1      month  L1→L3              F_wrong_class_cm   0.015             0.455    -0.440 -0.458 -0.421        60             1.000         1.000       0.547
+2      month  L1→L3                  G_projection   0.581             0.523     0.057  0.031  0.084        60             1.000         0.547       1.000
+3      month  L1→L3                   H_flip_perp   0.003             0.455    -0.453 -0.469 -0.434        60             1.000         1.000       0.547
+4      month  L1→L3              I_other_world_cm   0.918             0.455     0.463  0.440  0.483        60             1.000         1.000       0.547
+5      month  L1→L3                  J_cov_random   0.357             0.455    -0.098 -0.114 -0.080        60             1.000         1.000       0.547
+6      month  L1→L3             K_subspace_random   0.347             0.455    -0.108 -0.124 -0.093        60             1.000         1.000       0.547
+7      month  L1→L3          S3-scaled transplant   0.964             0.634     0.330  0.309  0.349        60             1.000         1.247       0.534
+8      month  L1→L3                        direct   0.346             0.091     0.255  0.231  0.279        60             1.000         0.983       0.351
+9      month  L1→L3                        native   0.972             0.758     0.214  0.201  0.227        60             1.000         0.828       0.823
+10     month  L1→L3         nm source oracle (C7)   0.988             0.455     0.532  0.513  0.550        60             1.000         1.000       0.547
+11     month  L1→L3         pred. transplant (C3)   0.569             0.052     0.517  0.485  0.549        60             1.000         0.543       0.534
+12     month  L1→L3            source oracle (C4)   0.753             0.079     0.674  0.643  0.703        60             1.000         0.604       0.547
+13     month  L1→L3  val-scaled transplant (C12p)   0.967             0.510     0.457  0.433  0.477        60             1.000         1.086       0.534
+14     month  L2→L3                  E_cos_random   0.870             0.830     0.039  0.027  0.051        60             1.000         1.000       0.742
+15     month  L2→L3              F_wrong_class_cm   0.293             0.830    -0.537 -0.571 -0.505        60             1.000         1.000       0.742
+16     month  L2→L3                  G_projection   0.958             0.847     0.111  0.098  0.124        60             1.000         0.742       1.000
+17     month  L2→L3                   H_flip_perp   0.404             0.830    -0.426 -0.470 -0.381        60             1.000         1.000       0.742
+18     month  L2→L3              I_other_world_cm   0.969             0.830     0.139  0.126  0.151        60             1.000         1.000       0.742
+19     month  L2→L3                  J_cov_random   0.729             0.830    -0.101 -0.117 -0.086        60             1.000         1.000       0.742
+20     month  L2→L3             K_subspace_random   0.755             0.830    -0.075 -0.091 -0.060        60             1.000         1.000       0.742
+21     month  L2→L3          S3-scaled transplant   0.975             0.663     0.312  0.294  0.329        60             1.000         0.983       0.660
+22     month  L2→L3                        direct   0.907             0.385     0.522  0.497  0.546        60             1.000         0.793       0.624
+23     month  L2→L3                        native   0.972             0.758     0.214  0.201  0.227        60             1.000         0.828       0.823
+24     month  L2→L3         nm source oracle (C7)   0.986             0.830     0.156  0.145  0.166        60             1.000         1.000       0.742
+25     month  L2→L3         pred. transplant (C3)   0.921             0.339     0.582  0.558  0.604        60             1.000         0.719       0.660
+26     month  L2→L3            source oracle (C4)   0.981             0.650     0.330  0.308  0.353        60             1.000         0.821       0.742
+27     month  L2→L3  val-scaled transplant (C12p)   0.976             0.733     0.243  0.222  0.264        60             1.000         1.078       0.660
+28     month  L3→L1                  E_cos_random   0.624             0.614     0.010 -0.000  0.020        60             1.000         1.000       0.547
+29     month  L3→L1              F_wrong_class_cm   0.001             0.614    -0.613 -0.630 -0.593        60             1.000         1.000       0.547
+30     month  L3→L1                  G_projection   0.704             0.618     0.086  0.067  0.105        60             1.000         0.547       1.000
+31     month  L3→L1                   H_flip_perp   0.000             0.614    -0.614 -0.631 -0.595        60             1.000         1.000       0.547
+32     month  L3→L1              I_other_world_cm   1.000             0.614     0.386  0.369  0.405        60             1.000         1.000       0.547
+33     month  L3→L1                  J_cov_random   0.412             0.614    -0.202 -0.216 -0.188        60             1.000         1.000       0.547
+34     month  L3→L1             K_subspace_random   0.546             0.614    -0.068 -0.078 -0.057        60             1.000         1.000       0.547
+35     month  L3→L1          S3-scaled transplant   0.972             0.121     0.851  0.839  0.862        60             1.000         0.601       0.575
+36     month  L3→L1                        direct   0.839             0.215     0.624  0.605  0.642        60             0.988         1.350       0.292
+37     month  L3→L1                        native   1.000             0.932     0.068  0.065  0.071        60             1.000         0.904       0.905
+38     month  L3→L1         nm source oracle (C7)   1.000             0.614     0.386  0.369  0.405        60             1.000         1.000       0.547
+39     month  L3→L1         pred. transplant (C3)   1.000             0.910     0.090  0.084  0.097        60             1.000         1.366       0.575
+40     month  L3→L1            source oracle (C4)   1.000             0.926     0.074  0.067  0.083        60             0.985         1.656       0.547
+41     month  L3→L1  val-scaled transplant (C12p)   1.000             0.910     0.090  0.084  0.097        60             1.000         1.366       0.575
+42    symbol  L1→L3                  E_cos_random   0.347             0.360    -0.012 -0.030  0.006        60             1.000         1.000       0.609
+43    symbol  L1→L3              F_wrong_class_cm   0.004             0.360    -0.356 -0.366 -0.345        60             1.000         1.000       0.609
+44    symbol  L1→L3                  G_projection   0.800             0.637     0.163  0.138  0.190        60             1.000         0.609       1.000
+45    symbol  L1→L3                   H_flip_perp   0.001             0.360    -0.358 -0.369 -0.348        60             1.000         1.000       0.609
+46    symbol  L1→L3              I_other_world_cm   0.914             0.360     0.554  0.534  0.574        60             1.000         1.000       0.609
+47    symbol  L1→L3                  J_cov_random   0.291             0.360    -0.069 -0.081 -0.056        60             1.000         1.000       0.609
+48    symbol  L1→L3             K_subspace_random   0.285             0.360    -0.074 -0.086 -0.062        60             1.000         1.000       0.609
+49    symbol  L1→L3          S3-scaled transplant   0.922             0.377     0.545  0.522  0.566        60             1.000         1.168       0.597
+50    symbol  L1→L3                        direct   0.526             0.153     0.374  0.343  0.403        60             1.000         0.721       0.516
+51    symbol  L1→L3                        native   0.958             0.677     0.282  0.267  0.295        60             1.000         0.871       0.866
+52    symbol  L1→L3         nm source oracle (C7)   0.956             0.360     0.596  0.577  0.614        60             1.000         1.000       0.609
+53    symbol  L1→L3         pred. transplant (C3)   0.139             0.049     0.090  0.068  0.111        60             1.000         0.416       0.597
+54    symbol  L1→L3            source oracle (C4)   0.222             0.058     0.164  0.139  0.189        60             1.000         0.440       0.609
+55    symbol  L1→L3  val-scaled transplant (C12p)   0.951             0.288     0.663  0.646  0.681        60             1.000         0.832       0.597
+56    symbol  L2→L3                  E_cos_random   0.779             0.695     0.084  0.064  0.102        60             1.000         1.000       0.851
+57    symbol  L2→L3              F_wrong_class_cm   0.451             0.695    -0.244 -0.281 -0.207        60             1.000         1.000       0.851
+58    symbol  L2→L3                  G_projection   0.956             0.803     0.152  0.137  0.167        60             1.000         0.851       1.000
+59    symbol  L2→L3                   H_flip_perp   0.710             0.695     0.015 -0.022  0.050        60             1.000         1.000       0.851
+60    symbol  L2→L3              I_other_world_cm   0.946             0.695     0.251  0.232  0.267        60             1.000         1.000       0.851
+61    symbol  L2→L3                  J_cov_random   0.785             0.695     0.089  0.070  0.109        60             1.000         1.000       0.851
+62    symbol  L2→L3             K_subspace_random   0.828             0.695     0.133  0.115  0.149        60             1.000         1.000       0.851
+63    symbol  L2→L3          S3-scaled transplant   0.899             0.547     0.352  0.334  0.369        60             0.999         0.866       0.760
+64    symbol  L2→L3                        direct   0.925             0.482     0.443  0.421  0.463        60             1.000         0.913       0.715
+65    symbol  L2→L3                        native   0.958             0.677     0.282  0.267  0.295        60             1.000         0.871       0.866
+66    symbol  L2→L3         nm source oracle (C7)   0.951             0.695     0.256  0.240  0.273        60             1.000         1.000       0.851
+67    symbol  L2→L3         pred. transplant (C3)   0.915             0.409     0.506  0.488  0.525        60             1.000         0.719       0.760
+68    symbol  L2→L3            source oracle (C4)   0.946             0.564     0.381  0.363  0.400        60             1.000         0.830       0.851
+69    symbol  L2→L3  val-scaled transplant (C12p)   0.942             0.566     0.376  0.359  0.393        60             1.000         0.899       0.760
+70    symbol  L3→L1                  E_cos_random   0.509             0.548    -0.039 -0.053 -0.024        60             1.000         1.000       0.609
+71    symbol  L3→L1              F_wrong_class_cm   0.022             0.548    -0.525 -0.540 -0.511        60             1.000         1.000       0.609
+72    symbol  L3→L1                  G_projection   0.883             0.751     0.132  0.116  0.148        60             1.000         0.609       1.000
+73    symbol  L3→L1                   H_flip_perp   0.108             0.548    -0.439 -0.454 -0.424        60             1.000         1.000       0.609
+74    symbol  L3→L1              I_other_world_cm   0.996             0.548     0.448  0.433  0.463        60             1.000         1.000       0.609
+75    symbol  L3→L1                  J_cov_random   0.465             0.548    -0.083 -0.098 -0.068        60             1.000         1.000       0.609
+76    symbol  L3→L1             K_subspace_random   0.651             0.548     0.103  0.090  0.117        60             1.000         1.000       0.609
+77    symbol  L3→L1          S3-scaled transplant   0.996             0.366     0.629  0.617  0.642        60             1.000         0.698       0.655
+78    symbol  L3→L1                        direct   0.729             0.346     0.383  0.374  0.392        60             1.000         0.863       0.560
+79    symbol  L3→L1                        native   0.996             0.838     0.157  0.150  0.162        60             1.000         0.955       0.954
+80    symbol  L3→L1         nm source oracle (C7)   0.996             0.548     0.448  0.433  0.463        60             1.000         1.000       0.609
+81    symbol  L3→L1         pred. transplant (C3)   0.996             0.678     0.317  0.310  0.324        60             0.561         1.944       0.655
+82    symbol  L3→L1            source oracle (C4)   0.996             0.673     0.323  0.307  0.338        60             0.244         2.271       0.609
+83    symbol  L3→L1  val-scaled transplant (C12p)   0.996             0.678     0.317  0.310  0.324        60             0.561         1.944       0.655
+84   weekday  L1→L3                  E_cos_random   0.323             0.328    -0.005 -0.025  0.015        60             1.000         1.000       0.500
+85   weekday  L1→L3              F_wrong_class_cm   0.012             0.328    -0.316 -0.332 -0.299        60             1.000         1.000       0.500
+86   weekday  L1→L3                  G_projection   0.302             0.327    -0.024 -0.058  0.009        60             1.000         0.500       1.000
+87   weekday  L1→L3                   H_flip_perp   0.000             0.328    -0.328 -0.343 -0.312        60             1.000         1.000       0.500
+88   weekday  L1→L3              I_other_world_cm   0.931             0.328     0.603  0.576  0.629        60             1.000         1.000       0.500
+89   weekday  L1→L3                  J_cov_random   0.258             0.328    -0.069 -0.088 -0.052        60             1.000         1.000       0.500
+90   weekday  L1→L3             K_subspace_random   0.265             0.328    -0.063 -0.082 -0.045        60             1.000         1.000       0.500
+91   weekday  L1→L3          S3-scaled transplant   0.938             0.521     0.417  0.392  0.443        60             1.000         1.285       0.462
+92   weekday  L1→L3                        direct   0.224             0.051     0.173  0.142  0.203        60             0.914         1.026       0.226
+93   weekday  L1→L3                        native   0.938             0.676     0.262  0.237  0.285        60             1.000         0.796       0.801
+94   weekday  L1→L3         nm source oracle (C7)   0.983             0.328     0.656  0.638  0.673        60             1.000         1.000       0.500
+95   weekday  L1→L3         pred. transplant (C3)   0.417             0.022     0.395  0.354  0.436        60             1.000         0.550       0.462
+96   weekday  L1→L3            source oracle (C4)   0.719             0.041     0.678  0.641  0.716        60             1.000         0.614       0.500
+97   weekday  L1→L3  val-scaled transplant (C12p)   0.933             0.354     0.579  0.554  0.605        60             1.000         1.099       0.462
+98   weekday  L2→L3                  E_cos_random   0.912             0.864     0.049  0.035  0.063        60             1.000         1.000       0.742
+99   weekday  L2→L3              F_wrong_class_cm   0.231             0.864    -0.633 -0.672 -0.596        60             1.000         1.000       0.742
+100  weekday  L2→L3                  G_projection   0.974             0.847     0.127  0.112  0.141        60             1.000         0.742       1.000
+101  weekday  L2→L3                   H_flip_perp   0.369             0.864    -0.495 -0.540 -0.451        60             1.000         1.000       0.742
+102  weekday  L2→L3              I_other_world_cm   0.974             0.864     0.110  0.095  0.124        60             1.000         1.000       0.742
+103  weekday  L2→L3                  J_cov_random   0.717             0.864    -0.146 -0.167 -0.126        60             1.000         1.000       0.742
+104  weekday  L2→L3             K_subspace_random   0.811             0.864    -0.052 -0.070 -0.035        60             1.000         1.000       0.742
+105  weekday  L2→L3          S3-scaled transplant   0.933             0.702     0.232  0.209  0.256        60             1.000         1.052       0.640
+106  weekday  L2→L3                        direct   0.869             0.296     0.574  0.540  0.605        60             0.995         0.887       0.497
+107  weekday  L2→L3                        native   0.938             0.676     0.262  0.237  0.285        60             1.000         0.796       0.801
+108  weekday  L2→L3         nm source oracle (C7)   0.993             0.864     0.129  0.118  0.140        60             1.000         1.000       0.742
+109  weekday  L2→L3         pred. transplant (C3)   0.867             0.369     0.498  0.466  0.529        60             1.000         0.766       0.640
+110  weekday  L2→L3            source oracle (C4)   0.988             0.786     0.202  0.186  0.220        60             1.000         0.912       0.742
+111  weekday  L2→L3  val-scaled transplant (C12p)   0.933             0.758     0.175  0.149  0.200        60             1.000         1.149       0.640
+112  weekday  L3→L1                  E_cos_random   0.507             0.515    -0.008 -0.026  0.009        60             1.000         1.000       0.500
+113  weekday  L3→L1              F_wrong_class_cm   0.000             0.515    -0.515 -0.533 -0.497        60             1.000         1.000       0.500
+114  weekday  L3→L1                  G_projection   0.517             0.477     0.040  0.009  0.071        60             1.000         0.500       1.000
+115  weekday  L3→L1                   H_flip_perp   0.000             0.515    -0.515 -0.533 -0.497        60             1.000         1.000       0.500
+116  weekday  L3→L1              I_other_world_cm   1.000             0.515     0.485  0.467  0.503        60             1.000         1.000       0.500
+117  weekday  L3→L1                  J_cov_random   0.341             0.515    -0.174 -0.196 -0.150        60             1.000         1.000       0.500
+118  weekday  L3→L1             K_subspace_random   0.434             0.515    -0.081 -0.098 -0.065        60             1.000         1.000       0.500
+119  weekday  L3→L1          S3-scaled transplant   0.898             0.048     0.850  0.826  0.874        60             1.000         0.555       0.503
+120  weekday  L3→L1                        direct   0.440             0.500    -0.060 -0.092 -0.028        60             0.229         2.056       0.151
+121  weekday  L3→L1                        native   0.974             0.916     0.058  0.044  0.072        60             1.000         0.891       0.888
+122  weekday  L3→L1         nm source oracle (C7)   1.000             0.515     0.485  0.467  0.503        60             1.000         1.000       0.500
+123  weekday  L3→L1         pred. transplant (C3)   0.981             0.841     0.140  0.121  0.158        60             1.000         1.297       0.503
+124  weekday  L3→L1            source oracle (C4)   1.000             0.942     0.058  0.053  0.063        60             0.979         1.628       0.500
+125  weekday  L3→L1  val-scaled transplant (C12p)   0.981             0.841     0.140  0.121  0.158        60             1.000         1.297       0.503
+model              M0      M1      M2      M3      M4      M5
+domain  pair                                                 
+month   L1→L3  0.5143  0.5002  0.3696  0.3208  0.3503  0.2826
+        L2→L3  0.5058  0.4791  0.3389  0.2924  0.3192  0.2735
+        L3→L1  0.5303  0.5229  0.3728  0.3259  0.3548  0.2680
+symbol  L1→L3  0.4673  0.4369  0.4144  0.3372  0.3735  0.3314
+        L2→L3  0.4570  0.4174  0.3848  0.3091  0.3432  0.3217
+        L3→L1  0.5222  0.4750  0.3790  0.3130  0.3512  0.2861
+weekday L1→L3  0.5136  0.5088  0.3616  0.3222  0.3475  0.2699
+        L2→L3  0.5040  0.4860  0.3276  0.2899  0.3135  0.2635
+        L3→L1  0.5376  0.5415  0.3965  0.3565  0.3834  0.2838
+model              M0      M1      M2      M3      M4      M5
+domain  pair                                                 
+month   L1→L3  0.7445  0.8037  0.8991  0.9239  0.9111  0.9444
+        L2→L3  0.7479  0.8188  0.9150  0.9375  0.9271  0.9471
+        L3→L1  0.7491  0.7995  0.9039  0.9253  0.9138  0.9530
+symbol  L1→L3  0.7181  0.7897  0.8203  0.8794  0.8555  0.8935
+        L2→L3  0.7221  0.8093  0.8441  0.9009  0.8789  0.8955
+        L3→L1  0.7212  0.8193  0.8910  0.9226  0.9043  0.9404
+weekday L1→L3  0.7534  0.7993  0.9045  0.9248  0.9135  0.9502
+        L2→L3  0.7579  0.8154  0.9220  0.9398  0.9304  0.9518
+        L3→L1  0.7476  0.7848  0.8921  0.9121  0.9012  0.9470

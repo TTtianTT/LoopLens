@@ -22,6 +22,19 @@ dense-Transformer reference and shared editors.
 * Code: `src/looplens/v2/` (fast batched interventions, lexical tasks, dense adapter), `scripts/v2_*.py`;
   entry point `scripts/run_all.sh v2 <step>`
 
+**Pilot v3** (branch `cc/pilot-v3`): is cross-loop functional compatibility explained by cosine and norm? Cosine-
+and norm-matched random controls (Stage 14), the norm–angle response surface (15), unlabeled magnitude calibration
+against fairly calibrated natives (16), shared editors on new worlds (17), a context-dependent binding task (18) and
+cross-model evidence (Ouro-2.6B, Qwen reference; 19).
+
+* Plan (written before any v3 run, with dated amendments): [`PILOT_V3_PLAN.md`](PILOT_V3_PLAN.md)
+* Report (Chinese): [`PILOT_V3_REPORT.md`](PILOT_V3_REPORT.md) · run log + GPU ledger: `results/pilot_v3/RUN_LOG.md`, `budget.json`
+* Frozen confirmation config (hash-verified by every confirmation job): `configs/pilot_v3_confirm.json` ·
+  world manifest: `manifests/pilot_v3_confirm_manifest.json`
+* Results: `results/pilot_v3/stage14…stage19/` (each with `explore/` and `confirm/` where applicable) · Figures: `figures/v3/`
+* Code: `src/looplens/v3/` (matched-control constructions, world-bootstrap statistics, binding task, freeze/verify),
+  `scripts/v3_*.py`; entry point `scripts/run_all.sh v3 <step>`; tests `tests/test_v3.py`
+
 ## Layout
 
 ```
@@ -57,6 +70,7 @@ scripts/run_all.sh analyze      # regenerate every summary table and figure from
 scripts/run_all.sh budget       # GPU-hour ledger (sacct) -> results/pilot_v1/budget.json
 scripts/run_all.sh v2 test      # Pilot v2 steps: smoke prep val freeze test confirm s7 s9 s10 s11 s12 s13 analyze budget
 scripts/run_all.sh v2 analyze   # regenerate every v2 table/figure from results/pilot_v2 (+ cache for Stage 7/12)
+scripts/run_all.sh v3 analyze   # regenerate every v3 table/figure (needs the git-ignored per-run parquets)
 ```
 
 Pilot v2 per-run Stage-8 parquet files (~175 MB) are not in git; `results/pilot_v2/stage8/RUNS_MANIFEST.json`

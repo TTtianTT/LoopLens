@@ -6,6 +6,8 @@
 #   scripts/run_all.sh budget           # GPU-hour ledger from sacct
 #   scripts/run_all.sh v2 STEP          # Pilot v2 (see PILOT_V2_PLAN.md); STEP in:
 #        smoke | prep | val | freeze | test | confirm | s7 | s9 | s10 | s11 | s12 | s13 | analyze | budget
+#   scripts/run_all.sh v3 STEP          # Pilot v3 (see PILOT_V3_PLAN.md); STEP in:
+#        smoke | prep | val | select | surface | explore | s17fit | binding | freeze | confirm | s19 | analyze | budget
 # GPU work is ALWAYS submitted through Slurm (B300q). Extraction steps are resumable: each writes a
 # .done.json marker and is skipped when re-run; delete the marker (and the .npy) to recompute.
 set -euo pipefail
@@ -72,5 +74,32 @@ case "${1:-help}" in
       budget)  $PY scripts/v2_analyze_misc.py budget ;;
       *) sed -n 8,9p "$0"; exit 1 ;;
     esac ;;
-  *) sed -n 2,9p "$0" ;;
+  v3)
+    # Pilot v3. GPU steps via sbatch (B300q, 1 GPU); CPU steps locally. `confirm` runs ONCE, after `freeze` + git commit.
+    SBV="sbatch --wait --output=logs/v3/slurm-%x-%j.out scripts/slurm/gpu_job.sbatch"
+    mkdir -p logs/v3
+    case "${2:-}" in
+      smoke)   $PY -m pytest -q tests/test_v3.py && $SBV scripts/v3_codebook.py smoke weekday ;;
+      prep)    $PY scripts/v3_prep.py ;;                                           # CPU: PCA subspaces, kappa, WikiText scalars
+      val)     for d in weekday month symbol; do $SBV scripts/v3_codebook.py val $d; done ;;
+      select)  $PY scripts/v3_select_scalar.py ;;                                  # primary unlabeled scalar (validation only)
+      surface) for d in weekday month symbol; do $SBV scripts/v3_codebook.py surface $d 32; done
+               $PY scripts/v3_analyze_surface.py ;;
+      s17fit)  for d in weekday month symbol; do $PY scripts/v3_stage17_fit.py $d; done ;;
+      explore) for d in weekday month symbol; do $SBV scripts/v3_codebook.py explore $d 60; done
+               for s in s14 s16 s17; do $PY scripts/v3_analyze.py $s explore; done ;;
+      binding) $SBV scripts/v3_binding.py calib && $SBV scripts/v3_binding.py screen2 && $PY scripts/v3_binding.py fit
+               $SBV scripts/v3_binding.py run bcalib 100 configs/pilot_v3_binding_explore.json ;;
+      freeze)  $PY scripts/v3_freeze.py && $PY scripts/v3_confirm_manifest.py B2 4 ;;   # then: git commit, before confirm
+      confirm) for d in weekday month symbol; do $SBV scripts/v3_codebook.py confirm $d; done
+               $SBV scripts/v3_binding.py run bconfirm3 300 configs/pilot_v3_confirm.json ;;
+      s19)     $SBV scripts/v3_stage19.py o26prep && $PY scripts/v3_stage19.py o26fit
+               $SBV scripts/v3_stage19.py o26run && $SBV scripts/v3_stage19.py qwen && $PY scripts/v3_stage19.py analyze ;;
+      analyze) for s in s14 s16 s17; do $PY scripts/v3_analyze.py $s explore; $PY scripts/v3_analyze.py $s confirm; done
+               $PY scripts/v3_analyze.py s18; $PY scripts/v3_analyze_surface.py; $PY scripts/v3_stage19.py analyze
+               $PY scripts/v3_stage17_function.py; $PY scripts/v3_analyze.py consistency; $PY scripts/v3_report_tables.py ;;
+      budget)  $PY scripts/v3_budget.py ;;
+      *) sed -n 10,11p "$0"; exit 1 ;;
+    esac ;;
+  *) sed -n 2,11p "$0" ;;
 esac
