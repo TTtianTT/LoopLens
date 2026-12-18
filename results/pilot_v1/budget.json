@@ -1,0 +1,129 @@
+{
+ "budget_gpu_hours": 16,
+ "used_gpu_hours": 0.819,
+ "n_jobs": 11,
+ "jobs": [
+  {
+   "job": "86267",
+   "name": "looplens-fg",
+   "state": "CANCELLED by 2006",
+   "elapsed": "00:10:07",
+   "gpus": 1,
+   "gpu_hours": 0.1686,
+   "node": "node03",
+   "start": "2026-12-18T10:56:50",
+   "end": "2026-12-18T11:06:57"
+  },
+  {
+   "job": "86270",
+   "name": "ll-stage0",
+   "state": "COMPLETED",
+   "elapsed": "00:00:42",
+   "gpus": 1,
+   "gpu_hours": 0.0117,
+   "node": "node01",
+   "start": "2026-12-18T11:07:04",
+   "end": "2026-12-18T11:07:46"
+  },
+  {
+   "job": "86271",
+   "name": "ll-stage0",
+   "state": "COMPLETED",
+   "elapsed": "00:00:26",
+   "gpus": 1,
+   "gpu_hours": 0.0072,
+   "node": "node01",
+   "start": "2026-12-18T11:08:16",
+   "end": "2026-12-18T11:08:42"
+  },
+  {
+   "job": "86279",
+   "name": "ll-extract1",
+   "state": "COMPLETED",
+   "elapsed": "00:00:48",
+   "gpus": 1,
+   "gpu_hours": 0.0133,
+   "node": "node01",
+   "start": "2026-12-18T11:13:36",
+   "end": "2026-12-18T11:14:24"
+  },
+  {
+   "job": "86288",
+   "name": "ll-calib4",
+   "state": "COMPLETED",
+   "elapsed": "00:01:46",
+   "gpus": 1,
+   "gpu_hours": 0.0294,
+   "node": "node01",
+   "start": "2026-12-18T11:21:07",
+   "end": "2026-12-18T11:22:53"
+  },
+  {
+   "job": "86289",
+   "name": "ll-ext4",
+   "state": "COMPLETED",
+   "elapsed": "00:01:11",
+   "gpus": 1,
+   "gpu_hours": 0.0197,
+   "node": "node01",
+   "start": "2026-12-18T11:23:31",
+   "end": "2026-12-18T11:24:42"
+  },
+  {
+   "job": "86290",
+   "name": "ll-ext6",
+   "state": "COMPLETED",
+   "elapsed": "00:00:33",
+   "gpus": 1,
+   "gpu_hours": 0.0092,
+   "node": "node01",
+   "start": "2026-12-18T11:28:13",
+   "end": "2026-12-18T11:28:46"
+  },
+  {
+   "job": "86291",
+   "name": "ll-test4-wd",
+   "state": "COMPLETED",
+   "elapsed": "00:04:12",
+   "gpus": 1,
+   "gpu_hours": 0.07,
+   "node": "node01",
+   "start": "2026-12-18T11:29:18",
+   "end": "2026-12-18T11:33:30"
+  },
+  {
+   "job": "86296",
+   "name": "ll-test4-mo",
+   "state": "COMPLETED",
+   "elapsed": "00:10:24",
+   "gpus": 1,
+   "gpu_hours": 0.1733,
+   "node": "node01",
+   "start": "2026-12-18T11:34:04",
+   "end": "2026-12-18T11:44:28"
+  },
+  {
+   "job": "86305",
+   "name": "ll-test4-sy",
+   "state": "COMPLETED",
+   "elapsed": "00:11:54",
+   "gpus": 1,
+   "gpu_hours": 0.1983,
+   "node": "node01",
+   "start": "2026-12-18T11:45:05",
+   "end": "2026-12-18T11:56:59"
+  },
+  {
+   "job": "86317",
+   "name": "ll-test4-in",
+   "state": "RUNNING",
+   "elapsed": "00:07:07",
+   "gpus": 1,
+   "gpu_hours": 0.1186,
+   "node": "node01",
+   "start": "2026-12-18T12:05:01",
+   "end": "Unknown"
+  }
+ ],
+ "note": "includes job 86267 (foreground srun that hung at task launch, cancelled after ~10 min)"
+}

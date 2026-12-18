@@ -6,7 +6,7 @@ import scipy.linalg
 
 
 def robust_svd(M, compute_uv=True):
-    """numpy gesdd, falling back to LAPACK gesvd when gesdd fails to converge (logged by caller)."""
+    """numpy gesdd, falling back to LAPACK gesvd (scipy) when gesdd fails to converge; the fallback is silent."""
     try:
         return np.linalg.svd(M, full_matrices=False, compute_uv=compute_uv)
     except np.linalg.LinAlgError:
@@ -15,7 +15,7 @@ def robust_svd(M, compute_uv=True):
 
 def linear_cka(X, Y):
     X = X - X.mean(0); Y = Y - Y.mean(0)
-    # dual form, n x n Gram (n << d avoided: use feature form when n large)
+    # linear CKA in feature form: ||X^T Y||_F^2 / (||X^T X||_F ||Y^T Y||_F), columns centred
     xy = np.linalg.norm(X.T @ Y, "fro") ** 2
     xx = np.linalg.norm(X.T @ X, "fro")
     yy = np.linalg.norm(Y.T @ Y, "fro")

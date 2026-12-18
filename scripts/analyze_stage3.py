@@ -43,8 +43,11 @@ def main():
                     e1 = cluster_boot(dr, scene)
                     e2 = paired_diff(nat, dr, scene)
                     e3 = paired_diff(sn, dr, scene)
+                    fam = np.array(["-".join(str(x).split("-")[:2]) for x in scene])
+                    e4 = paired_diff(nat, dr, fam)
                     rows.append(dict(domain=d, group=g, src=i, tgt=j, rank=ref, native=float(nat.mean()), direct=e1[0],
                                      direct_lo=e1[1], direct_hi=e1[2], gap=e2[0], gap_lo=e2[1], gap_hi=e2[2],
+                                     gap_lo_family=e4[1], gap_hi_family=e4[2], n_families=len(set(fam)),
                                      scalar_normmatch=float(sn.mean()), normmatch_gain=e3[0], normmatch_gain_lo=e3[1],
                                      normmatch_gain_hi=e3[2], two_step_native=float(ps[("editor_native_2step", j, j, ref)].mean()),
                                      two_step_direct=float(ps[("editor_direct_2step", i, j, ref)].mean())))
@@ -55,7 +58,10 @@ def main():
          "Data: Stage-1 explicit minimal pairs at P1; editors trained on the train split (80% scene subsamples, "
          "seeds 42/43/44), λ per rank chosen by validation MSE at the source site; frozen target-site readers "
          "(ridge, trained on clean train states). Success = reader at the target site outputs the successor class. "
-         "CIs: cluster bootstrap over test scenes (2000), seed-averaged per-sample success; native−direct paired.\n",
+         "CIs: cluster bootstrap over test scenes (2000), seed-averaged per-sample success; native−direct paired. "
+         "PLAN.md pre-specified template-family clustering; with only 8 unseen test families per domain we report "
+         "scene clustering in the tables and the family-clustered CI of native−direct in `editor_transfer_paired.csv` "
+         "(columns gap_lo_family/gap_hi_family) as a sensitivity check.\n",
          "## Fit diagnostics (seed-mean)\n",
          "Rank constraint: numerical rank of L·R equals the nominal rank in all fits: "
          f"`{bool((dg[dg['rank'] > 0].numerical_rank <= dg[dg['rank'] > 0]['rank']).all())}`; "

@@ -9,3 +9,12 @@ month implicit P1 input_label_idx done in 21s
 integer explicit P1 label_idx done in 193s
 integer explicit P2 label_idx done in 193s
 symbol explicit P1 label_idx done in 148s
+symbol explicit P2 label_idx done in 114s
+    domain  split    n  model_acc  predicts_mentioned
+0  weekday  train  245   0.914286            0.000000
+1  weekday    val   70   0.885714            0.000000
+2  weekday   test  105   0.895238            0.000000
+3    month  train  336   0.997024            0.000000
+4    month    val   96   1.000000            0.000000
+5    month   test  144   0.666667            0.006944
+total 1322.0680212974548

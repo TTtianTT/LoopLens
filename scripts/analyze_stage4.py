@@ -31,6 +31,7 @@ def summarise(df, d):
     out.append(dict(domain=d, condition="eligible_coverage", site="-", src_site="-", n=len(clean),
                     success=float(clean.eligible.mean())))
     e = df[df.site.notna() & (df.condition != "suffix_multipos_patch")]
+    e = e.assign(success=e.success.astype(bool), local_decode_target=e.local_decode_target.astype(bool))
     for (c, s, src), g in e.groupby(["condition", "site", "src_site"]):
         est, lo, hi = cluster_boot(g.success.values.astype(float), g.world.values)
         ge = g[g.eligible]

@@ -1,0 +1,44 @@
+#!/bin/bash
+# LoopLens Pilot v1 — unified entry point.
+#   scripts/run_all.sh smoke            # Stage-0 audit on 1 B300 (sbatch) + CPU unit tests
+#   scripts/run_all.sh stage N          # run one stage (GPU parts via sbatch, CPU parts locally)
+#   scripts/run_all.sh analyze          # recompute all summaries + figures from saved results
+#   scripts/run_all.sh budget           # GPU-hour ledger from sacct
+# GPU work is ALWAYS submitted through Slurm (B300q). Extraction steps are resumable: each writes a
+# .done.json marker and is skipped when re-run; delete the marker (and the .npy) to recompute.
+set -euo pipefail
+cd "$(dirname "$0")/.."
+source scripts/env.sh
+PY=".venv/bin/python -W ignore"
+SB="sbatch --wait scripts/slurm/gpu_job.sbatch"
+
+case "${1:-help}" in
+  smoke)
+    $PY -m pytest -q tests/
+    sbatch --wait --job-name=ll-stage0 --time=00:30:00 scripts/slurm/gpu_job.sbatch scripts/stage0_audit.py
+    $PY scripts/write_model_audit.py ;;
+  stage)
+    case "$2" in
+      0) $SB scripts/stage0_audit.py && $PY scripts/write_model_audit.py ;;
+      1) $PY scripts/stage1_build_data.py && sbatch --wait --job-name=ll-extract1 scripts/slurm/gpu_job.sbatch scripts/stage1_extract.py ;;
+      2) $PY scripts/stage2_probes.py && $PY scripts/analyze_stage2.py ;;
+      3) $PY scripts/stage3_editors.py && $PY scripts/analyze_stage3.py ;;
+      4) sbatch --wait --job-name=ll-calib4 scripts/slurm/gpu_job.sbatch scripts/stage4_calibrate.py
+         sbatch --wait --job-name=ll-ext4 scripts/slurm/gpu_job.sbatch scripts/stage4_extract_train.py
+         $PY scripts/stage4_fit.py weekday month symbol integer
+         for d in weekday month symbol integer; do sbatch --wait --job-name=ll-test4-$d scripts/slurm/gpu_job.sbatch scripts/stage4_test.py $d 300; done
+         $PY scripts/analyze_stage4.py ;;
+      5) $PY scripts/stage5_geometry.py ;;
+      6) $PY scripts/stage6_build_corpus.py
+         sbatch --wait --job-name=ll-ext6 scripts/slurm/gpu_job.sbatch scripts/stage6_extract.py
+         $PY scripts/stage6_align_eval.py
+         for d in weekday month; do sbatch --wait --job-name=ll-align6-$d scripts/slurm/gpu_job.sbatch scripts/stage6_causal.py $d 300; done
+         $PY scripts/analyze_stage56.py ;;
+      *) echo "unknown stage $2"; exit 1 ;;
+    esac ;;
+  analyze)
+    $PY scripts/analyze_stage2.py; $PY scripts/analyze_stage3.py; $PY scripts/analyze_stage4.py; $PY scripts/analyze_stage56.py
+    $PY scripts/write_model_audit.py ;;
+  budget) $PY scripts/budget.py ;;
+  *) sed -n 2,7p "$0" ;;
+esac

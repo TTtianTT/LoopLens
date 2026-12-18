@@ -23,10 +23,15 @@ from looplens.data.templates import CLASSES  # noqa: E402
 from looplens.editors.rrr import RRRSolver, fit_select  # noqa: E402
 from looplens.probes.ridge import RidgeOVR  # noqa: E402
 
+import os  # noqa: E402
+
 torch.set_num_threads(16)
-OUT = ROOT / "results/pilot_v1/stage3"
+# Sensitivity mode: LOOPLENS_LAMGRID="1e-3,1e-2,0.1,1,10,100" LOOPLENS_SEEDS=42 LOOPLENS_TAG=lamwide
+LAMS = [float(x) for x in os.environ["LOOPLENS_LAMGRID"].split(",")] if os.environ.get("LOOPLENS_LAMGRID") else None
+TAG = os.environ.get("LOOPLENS_TAG", "")
+OUT = ROOT / "results/pilot_v1/stage3" / (f"sensitivity_{TAG}" if TAG else "")
 (OUT / "persample").mkdir(parents=True, exist_ok=True)
-SEEDS = [42, 43, 44]
+SEEDS = [int(x) for x in os.environ.get("LOOPLENS_SEEDS", "42,43,44").split(",")]
 SITE_GROUPS = {"post": ["it1_post", "it2_post", "it3_post", "it4_post"],
                "L12": ["it1_L12", "it2_L12", "it3_L12", "it4_L12"]}
 BASE_RANKS = [2, 4, 6, 8, 11, 16, 32]
@@ -80,9 +85,9 @@ def run_domain(d):
             readers = {s: RidgeOVR(X[s][0], dd.labels(tr), C).select(V[s][0], dd.labels(va)) for s in sites}
             eds, shuf, norms, cmd = {}, {}, {}, {}
             for s in sites:
-                eds[s], vmse = fit_select(X[s][0], X[s][1], V[s][0], V[s][1], ranks)
+                eds[s], vmse = fit_select(X[s][0], X[s][1], V[s][0], V[s][1], ranks, **({'lam_grid': LAMS} if LAMS else {}))
                 perm = rng.permutation(len(tr))
-                shuf[s] = fit_select(X[s][0], X[s][1][perm], V[s][0], V[s][1], [ref])[0][ref]
+                shuf[s] = fit_select(X[s][0], X[s][1][perm], V[s][0], V[s][1], [ref], **({'lam_grid': LAMS} if LAMS else {}))[0][ref]
                 norms[s] = float(np.linalg.norm(X[s][0], axis=1).mean())
                 dtrain = X[s][1] - X[s][0]
                 # class-conditional mean delta (oracle: uses the source label at test time)

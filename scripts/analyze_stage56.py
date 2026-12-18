@@ -53,17 +53,17 @@ def geometry():
     # heatmaps: CKA (full), mean principal angle class-centroid subspace (B), edit subspace (C), P1 post
     fig, axes = plt.subplots(3, 4, figsize=(10.5, 7.6))
     for c, d in enumerate(DOMS):
-        for r, (metric, lab, vmax) in enumerate([("cka", "linear CKA (all states)", 1),
-                                                 ("B_angle_mean", "mean principal angle (°), class-centroid subspace", 90),
-                                                 ("C_angle_mean", "mean principal angle (°), edit subspace", 90)]):
+        for r, (metric, lab, vmax) in enumerate([("cka", "linear CKA ×100\n(all states)", 1),
+                                                 ("B_angle_mean", "mean principal angle (°)\nclass-centroid subspace", 90),
+                                                 ("C_angle_mean", "mean principal angle (°)\nedit subspace", 90)]):
             t = g[(g.domain == d) & (g.position == "P1") & (g.group == "post")]
-            M = t.pivot(index="site_i", columns="site_j", values=metric).reindex(index=POST, columns=POST).values
+            M = t.pivot(index="site_i", columns="site_j", values=metric).reindex(index=POST, columns=POST).to_numpy(copy=True)
             if metric == "cka":
                 np.fill_diagonal(M, 1.0)
             else:
                 np.fill_diagonal(M, 0.0)
-            P.heatmap(axes[r, c], M * (100 if metric == "cka" else 1), POST, POST, title=f"{d} · {lab}" if c == 0 else d,
-                      vmin=0, vmax=100 if metric == "cka" else vmax, xlabel="", ylabel="")
+            P.heatmap(axes[r, c], M * (100 if metric == "cka" else 1), POST, POST, title=d,
+                      vmin=0, vmax=100 if metric == "cka" else vmax, xlabel="", ylabel=lab if c == 0 else "")
     fig.suptitle("Fig. 4  Semantic subspace geometry across loops (P1, post-norm; CKA ×100; subspaces fitted on train)", x=0.01, ha="left", fontsize=9)
     fig.tight_layout()
     P.save(fig, ROOT / "figures/fig4_semantic_subspace_geometry")
@@ -73,13 +73,13 @@ def geometry():
     # geometry heatmaps for other metrics (centered cos, procrustes residual, mean shift)
     fig, axes = plt.subplots(3, 4, figsize=(10.5, 7.6))
     for c, d in enumerate(DOMS):
-        for r, (metric, lab, vmax) in enumerate([("centered_pair_cos", "centred cosine (same input) ×100", 100),
-                                                 ("procrustes_resid_full", "Procrustes residual (test) ×100", 100),
-                                                 ("mean_shift_rel", "mean shift / mean norm ×100", 100)]):
+        for r, (metric, lab, vmax) in enumerate([("centered_pair_cos", "centred cosine ×100\n(same input)", 100),
+                                                 ("procrustes_resid_full", "Procrustes residual ×100\n(test)", 100),
+                                                 ("mean_shift_rel", "mean shift / mean norm\n×100", 100)]):
             t = g[(g.domain == d) & (g.position == "P1") & (g.group == "post")]
-            M = t.pivot(index="site_i", columns="site_j", values=metric).reindex(index=POST, columns=POST).values * 100
+            M = t.pivot(index="site_i", columns="site_j", values=metric).reindex(index=POST, columns=POST).to_numpy(copy=True) * 100
             np.fill_diagonal(M, 100 if metric == "centered_pair_cos" else 0)
-            P.heatmap(axes[r, c], M, POST, POST, title=f"{d} · {lab}" if c == 0 else d, vmin=0, vmax=vmax, xlabel="", ylabel="")
+            P.heatmap(axes[r, c], M, POST, POST, title=d, vmin=0, vmax=vmax, xlabel="", ylabel=lab if c == 0 else "")
     fig.tight_layout()
     P.save(fig, S5 / "geometry_heatmaps")
     # singular spectra
@@ -102,6 +102,10 @@ def geometry():
          "Same inputs and token positions compared across sites. Subspaces fitted on the train split, "
          "captured-variance checks on the test split. Correlations are descriptive only: 12 ordered site "
          "pairs per domain × group, strongly dependent, so nominal p-values are not inferential.\n",
+         "Caveat: `procrustes_resid_full` is fitted on the Stage-1 train split (n ≈ 1,260–1,440 < d = 2048), so the "
+         "orthogonal map is under-determined and over-fits; test residuals near or above 1 reflect this, not geometry. "
+         "The well-posed estimate is the Stage-6 WikiText A4 map (n = 19,200), reported in `stage6/alignment_summary.md`. "
+         "`mean_shift_rel` = ‖μ_i − μ_j‖ / mean‖h_j‖ (normalised by the column site, hence asymmetric).\n",
          "## Per-site metrics (P1)\n",
          sm[(sm.position == "P1") & sm.group.isin(["post", "L12", "L24pre"])][
              ["domain", "group", "site", "norm_mean", "norm_sd", "delta_norm_mean", "eff_rank", "participation_ratio",

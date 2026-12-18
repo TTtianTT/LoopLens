@@ -3,7 +3,7 @@
 Selection rule (pre-specified in PLAN.md): template with the highest mean clean accuracy over
 weekday+month calibration worlds; ties (within 0.5 pp) -> fewer tokens after the query word.
 Diagnostic only (NOT used for selection): single-position full-state patch success at each edit
-site, and a query-suffix multi-position patch sanity check (must reproduce the counterfactual).
+site. (The query-suffix multi-position patch sanity check lives in stage4_test.py.)
 """
 import json
 import sys
@@ -26,13 +26,11 @@ EDIT_SITES = ["it1_post", "it2_post", "it3_post", "it4_post", "it1_L12", "it2_L1
 DOMAINS = ["weekday", "month", "integer", "symbol"]
 N_WORLDS = 100
 
-
 def table_pred(code_logits, item):
     """argmax restricted to the world's table codes; returns predicted code."""
     table = sorted(set(item["all_codes"]))
     sub = [CODES.index(c) for c in table]
     return table[int(np.argmax(code_logits[sub]))], CODES[int(np.argmax(code_logits))]
-
 
 def main():
     t0 = time.time()
@@ -101,7 +99,6 @@ def main():
     print(summ)
     print(ps.round(3))
     print("CHOSEN", chosen)
-
 
 if __name__ == "__main__":
     main()
