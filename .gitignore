@@ -21,3 +21,7 @@ results/pilot_v3/stage18/runs_*.parquet
 # Pilot v4: per-run files; sha256 in results/pilot_v4/RUNS_MANIFEST.json
 results/pilot_v4/runs/*_runs.parquet
 results/pilot_v4/runs/*_logits.npz
+
+# Pilot v5: per-run files; sha256 in results/pilot_v5/RUNS_MANIFEST.json
+results/pilot_v5/runs/*_runs.parquet
+results/pilot_v5/runs/*_geometry.parquet

@@ -1,0 +1,31 @@
+name, memory.total [MiB], driver_version
+NVIDIA B300 SXM6 AC, 275040 MiB, 615.71.09
+CMD: scripts/v5_s27.py smoke
+Fri Dec 18 10:26:07 PM +08 2026
+  bases weekday: 25s
+  bases month: 71s
+  bases symbol: 117s
+  bases integer: 215s
+  all bases: 102 in 373s
+  flushed 7854 runs (total 7854, 6427 runs/s)
+  dom weekday done (393s)
+  flushed 13464 runs (total 13464, 5864 runs/s)
+  dom month done (399s)
+  flushed 10656 runs (total 10656, 5319 runs/s)
+  dom symbol done (403s)
+  flushed 15984 runs (total 15984, 4034 runs/s)
+  dom integer done (409s)
+  flushed 1638 runs (total 1638, 6131 runs/s)
+  tpl weekday T1 letters done (411s)
+  flushed 1638 runs (total 1638, 6436 runs/s)
+  tpl weekday T3 letters done (412s)
+  flushed 2808 runs (total 2808, 5371 runs/s)
+  tpl month T1 letters done (413s)
+  flushed 2808 runs (total 2808, 5552 runs/s)
+  tpl month T3 letters done (415s)
+  flushed 1638 runs (total 1638, 6943 runs/s)
+  code weekday T2 words done (416s)
+  flushed 2808 runs (total 2808, 5854 runs/s)
+  code month T2 words done (417s)
+done 417 s
+Fri Dec 18 10:33:11 PM +08 2026

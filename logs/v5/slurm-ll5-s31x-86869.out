@@ -1,0 +1,33 @@
+name, memory.total [MiB], driver_version
+NVIDIA B300 SXM6 AC, 275040 MiB, 615.71.09
+CMD: scripts/v5_s31.py explore
+Fri Dec 18 10:40:21 PM +08 2026
+  flushed 6464 runs (total 6464, 7417 runs/s)
+  (a) month N=2 (29s)
+  flushed 19392 runs (total 19392, 8448 runs/s)
+  (a) month N=4 (44s)
+  flushed 32320 runs (total 32320, 7573 runs/s)
+  (a) month N=6 (65s)
+  flushed 38784 runs (total 38784, 7277 runs/s)
+  (a) month N=7 (89s)
+  flushed 58176 runs (total 58176, 6406 runs/s)
+  (a) month N=10 (132s)
+  flushed 60288 runs (total 60288, 6845 runs/s)
+  flushed 17280 runs (total 77568, 4102 runs/s)
+  (a) month N=12 (188s)
+  flushed 6464 runs (total 6464, 9504 runs/s)
+  (a) weekday N=2 (199s)
+  flushed 19392 runs (total 19392, 8447 runs/s)
+  (a) weekday N=4 (214s)
+  flushed 32320 runs (total 32320, 7567 runs/s)
+  (a) weekday N=6 (237s)
+  flushed 45248 runs (total 45248, 7147 runs/s)
+  (a) weekday N=7 (265s)
+  flushed 60288 runs (total 60288, 7020 runs/s)
+  flushed 60288 runs (total 120576, 5236 runs/s)
+  flushed 30720 runs (total 151296, 5627 runs/s)
+  (b-d) month (422s)
+  flushed 15680 runs (total 15680, 7305 runs/s)
+  (b-d) weekday (426s)
+done 426 s
+Fri Dec 18 10:47:34 PM +08 2026

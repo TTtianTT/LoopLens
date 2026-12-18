@@ -1,0 +1,9 @@
+domain,cond,loco,full,diff,lo,hi,n_worlds,note
+weekday,F1x,0.9910714285714285,0.9955357142857144,-0.004464285714285712,-0.010416666666666663,0.0007626488095237076,48,weak class holdout: class and code still in every training prompt
+weekday,F2x,0.636904761904762,0.42559523809523814,0.21130952380952384,0.1763206845238095,0.24702380952380953,48,weak class holdout: class and code still in every training prompt
+weekday,F3,0.9873511904761906,0.9955357142857144,-0.008184523809523806,-0.013392857142857137,-0.0037202380952380937,48,weak class holdout: class and code still in every training prompt
+weekday,F4,0.0,0.0,0.0,0.0,0.0,48,weak class holdout: class and code still in every training prompt
+month,F1x,0.978298611111111,0.9887152777777778,-0.010416666666666676,-0.01736111111111112,-0.004340277777777786,48,weak class holdout: class and code still in every training prompt
+month,F2x,0.8446180555555557,0.6432291666666666,0.20138888888888887,0.1705620659722222,0.23178168402777774,48,weak class holdout: class and code still in every training prompt
+month,F3,0.8802083333333334,0.9895833333333334,-0.109375,-0.12065972222222221,-0.09852430555555554,48,weak class holdout: class and code still in every training prompt
+month,F4,0.030381944444444444,0.0,0.030381944444444444,0.0234375,0.03732638888888889,48,weak class holdout: class and code still in every training prompt

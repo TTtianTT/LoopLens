@@ -1,0 +1,26 @@
+name, memory.total [MiB], driver_version
+NVIDIA B300 SXM6 AC, 275040 MiB, 615.71.09
+CMD: scripts/v5_s29.py smoke weekday
+Fri Dec 18 10:26:07 PM +08 2026
+  flushed 1820 runs (total 1820, 3163 runs/s)
+calib    cond  src  tgt   success
+0     A    2    2  1.000000
+1     A    4    4  1.000000
+2     A    7    7  1.000000
+3     A    9    9  1.000000
+4     A   11   11  1.000000
+5     A   14   14  1.000000
+6     A   16   16  0.983607
+7     A   18   18  0.942623
+8     A   21   21  0.000000
+9     C    4   11  0.950820
+10    C    7   14  0.713115
+11    C   11    4  0.991803
+12    C   14    7  0.991803 run pairs [(7, 14), (14, 7), (4, 11), (11, 4)]
+  s29 weekday L7->L14: 59 blocks (41s)
+  s29 weekday L14->L7: 118 blocks (41s)
+  s29 weekday L4->L11: 177 blocks (41s)
+  s29 weekday L11->L4: 236 blocks (41s)
+  flushed 6608 runs (total 6608, 5867 runs/s)
+done 42 s 6608 runs
+Fri Dec 18 10:26:56 PM +08 2026

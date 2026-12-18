@@ -1,0 +1,42 @@
+name, memory.total [MiB], driver_version
+NVIDIA B300 SXM6 AC, 275040 MiB, 615.71.09
+CMD: scripts/v5_s27.py explore
+Fri Dec 18 10:33:42 PM +08 2026
+  bases weekday: 25s
+  bases month: 71s
+  bases symbol: 117s
+  bases integer: 215s
+  all bases: 102 in 367s
+  flushed 60144 runs (total 60144, 11664 runs/s)
+  flushed 60144 runs (total 120288, 5412 runs/s)
+  flushed 5376 runs (total 125664, 5020 runs/s)
+  dom weekday done (411s)
+  flushed 60480 runs (total 60480, 10777 runs/s)
+  flushed 60480 runs (total 120960, 6592 runs/s)
+  flushed 60480 runs (total 181440, 4103 runs/s)
+  flushed 33984 runs (total 215424, 4985 runs/s)
+  dom month done (464s)
+  flushed 60480 runs (total 60480, 9896 runs/s)
+  flushed 60480 runs (total 120960, 4990 runs/s)
+  flushed 49536 runs (total 170496, 3720 runs/s)
+  dom symbol done (509s)
+  flushed 60480 runs (total 60480, 7669 runs/s)
+  flushed 60480 runs (total 120960, 7682 runs/s)
+  flushed 60480 runs (total 181440, 3031 runs/s)
+  flushed 60480 runs (total 241920, 2812 runs/s)
+  flushed 13824 runs (total 255744, 2804 runs/s)
+  dom integer done (591s)
+  flushed 26208 runs (total 26208, 6367 runs/s)
+  tpl weekday T1 letters done (597s)
+  flushed 26208 runs (total 26208, 6739 runs/s)
+  tpl weekday T3 letters done (604s)
+  flushed 44928 runs (total 44928, 5318 runs/s)
+  tpl month T1 letters done (617s)
+  flushed 44928 runs (total 44928, 5568 runs/s)
+  tpl month T3 letters done (630s)
+  flushed 26208 runs (total 26208, 7222 runs/s)
+  code weekday T2 words done (637s)
+  flushed 44928 runs (total 44928, 5944 runs/s)
+  code month T2 words done (649s)
+done 649 s
+Fri Dec 18 10:44:38 PM +08 2026
