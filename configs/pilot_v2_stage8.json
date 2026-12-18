@@ -1,0 +1,608 @@
+{
+ "template": "T2",
+ "editor_rank": "N-1 (v1 Stage-4 editors, lambda chosen on validation worlds)",
+ "sites": {
+  "post": [
+   "it1_post",
+   "it2_post",
+   "it3_post"
+  ],
+  "L12": [
+   "it1_L12",
+   "it2_L12",
+   "it3_L12"
+  ]
+ },
+ "pairs": "all ordered pairs among loops 1-3 (+ same-loop references)",
+ "conditions": [
+  "C0_identity",
+  "C1_native",
+  "C2_direct",
+  "C2ctr_direct_tgtcenter",
+  "C2std_direct_tgtstd",
+  "C3_pred_transplant",
+  "C4_oracle_src_delta",
+  "C5_target_patch",
+  "C6_nm_pred_transplant",
+  "C7_nm_oracle_src",
+  "C8_random_nm",
+  "C9_wrong_world",
+  "C10_wrong_class",
+  "C11_class_mean",
+  "C12p_scalar_pred",
+  "C12o_scalar_orc"
+ ],
+ "metrics": [
+  "success",
+  "eligible",
+  "local_decode_target",
+  "target_prob",
+  "margin",
+  "delta_norm",
+  "cos_native",
+  "cos_oracle",
+  "rel_l2_to_target",
+  "retain_source",
+  "unrelated"
+ ],
+ "random_seeds": {
+  "conditions_post": 20261218,
+  "conditions_L12": 20261219
+ },
+ "alpha_grid": [
+  0.25,
+  0.5,
+  0.75,
+  1.0,
+  1.25,
+  1.5,
+  2.0,
+  3.0,
+  4.0
+ ],
+ "alpha": {
+  "month|L12|1|1|C12o_scalar_orc": 1.0,
+  "month|L12|1|2|C12o_scalar_orc": 1.0,
+  "month|L12|1|3|C12o_scalar_orc": 1.25,
+  "month|L12|2|1|C12o_scalar_orc": 1.0,
+  "month|L12|2|2|C12o_scalar_orc": 1.0,
+  "month|L12|2|3|C12o_scalar_orc": 1.0,
+  "month|L12|3|1|C12o_scalar_orc": 1.0,
+  "month|L12|3|2|C12o_scalar_orc": 1.0,
+  "month|L12|3|3|C12o_scalar_orc": 1.0,
+  "month|L12|1|1|C12p_scalar_pred": 1.0,
+  "month|L12|1|2|C12p_scalar_pred": 1.0,
+  "month|L12|1|3|C12p_scalar_pred": 1.25,
+  "month|L12|2|1|C12p_scalar_pred": 1.0,
+  "month|L12|2|2|C12p_scalar_pred": 1.0,
+  "month|L12|2|3|C12p_scalar_pred": 1.5,
+  "month|L12|3|1|C12p_scalar_pred": 1.0,
+  "month|L12|3|2|C12p_scalar_pred": 1.0,
+  "month|L12|3|3|C12p_scalar_pred": 1.25,
+  "month|post|1|1|C12o_scalar_orc": 1.0,
+  "month|post|1|2|C12o_scalar_orc": 1.0,
+  "month|post|1|3|C12o_scalar_orc": 2.0,
+  "month|post|2|1|C12o_scalar_orc": 1.0,
+  "month|post|2|2|C12o_scalar_orc": 1.0,
+  "month|post|2|3|C12o_scalar_orc": 1.25,
+  "month|post|3|1|C12o_scalar_orc": 1.0,
+  "month|post|3|2|C12o_scalar_orc": 1.0,
+  "month|post|3|3|C12o_scalar_orc": 1.0,
+  "month|post|1|1|C12p_scalar_pred": 1.0,
+  "month|post|1|2|C12p_scalar_pred": 1.25,
+  "month|post|1|3|C12p_scalar_pred": 2.0,
+  "month|post|2|1|C12p_scalar_pred": 1.0,
+  "month|post|2|2|C12p_scalar_pred": 1.0,
+  "month|post|2|3|C12p_scalar_pred": 1.5,
+  "month|post|3|1|C12p_scalar_pred": 1.0,
+  "month|post|3|2|C12p_scalar_pred": 1.0,
+  "month|post|3|3|C12p_scalar_pred": 1.25,
+  "symbol|L12|1|1|C12o_scalar_orc": 1.0,
+  "symbol|L12|1|2|C12o_scalar_orc": 1.0,
+  "symbol|L12|1|3|C12o_scalar_orc": 1.0,
+  "symbol|L12|2|1|C12o_scalar_orc": 1.0,
+  "symbol|L12|2|2|C12o_scalar_orc": 1.0,
+  "symbol|L12|2|3|C12o_scalar_orc": 1.0,
+  "symbol|L12|3|1|C12o_scalar_orc": 1.0,
+  "symbol|L12|3|2|C12o_scalar_orc": 1.0,
+  "symbol|L12|3|3|C12o_scalar_orc": 1.0,
+  "symbol|L12|1|1|C12p_scalar_pred": 1.0,
+  "symbol|L12|1|2|C12p_scalar_pred": 1.0,
+  "symbol|L12|1|3|C12p_scalar_pred": 1.25,
+  "symbol|L12|2|1|C12p_scalar_pred": 1.0,
+  "symbol|L12|2|2|C12p_scalar_pred": 1.0,
+  "symbol|L12|2|3|C12p_scalar_pred": 1.25,
+  "symbol|L12|3|1|C12p_scalar_pred": 1.0,
+  "symbol|L12|3|2|C12p_scalar_pred": 1.0,
+  "symbol|L12|3|3|C12p_scalar_pred": 1.0,
+  "symbol|post|1|1|C12o_scalar_orc": 1.0,
+  "symbol|post|1|2|C12o_scalar_orc": 1.5,
+  "symbol|post|1|3|C12o_scalar_orc": 2.0,
+  "symbol|post|2|1|C12o_scalar_orc": 1.0,
+  "symbol|post|2|2|C12o_scalar_orc": 1.0,
+  "symbol|post|2|3|C12o_scalar_orc": 1.0,
+  "symbol|post|3|1|C12o_scalar_orc": 1.0,
+  "symbol|post|3|2|C12o_scalar_orc": 1.0,
+  "symbol|post|3|3|C12o_scalar_orc": 1.0,
+  "symbol|post|1|1|C12p_scalar_pred": 1.0,
+  "symbol|post|1|2|C12p_scalar_pred": 1.5,
+  "symbol|post|1|3|C12p_scalar_pred": 2.0,
+  "symbol|post|2|1|C12p_scalar_pred": 1.0,
+  "symbol|post|2|2|C12p_scalar_pred": 1.0,
+  "symbol|post|2|3|C12p_scalar_pred": 1.25,
+  "symbol|post|3|1|C12p_scalar_pred": 1.0,
+  "symbol|post|3|2|C12p_scalar_pred": 1.0,
+  "symbol|post|3|3|C12p_scalar_pred": 1.0,
+  "weekday|L12|1|1|C12o_scalar_orc": 1.0,
+  "weekday|L12|1|2|C12o_scalar_orc": 1.0,
+  "weekday|L12|1|3|C12o_scalar_orc": 1.0,
+  "weekday|L12|2|1|C12o_scalar_orc": 1.0,
+  "weekday|L12|2|2|C12o_scalar_orc": 1.0,
+  "weekday|L12|2|3|C12o_scalar_orc": 1.0,
+  "weekday|L12|3|1|C12o_scalar_orc": 1.0,
+  "weekday|L12|3|2|C12o_scalar_orc": 1.0,
+  "weekday|L12|3|3|C12o_scalar_orc": 1.0,
+  "weekday|L12|1|1|C12p_scalar_pred": 1.0,
+  "weekday|L12|1|2|C12p_scalar_pred": 1.25,
+  "weekday|L12|1|3|C12p_scalar_pred": 1.5,
+  "weekday|L12|2|1|C12p_scalar_pred": 1.25,
+  "weekday|L12|2|2|C12p_scalar_pred": 1.5,
+  "weekday|L12|2|3|C12p_scalar_pred": 1.5,
+  "weekday|L12|3|1|C12p_scalar_pred": 1.25,
+  "weekday|L12|3|2|C12p_scalar_pred": 1.5,
+  "weekday|L12|3|3|C12p_scalar_pred": 1.5,
+  "weekday|post|1|1|C12o_scalar_orc": 1.0,
+  "weekday|post|1|2|C12o_scalar_orc": 1.0,
+  "weekday|post|1|3|C12o_scalar_orc": 2.0,
+  "weekday|post|2|1|C12o_scalar_orc": 1.0,
+  "weekday|post|2|2|C12o_scalar_orc": 1.0,
+  "weekday|post|2|3|C12o_scalar_orc": 2.0,
+  "weekday|post|3|1|C12o_scalar_orc": 1.0,
+  "weekday|post|3|2|C12o_scalar_orc": 1.0,
+  "weekday|post|3|3|C12o_scalar_orc": 1.25,
+  "weekday|post|1|1|C12p_scalar_pred": 1.0,
+  "weekday|post|1|2|C12p_scalar_pred": 1.5,
+  "weekday|post|1|3|C12p_scalar_pred": 2.0,
+  "weekday|post|2|1|C12p_scalar_pred": 1.0,
+  "weekday|post|2|2|C12p_scalar_pred": 1.0,
+  "weekday|post|2|3|C12p_scalar_pred": 1.5,
+  "weekday|post|3|1|C12p_scalar_pred": 1.0,
+  "weekday|post|3|2|C12p_scalar_pred": 1.0,
+  "weekday|post|3|3|C12p_scalar_pred": 1.5
+ },
+ "alpha_val_success": {
+  "month|L12|1|1|C12o_scalar_orc": {
+   "chosen": 1.0,
+   "alpha1": 1.0
+  },
+  "month|L12|1|2|C12o_scalar_orc": {
+   "chosen": 1.0,
+   "alpha1": 1.0
+  },
+  "month|L12|1|3|C12o_scalar_orc": {
+   "chosen": 0.9965277777777778,
+   "alpha1": 0.9878472222222222
+  },
+  "month|L12|2|1|C12o_scalar_orc": {
+   "chosen": 1.0,
+   "alpha1": 1.0
+  },
+  "month|L12|2|2|C12o_scalar_orc": {
+   "chosen": 1.0,
+   "alpha1": 1.0
+  },
+  "month|L12|2|3|C12o_scalar_orc": {
+   "chosen": 0.9982638888888888,
+   "alpha1": 0.9982638888888888
+  },
+  "month|L12|3|1|C12o_scalar_orc": {
+   "chosen": 1.0,
+   "alpha1": 1.0
+  },
+  "month|L12|3|2|C12o_scalar_orc": {
+   "chosen": 1.0,
+   "alpha1": 1.0
+  },
+  "month|L12|3|3|C12o_scalar_orc": {
+   "chosen": 1.0,
+   "alpha1": 1.0
+  },
+  "month|L12|1|1|C12p_scalar_pred": {
+   "chosen": 1.0,
+   "alpha1": 1.0
+  },
+  "month|L12|1|2|C12p_scalar_pred": {
+   "chosen": 1.0,
+   "alpha1": 1.0
+  },
+  "month|L12|1|3|C12p_scalar_pred": {
+   "chosen": 0.9774305555555556,
+   "alpha1": 0.9583333333333334
+  },
+  "month|L12|2|1|C12p_scalar_pred": {
+   "chosen": 1.0,
+   "alpha1": 1.0
+  },
+  "month|L12|2|2|C12p_scalar_pred": {
+   "chosen": 1.0,
+   "alpha1": 1.0
+  },
+  "month|L12|2|3|C12p_scalar_pred": {
+   "chosen": 0.9878472222222222,
+   "alpha1": 0.9774305555555556
+  },
+  "month|L12|3|1|C12p_scalar_pred": {
+   "chosen": 1.0,
+   "alpha1": 1.0
+  },
+  "month|L12|3|2|C12p_scalar_pred": {
+   "chosen": 0.9982638888888888,
+   "alpha1": 0.9982638888888888
+  },
+  "month|L12|3|3|C12p_scalar_pred": {
+   "chosen": 0.9895833333333334,
+   "alpha1": 0.9826388888888888
+  },
+  "month|post|1|1|C12o_scalar_orc": {
+   "chosen": 1.0,
+   "alpha1": 1.0
+  },
+  "month|post|1|2|C12o_scalar_orc": {
+   "chosen": 0.9965277777777778,
+   "alpha1": 0.9965277777777778
+  },
+  "month|post|1|3|C12o_scalar_orc": {
+   "chosen": 0.9878472222222222,
+   "alpha1": 0.7482638888888888
+  },
+  "month|post|2|1|C12o_scalar_orc": {
+   "chosen": 1.0,
+   "alpha1": 1.0
+  },
+  "month|post|2|2|C12o_scalar_orc": {
+   "chosen": 1.0,
+   "alpha1": 1.0
+  },
+  "month|post|2|3|C12o_scalar_orc": {
+   "chosen": 0.9930555555555556,
+   "alpha1": 0.9826388888888888
+  },
+  "month|post|3|1|C12o_scalar_orc": {
+   "chosen": 1.0,
+   "alpha1": 1.0
+  },
+  "month|post|3|2|C12o_scalar_orc": {
+   "chosen": 1.0,
+   "alpha1": 1.0
+  },
+  "month|post|3|3|C12o_scalar_orc": {
+   "chosen": 0.9965277777777778,
+   "alpha1": 0.9965277777777778
+  },
+  "month|post|1|1|C12p_scalar_pred": {
+   "chosen": 1.0,
+   "alpha1": 1.0
+  },
+  "month|post|1|2|C12p_scalar_pred": {
+   "chosen": 1.0,
+   "alpha1": 0.9826388888888888
+  },
+  "month|post|1|3|C12p_scalar_pred": {
+   "chosen": 0.9583333333333334,
+   "alpha1": 0.5503472222222222
+  },
+  "month|post|2|1|C12p_scalar_pred": {
+   "chosen": 1.0,
+   "alpha1": 1.0
+  },
+  "month|post|2|2|C12p_scalar_pred": {
+   "chosen": 1.0,
+   "alpha1": 1.0
+  },
+  "month|post|2|3|C12p_scalar_pred": {
+   "chosen": 0.9739583333333334,
+   "alpha1": 0.90625
+  },
+  "month|post|3|1|C12p_scalar_pred": {
+   "chosen": 1.0,
+   "alpha1": 1.0
+  },
+  "month|post|3|2|C12p_scalar_pred": {
+   "chosen": 1.0,
+   "alpha1": 1.0
+  },
+  "month|post|3|3|C12p_scalar_pred": {
+   "chosen": 0.9739583333333334,
+   "alpha1": 0.9565972222222222
+  },
+  "symbol|L12|1|1|C12o_scalar_orc": {
+   "chosen": 1.0,
+   "alpha1": 1.0
+  },
+  "symbol|L12|1|2|C12o_scalar_orc": {
+   "chosen": 0.9982638888888888,
+   "alpha1": 0.9982638888888888
+  },
+  "symbol|L12|1|3|C12o_scalar_orc": {
+   "chosen": 0.9861111111111112,
+   "alpha1": 0.9861111111111112
+  },
+  "symbol|L12|2|1|C12o_scalar_orc": {
+   "chosen": 1.0,
+   "alpha1": 1.0
+  },
+  "symbol|L12|2|2|C12o_scalar_orc": {
+   "chosen": 0.9982638888888888,
+   "alpha1": 0.9982638888888888
+  },
+  "symbol|L12|2|3|C12o_scalar_orc": {
+   "chosen": 0.9930555555555556,
+   "alpha1": 0.9930555555555556
+  },
+  "symbol|L12|3|1|C12o_scalar_orc": {
+   "chosen": 1.0,
+   "alpha1": 1.0
+  },
+  "symbol|L12|3|2|C12o_scalar_orc": {
+   "chosen": 0.9982638888888888,
+   "alpha1": 0.9982638888888888
+  },
+  "symbol|L12|3|3|C12o_scalar_orc": {
+   "chosen": 0.9930555555555556,
+   "alpha1": 0.9930555555555556
+  },
+  "symbol|L12|1|1|C12p_scalar_pred": {
+   "chosen": 1.0,
+   "alpha1": 1.0
+  },
+  "symbol|L12|1|2|C12p_scalar_pred": {
+   "chosen": 0.9982638888888888,
+   "alpha1": 0.9982638888888888
+  },
+  "symbol|L12|1|3|C12p_scalar_pred": {
+   "chosen": 0.984375,
+   "alpha1": 0.9809027777777778
+  },
+  "symbol|L12|2|1|C12p_scalar_pred": {
+   "chosen": 1.0,
+   "alpha1": 1.0
+  },
+  "symbol|L12|2|2|C12p_scalar_pred": {
+   "chosen": 0.9982638888888888,
+   "alpha1": 0.9982638888888888
+  },
+  "symbol|L12|2|3|C12p_scalar_pred": {
+   "chosen": 0.9913194444444444,
+   "alpha1": 0.9861111111111112
+  },
+  "symbol|L12|3|1|C12p_scalar_pred": {
+   "chosen": 1.0,
+   "alpha1": 1.0
+  },
+  "symbol|L12|3|2|C12p_scalar_pred": {
+   "chosen": 0.9982638888888888,
+   "alpha1": 0.9982638888888888
+  },
+  "symbol|L12|3|3|C12p_scalar_pred": {
+   "chosen": 0.9913194444444444,
+   "alpha1": 0.9913194444444444
+  },
+  "symbol|post|1|1|C12o_scalar_orc": {
+   "chosen": 1.0,
+   "alpha1": 1.0
+  },
+  "symbol|post|1|2|C12o_scalar_orc": {
+   "chosen": 0.9982638888888888,
+   "alpha1": 0.7239583333333334
+  },
+  "symbol|post|1|3|C12o_scalar_orc": {
+   "chosen": 0.9704861111111112,
+   "alpha1": 0.2361111111111111
+  },
+  "symbol|post|2|1|C12o_scalar_orc": {
+   "chosen": 1.0,
+   "alpha1": 1.0
+  },
+  "symbol|post|2|2|C12o_scalar_orc": {
+   "chosen": 0.9982638888888888,
+   "alpha1": 0.9982638888888888
+  },
+  "symbol|post|2|3|C12o_scalar_orc": {
+   "chosen": 0.96875,
+   "alpha1": 0.96875
+  },
+  "symbol|post|3|1|C12o_scalar_orc": {
+   "chosen": 0.9965277777777778,
+   "alpha1": 0.9965277777777778
+  },
+  "symbol|post|3|2|C12o_scalar_orc": {
+   "chosen": 0.9982638888888888,
+   "alpha1": 0.9982638888888888
+  },
+  "symbol|post|3|3|C12o_scalar_orc": {
+   "chosen": 0.9878472222222222,
+   "alpha1": 0.9878472222222222
+  },
+  "symbol|post|1|1|C12p_scalar_pred": {
+   "chosen": 1.0,
+   "alpha1": 1.0
+  },
+  "symbol|post|1|2|C12p_scalar_pred": {
+   "chosen": 0.9982638888888888,
+   "alpha1": 0.6857638888888888
+  },
+  "symbol|post|1|3|C12p_scalar_pred": {
+   "chosen": 0.9635416666666666,
+   "alpha1": 0.18055555555555555
+  },
+  "symbol|post|2|1|C12p_scalar_pred": {
+   "chosen": 1.0,
+   "alpha1": 1.0
+  },
+  "symbol|post|2|2|C12p_scalar_pred": {
+   "chosen": 0.9982638888888888,
+   "alpha1": 0.9982638888888888
+  },
+  "symbol|post|2|3|C12p_scalar_pred": {
+   "chosen": 0.9600694444444444,
+   "alpha1": 0.9444444444444444
+  },
+  "symbol|post|3|1|C12p_scalar_pred": {
+   "chosen": 0.9982638888888888,
+   "alpha1": 0.9982638888888888
+  },
+  "symbol|post|3|2|C12p_scalar_pred": {
+   "chosen": 0.9982638888888888,
+   "alpha1": 0.9982638888888888
+  },
+  "symbol|post|3|3|C12p_scalar_pred": {
+   "chosen": 0.9756944444444444,
+   "alpha1": 0.9756944444444444
+  },
+  "weekday|L12|1|1|C12o_scalar_orc": {
+   "chosen": 1.0,
+   "alpha1": 1.0
+  },
+  "weekday|L12|1|2|C12o_scalar_orc": {
+   "chosen": 1.0,
+   "alpha1": 1.0
+  },
+  "weekday|L12|1|3|C12o_scalar_orc": {
+   "chosen": 0.9970238095238095,
+   "alpha1": 0.9970238095238095
+  },
+  "weekday|L12|2|1|C12o_scalar_orc": {
+   "chosen": 1.0,
+   "alpha1": 1.0
+  },
+  "weekday|L12|2|2|C12o_scalar_orc": {
+   "chosen": 1.0,
+   "alpha1": 1.0
+  },
+  "weekday|L12|2|3|C12o_scalar_orc": {
+   "chosen": 1.0,
+   "alpha1": 1.0
+  },
+  "weekday|L12|3|1|C12o_scalar_orc": {
+   "chosen": 1.0,
+   "alpha1": 1.0
+  },
+  "weekday|L12|3|2|C12o_scalar_orc": {
+   "chosen": 1.0,
+   "alpha1": 1.0
+  },
+  "weekday|L12|3|3|C12o_scalar_orc": {
+   "chosen": 1.0,
+   "alpha1": 1.0
+  },
+  "weekday|L12|1|1|C12p_scalar_pred": {
+   "chosen": 1.0,
+   "alpha1": 1.0
+  },
+  "weekday|L12|1|2|C12p_scalar_pred": {
+   "chosen": 0.9970238095238095,
+   "alpha1": 0.9791666666666666
+  },
+  "weekday|L12|1|3|C12p_scalar_pred": {
+   "chosen": 0.9880952380952381,
+   "alpha1": 0.9047619047619048
+  },
+  "weekday|L12|2|1|C12p_scalar_pred": {
+   "chosen": 0.9791666666666666,
+   "alpha1": 0.9583333333333334
+  },
+  "weekday|L12|2|2|C12p_scalar_pred": {
+   "chosen": 0.9672619047619048,
+   "alpha1": 0.9285714285714286
+  },
+  "weekday|L12|2|3|C12p_scalar_pred": {
+   "chosen": 0.9464285714285714,
+   "alpha1": 0.8809523809523809
+  },
+  "weekday|L12|3|1|C12p_scalar_pred": {
+   "chosen": 0.9702380952380952,
+   "alpha1": 0.9404761904761905
+  },
+  "weekday|L12|3|2|C12p_scalar_pred": {
+   "chosen": 0.9672619047619048,
+   "alpha1": 0.8869047619047619
+  },
+  "weekday|L12|3|3|C12p_scalar_pred": {
+   "chosen": 0.9553571428571429,
+   "alpha1": 0.8511904761904762
+  },
+  "weekday|post|1|1|C12o_scalar_orc": {
+   "chosen": 1.0,
+   "alpha1": 1.0
+  },
+  "weekday|post|1|2|C12o_scalar_orc": {
+   "chosen": 1.0,
+   "alpha1": 1.0
+  },
+  "weekday|post|1|3|C12o_scalar_orc": {
+   "chosen": 1.0,
+   "alpha1": 0.7589285714285714
+  },
+  "weekday|post|2|1|C12o_scalar_orc": {
+   "chosen": 1.0,
+   "alpha1": 1.0
+  },
+  "weekday|post|2|2|C12o_scalar_orc": {
+   "chosen": 1.0,
+   "alpha1": 1.0
+  },
+  "weekday|post|2|3|C12o_scalar_orc": {
+   "chosen": 1.0,
+   "alpha1": 0.9940476190476191
+  },
+  "weekday|post|3|1|C12o_scalar_orc": {
+   "chosen": 1.0,
+   "alpha1": 1.0
+  },
+  "weekday|post|3|2|C12o_scalar_orc": {
+   "chosen": 1.0,
+   "alpha1": 1.0
+  },
+  "weekday|post|3|3|C12o_scalar_orc": {
+   "chosen": 0.9970238095238095,
+   "alpha1": 0.9910714285714286
+  },
+  "weekday|post|1|1|C12p_scalar_pred": {
+   "chosen": 0.9821428571428571,
+   "alpha1": 0.9821428571428571
+  },
+  "weekday|post|1|2|C12p_scalar_pred": {
+   "chosen": 0.9761904761904762,
+   "alpha1": 0.8511904761904762
+  },
+  "weekday|post|1|3|C12p_scalar_pred": {
+   "chosen": 0.9404761904761905,
+   "alpha1": 0.44345238095238093
+  },
+  "weekday|post|2|1|C12p_scalar_pred": {
+   "chosen": 0.9880952380952381,
+   "alpha1": 0.9880952380952381
+  },
+  "weekday|post|2|2|C12p_scalar_pred": {
+   "chosen": 0.9880952380952381,
+   "alpha1": 0.9880952380952381
+  },
+  "weekday|post|2|3|C12p_scalar_pred": {
+   "chosen": 0.9464285714285714,
+   "alpha1": 0.8630952380952381
+  },
+  "weekday|post|3|1|C12p_scalar_pred": {
+   "chosen": 0.9940476190476191,
+   "alpha1": 0.9940476190476191
+  },
+  "weekday|post|3|2|C12p_scalar_pred": {
+   "chosen": 0.9940476190476191,
+   "alpha1": 0.9940476190476191
+  },
+  "weekday|post|3|3|C12p_scalar_pred": {
+   "chosen": 0.9732142857142857,
+   "alpha1": 0.9434523809523809
+  }
+ },
+ "sha256_of_content": "d7c8297a1b2e3fc2ff2cb9a62a12bc55efc4641c903e7a5c306856644a654a8d"
+}
