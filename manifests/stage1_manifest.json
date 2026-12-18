@@ -1,0 +1,1195 @@
+{
+ "seed": 42,
+ "fixed_suffix": ", according to the notes.",
+ "fixed_suffix_tokens": [
+  ",",
+  " according",
+  " to",
+  " the",
+  " notes",
+  "."
+ ],
+ "symbol_cycle_order": [
+  "River",
+  "Thunder",
+  "Planet",
+  "Rocket",
+  "Tiger",
+  "Hammer",
+  "Willow",
+  "Falcon",
+  "Silver",
+  "Basket",
+  "Apple",
+  "Garden"
+ ],
+ "tokenization": {
+  "weekday": {
+   "Monday": {
+    "with_leading_space": [
+     " Monday"
+    ],
+    "n_tokens": 1,
+    "ids": [
+     12397
+    ],
+    "no_space_n_tokens": 1
+   },
+   "Tuesday": {
+    "with_leading_space": [
+     " Tuesday"
+    ],
+    "n_tokens": 1,
+    "ids": [
+     14801
+    ],
+    "no_space_n_tokens": 1
+   },
+   "Wednesday": {
+    "with_leading_space": [
+     " Wednesday"
+    ],
+    "n_tokens": 1,
+    "ids": [
+     15083
+    ],
+    "no_space_n_tokens": 1
+   },
+   "Thursday": {
+    "with_leading_space": [
+     " Thursday"
+    ],
+    "n_tokens": 1,
+    "ids": [
+     14963
+    ],
+    "no_space_n_tokens": 1
+   },
+   "Friday": {
+    "with_leading_space": [
+     " Friday"
+    ],
+    "n_tokens": 1,
+    "ids": [
+     11655
+    ],
+    "no_space_n_tokens": 1
+   },
+   "Saturday": {
+    "with_leading_space": [
+     " Saturday"
+    ],
+    "n_tokens": 1,
+    "ids": [
+     14986
+    ],
+    "no_space_n_tokens": 1
+   },
+   "Sunday": {
+    "with_leading_space": [
+     " Sunday"
+    ],
+    "n_tokens": 1,
+    "ids": [
+     10528
+    ],
+    "no_space_n_tokens": 1
+   }
+  },
+  "month": {
+   "January": {
+    "with_leading_space": [
+     " January"
+    ],
+    "n_tokens": 1,
+    "ids": [
+     4450
+    ],
+    "no_space_n_tokens": 1
+   },
+   "February": {
+    "with_leading_space": [
+     " February"
+    ],
+    "n_tokens": 1,
+    "ids": [
+     5096
+    ],
+    "no_space_n_tokens": 1
+   },
+   "March": {
+    "with_leading_space": [
+     " March"
+    ],
+    "n_tokens": 1,
+    "ids": [
+     3903
+    ],
+    "no_space_n_tokens": 1
+   },
+   "April": {
+    "with_leading_space": [
+     " April"
+    ],
+    "n_tokens": 1,
+    "ids": [
+     4124
+    ],
+    "no_space_n_tokens": 1
+   },
+   "May": {
+    "with_leading_space": [
+     " May"
+    ],
+    "n_tokens": 1,
+    "ids": [
+     2405
+    ],
+    "no_space_n_tokens": 1
+   },
+   "June": {
+    "with_leading_space": [
+     " June"
+    ],
+    "n_tokens": 1,
+    "ids": [
+     4019
+    ],
+    "no_space_n_tokens": 1
+   },
+   "July": {
+    "with_leading_space": [
+     " July"
+    ],
+    "n_tokens": 1,
+    "ids": [
+     4185
+    ],
+    "no_space_n_tokens": 1
+   },
+   "August": {
+    "with_leading_space": [
+     " August"
+    ],
+    "n_tokens": 1,
+    "ids": [
+     4053
+    ],
+    "no_space_n_tokens": 1
+   },
+   "September": {
+    "with_leading_space": [
+     " September"
+    ],
+    "n_tokens": 1,
+    "ids": [
+     4448
+    ],
+    "no_space_n_tokens": 1
+   },
+   "October": {
+    "with_leading_space": [
+     " October"
+    ],
+    "n_tokens": 1,
+    "ids": [
+     4451
+    ],
+    "no_space_n_tokens": 1
+   },
+   "November": {
+    "with_leading_space": [
+     " November"
+    ],
+    "n_tokens": 1,
+    "ids": [
+     4745
+    ],
+    "no_space_n_tokens": 1
+   },
+   "December": {
+    "with_leading_space": [
+     " December"
+    ],
+    "n_tokens": 1,
+    "ids": [
+     4645
+    ],
+    "no_space_n_tokens": 1
+   }
+  },
+  "integer": {
+   "0": {
+    "with_leading_space": [
+     " ",
+     "0"
+    ],
+    "n_tokens": 2,
+    "ids": [
+     216,
+     32
+    ],
+    "no_space_n_tokens": 1
+   },
+   "1": {
+    "with_leading_space": [
+     " ",
+     "1"
+    ],
+    "n_tokens": 2,
+    "ids": [
+     216,
+     33
+    ],
+    "no_space_n_tokens": 1
+   },
+   "2": {
+    "with_leading_space": [
+     " ",
+     "2"
+    ],
+    "n_tokens": 2,
+    "ids": [
+     216,
+     34
+    ],
+    "no_space_n_tokens": 1
+   },
+   "3": {
+    "with_leading_space": [
+     " ",
+     "3"
+    ],
+    "n_tokens": 2,
+    "ids": [
+     216,
+     35
+    ],
+    "no_space_n_tokens": 1
+   },
+   "4": {
+    "with_leading_space": [
+     " ",
+     "4"
+    ],
+    "n_tokens": 2,
+    "ids": [
+     216,
+     36
+    ],
+    "no_space_n_tokens": 1
+   },
+   "5": {
+    "with_leading_space": [
+     " ",
+     "5"
+    ],
+    "n_tokens": 2,
+    "ids": [
+     216,
+     37
+    ],
+    "no_space_n_tokens": 1
+   },
+   "6": {
+    "with_leading_space": [
+     " ",
+     "6"
+    ],
+    "n_tokens": 2,
+    "ids": [
+     216,
+     38
+    ],
+    "no_space_n_tokens": 1
+   },
+   "7": {
+    "with_leading_space": [
+     " ",
+     "7"
+    ],
+    "n_tokens": 2,
+    "ids": [
+     216,
+     39
+    ],
+    "no_space_n_tokens": 1
+   },
+   "8": {
+    "with_leading_space": [
+     " ",
+     "8"
+    ],
+    "n_tokens": 2,
+    "ids": [
+     216,
+     40
+    ],
+    "no_space_n_tokens": 1
+   },
+   "9": {
+    "with_leading_space": [
+     " ",
+     "9"
+    ],
+    "n_tokens": 2,
+    "ids": [
+     216,
+     41
+    ],
+    "no_space_n_tokens": 1
+   },
+   "10": {
+    "with_leading_space": [
+     " ",
+     "1",
+     "0"
+    ],
+    "n_tokens": 3,
+    "ids": [
+     216,
+     33,
+     32
+    ],
+    "no_space_n_tokens": 2
+   },
+   "11": {
+    "with_leading_space": [
+     " ",
+     "1",
+     "1"
+    ],
+    "n_tokens": 3,
+    "ids": [
+     216,
+     33,
+     33
+    ],
+    "no_space_n_tokens": 2
+   },
+   "12": {
+    "with_leading_space": [
+     " ",
+     "1",
+     "2"
+    ],
+    "n_tokens": 3,
+    "ids": [
+     216,
+     33,
+     34
+    ],
+    "no_space_n_tokens": 2
+   },
+   "13": {
+    "with_leading_space": [
+     " ",
+     "1",
+     "3"
+    ],
+    "n_tokens": 3,
+    "ids": [
+     216,
+     33,
+     35
+    ],
+    "no_space_n_tokens": 2
+   },
+   "14": {
+    "with_leading_space": [
+     " ",
+     "1",
+     "4"
+    ],
+    "n_tokens": 3,
+    "ids": [
+     216,
+     33,
+     36
+    ],
+    "no_space_n_tokens": 2
+   },
+   "15": {
+    "with_leading_space": [
+     " ",
+     "1",
+     "5"
+    ],
+    "n_tokens": 3,
+    "ids": [
+     216,
+     33,
+     37
+    ],
+    "no_space_n_tokens": 2
+   },
+   "16": {
+    "with_leading_space": [
+     " ",
+     "1",
+     "6"
+    ],
+    "n_tokens": 3,
+    "ids": [
+     216,
+     33,
+     38
+    ],
+    "no_space_n_tokens": 2
+   },
+   "17": {
+    "with_leading_space": [
+     " ",
+     "1",
+     "7"
+    ],
+    "n_tokens": 3,
+    "ids": [
+     216,
+     33,
+     39
+    ],
+    "no_space_n_tokens": 2
+   },
+   "18": {
+    "with_leading_space": [
+     " ",
+     "1",
+     "8"
+    ],
+    "n_tokens": 3,
+    "ids": [
+     216,
+     33,
+     40
+    ],
+    "no_space_n_tokens": 2
+   },
+   "19": {
+    "with_leading_space": [
+     " ",
+     "1",
+     "9"
+    ],
+    "n_tokens": 3,
+    "ids": [
+     216,
+     33,
+     41
+    ],
+    "no_space_n_tokens": 2
+   }
+  },
+  "symbol": {
+   "Apple": {
+    "with_leading_space": [
+     " Apple"
+    ],
+    "n_tokens": 1,
+    "ids": [
+     10910
+    ],
+    "no_space_n_tokens": 1
+   },
+   "River": {
+    "with_leading_space": [
+     " River"
+    ],
+    "n_tokens": 1,
+    "ids": [
+     3992
+    ],
+    "no_space_n_tokens": 1
+   },
+   "Hammer": {
+    "with_leading_space": [
+     " Hammer"
+    ],
+    "n_tokens": 1,
+    "ids": [
+     43850
+    ],
+    "no_space_n_tokens": 2
+   },
+   "Tiger": {
+    "with_leading_space": [
+     " Tiger"
+    ],
+    "n_tokens": 1,
+    "ids": [
+     29649
+    ],
+    "no_space_n_tokens": 2
+   },
+   "Silver": {
+    "with_leading_space": [
+     " Silver"
+    ],
+    "n_tokens": 1,
+    "ids": [
+     18684
+    ],
+    "no_space_n_tokens": 1
+   },
+   "Planet": {
+    "with_leading_space": [
+     " Planet"
+    ],
+    "n_tokens": 1,
+    "ids": [
+     16728
+    ],
+    "no_space_n_tokens": 2
+   },
+   "Garden": {
+    "with_leading_space": [
+     " Garden"
+    ],
+    "n_tokens": 1,
+    "ids": [
+     11273
+    ],
+    "no_space_n_tokens": 2
+   },
+   "Rocket": {
+    "with_leading_space": [
+     " Rocket"
+    ],
+    "n_tokens": 1,
+    "ids": [
+     39165
+    ],
+    "no_space_n_tokens": 2
+   },
+   "Falcon": {
+    "with_leading_space": [
+     " Falcon"
+    ],
+    "n_tokens": 1,
+    "ids": [
+     33385
+    ],
+    "no_space_n_tokens": 3
+   },
+   "Basket": {
+    "with_leading_space": [
+     " Basket"
+    ],
+    "n_tokens": 1,
+    "ids": [
+     43304
+    ],
+    "no_space_n_tokens": 2
+   },
+   "Willow": {
+    "with_leading_space": [
+     " Willow"
+    ],
+    "n_tokens": 1,
+    "ids": [
+     45974
+    ],
+    "no_space_n_tokens": 2
+   },
+   "Thunder": {
+    "with_leading_space": [
+     " Thunder"
+    ],
+    "n_tokens": 1,
+    "ids": [
+     32643
+    ],
+    "no_space_n_tokens": 2
+   }
+  }
+ },
+ "domains": {
+  "weekday": {
+   "file": "data/stage1/weekday.jsonl",
+   "file_sha256": "e20f2c7007efdfe8dfd80ded3733bbd95869c8e0a8694c9b6b1eace9cdee9710",
+   "n_explicit": 2268,
+   "n_implicit": 420,
+   "family_split": {
+    "weekday-f00": "val",
+    "weekday-f01": "train",
+    "weekday-f02": "train",
+    "weekday-f03": "train",
+    "weekday-f04": "test",
+    "weekday-f05": "test",
+    "weekday-f06": "train",
+    "weekday-f07": "train",
+    "weekday-f08": "test",
+    "weekday-f09": "train",
+    "weekday-f10": "test",
+    "weekday-f11": "train",
+    "weekday-f12": "test",
+    "weekday-f13": "train",
+    "weekday-f14": "val",
+    "weekday-f15": "test",
+    "weekday-f16": "train",
+    "weekday-f17": "val",
+    "weekday-f18": "train",
+    "weekday-f19": "val",
+    "weekday-f20": "test",
+    "weekday-f21": "train",
+    "weekday-f22": "val",
+    "weekday-f23": "train",
+    "weekday-f24": "val",
+    "weekday-f25": "train",
+    "weekday-f26": "train",
+    "weekday-f27": "train",
+    "weekday-f28": "train",
+    "weekday-f29": "train",
+    "weekday-f30": "train",
+    "weekday-f31": "test"
+   },
+   "implicit_family_split": {
+    "weekday-imp-f00": "val",
+    "weekday-imp-f01": "test",
+    "weekday-imp-f02": "val",
+    "weekday-imp-f03": "train",
+    "weekday-imp-f04": "train",
+    "weekday-imp-f05": "train",
+    "weekday-imp-f06": "test",
+    "weekday-imp-f07": "train",
+    "weekday-imp-f08": "train",
+    "weekday-imp-f09": "test",
+    "weekday-imp-f10": "train",
+    "weekday-imp-f11": "train"
+   },
+   "splits": {
+    "explicit/train": {
+     "n": 1260,
+     "n_families": 18,
+     "n_scenes": 180,
+     "class_counts": {
+      "Monday": 180,
+      "Tuesday": 180,
+      "Wednesday": 180,
+      "Thursday": 180,
+      "Friday": 180,
+      "Saturday": 180,
+      "Sunday": 180
+     },
+     "ids_sha256": "03e2736bff6b2ca6c70953f2b71c9651bcf58ba9536d460097c4a03daab1430b",
+     "n_unique_texts": 1260
+    },
+    "explicit/val": {
+     "n": 336,
+     "n_families": 6,
+     "n_scenes": 48,
+     "class_counts": {
+      "Monday": 48,
+      "Tuesday": 48,
+      "Wednesday": 48,
+      "Thursday": 48,
+      "Friday": 48,
+      "Saturday": 48,
+      "Sunday": 48
+     },
+     "ids_sha256": "0a264572f8c59cf2f8ab24ab5e7f886ea92f5b910d216c49c2489621d38cd42f",
+     "n_unique_texts": 336
+    },
+    "explicit/test": {
+     "n": 672,
+     "n_families": 8,
+     "n_scenes": 96,
+     "class_counts": {
+      "Monday": 96,
+      "Tuesday": 96,
+      "Wednesday": 96,
+      "Thursday": 96,
+      "Friday": 96,
+      "Saturday": 96,
+      "Sunday": 96
+     },
+     "ids_sha256": "e5ab0580d81a4f94cf6dab4ee5b421a99d80788cbafcb69dbb0c6483c2ed3637",
+     "n_unique_texts": 672
+    },
+    "implicit/train": {
+     "n": 245,
+     "n_families": 7,
+     "n_scenes": 35,
+     "class_counts": {
+      "Tuesday": 35,
+      "Wednesday": 35,
+      "Thursday": 35,
+      "Friday": 35,
+      "Saturday": 35,
+      "Sunday": 35,
+      "Monday": 35
+     },
+     "ids_sha256": "c4fe127a79f017989b9e8d933ada8266169336521eb61905744f2043db209e31",
+     "n_unique_texts": 245
+    },
+    "implicit/val": {
+     "n": 70,
+     "n_families": 2,
+     "n_scenes": 10,
+     "class_counts": {
+      "Tuesday": 10,
+      "Wednesday": 10,
+      "Thursday": 10,
+      "Friday": 10,
+      "Saturday": 10,
+      "Sunday": 10,
+      "Monday": 10
+     },
+     "ids_sha256": "fd5d03150bce6a741f925938bf24e7796b9d63aefb65b13595f64c4f6c4a9903",
+     "n_unique_texts": 70
+    },
+    "implicit/test": {
+     "n": 105,
+     "n_families": 3,
+     "n_scenes": 15,
+     "class_counts": {
+      "Tuesday": 15,
+      "Wednesday": 15,
+      "Thursday": 15,
+      "Friday": 15,
+      "Saturday": 15,
+      "Sunday": 15,
+      "Monday": 15
+     },
+     "ids_sha256": "e1ab7646ae843e23625e225ffc654e7d49daff8d2e94bc05f91d051db6889762",
+     "n_unique_texts": 105
+    }
+   },
+   "prefix_identical_fraction": 1.0
+  },
+  "month": {
+   "file": "data/stage1/month.jsonl",
+   "file_sha256": "599e315c4b5e0c244d5d1e778f1e7fa7d7842eef3316093a30d0c18f32b9dec6",
+   "n_explicit": 2328,
+   "n_implicit": 576,
+   "family_split": {
+    "month-f00": "train",
+    "month-f01": "train",
+    "month-f02": "train",
+    "month-f03": "test",
+    "month-f04": "test",
+    "month-f05": "test",
+    "month-f06": "val",
+    "month-f07": "train",
+    "month-f08": "train",
+    "month-f09": "test",
+    "month-f10": "val",
+    "month-f11": "val",
+    "month-f12": "train",
+    "month-f13": "train",
+    "month-f14": "train",
+    "month-f15": "train",
+    "month-f16": "test",
+    "month-f17": "train",
+    "month-f18": "train",
+    "month-f19": "train",
+    "month-f20": "test",
+    "month-f21": "val",
+    "month-f22": "val",
+    "month-f23": "train",
+    "month-f24": "test",
+    "month-f25": "train",
+    "month-f26": "val",
+    "month-f27": "train",
+    "month-f28": "train",
+    "month-f29": "train",
+    "month-f30": "train",
+    "month-f31": "test"
+   },
+   "implicit_family_split": {
+    "month-imp-f00": "val",
+    "month-imp-f01": "test",
+    "month-imp-f02": "val",
+    "month-imp-f03": "train",
+    "month-imp-f04": "test",
+    "month-imp-f05": "train",
+    "month-imp-f06": "train",
+    "month-imp-f07": "train",
+    "month-imp-f08": "test",
+    "month-imp-f09": "train",
+    "month-imp-f10": "train",
+    "month-imp-f11": "train"
+   },
+   "splits": {
+    "explicit/train": {
+     "n": 1296,
+     "n_families": 18,
+     "n_scenes": 108,
+     "class_counts": {
+      "January": 108,
+      "February": 108,
+      "March": 108,
+      "April": 108,
+      "May": 108,
+      "June": 108,
+      "July": 108,
+      "August": 108,
+      "September": 108,
+      "October": 108,
+      "November": 108,
+      "December": 108
+     },
+     "ids_sha256": "82fb9667b3b7b5bbfd453bdd3aaf9412b752cf93bc47986ff8dc50f58fe37dfa",
+     "n_unique_texts": 1296
+    },
+    "explicit/val": {
+     "n": 360,
+     "n_families": 6,
+     "n_scenes": 30,
+     "class_counts": {
+      "January": 30,
+      "February": 30,
+      "March": 30,
+      "April": 30,
+      "May": 30,
+      "June": 30,
+      "July": 30,
+      "August": 30,
+      "September": 30,
+      "October": 30,
+      "November": 30,
+      "December": 30
+     },
+     "ids_sha256": "d08187ce21cc44633131a1514bb4ed3965907fcc320c6076bd209751eb152e32",
+     "n_unique_texts": 360
+    },
+    "explicit/test": {
+     "n": 672,
+     "n_families": 8,
+     "n_scenes": 56,
+     "class_counts": {
+      "January": 56,
+      "February": 56,
+      "March": 56,
+      "April": 56,
+      "May": 56,
+      "June": 56,
+      "July": 56,
+      "August": 56,
+      "September": 56,
+      "October": 56,
+      "November": 56,
+      "December": 56
+     },
+     "ids_sha256": "4b8f7d1620e1ca5b06d47f5782aa87256fd7d05ef8ec4a8e3ac48230cabb4e38",
+     "n_unique_texts": 672
+    },
+    "implicit/train": {
+     "n": 336,
+     "n_families": 7,
+     "n_scenes": 28,
+     "class_counts": {
+      "February": 28,
+      "March": 28,
+      "April": 28,
+      "May": 28,
+      "June": 28,
+      "July": 28,
+      "August": 28,
+      "September": 28,
+      "October": 28,
+      "November": 28,
+      "December": 28,
+      "January": 28
+     },
+     "ids_sha256": "a19483cc1511bf1903e41e8ded68856103b9ff843fa69c55d96e32c65e92312c",
+     "n_unique_texts": 336
+    },
+    "implicit/val": {
+     "n": 96,
+     "n_families": 2,
+     "n_scenes": 8,
+     "class_counts": {
+      "February": 8,
+      "March": 8,
+      "April": 8,
+      "May": 8,
+      "June": 8,
+      "July": 8,
+      "August": 8,
+      "September": 8,
+      "October": 8,
+      "November": 8,
+      "December": 8,
+      "January": 8
+     },
+     "ids_sha256": "1fbfcac2bdaa5483d20946aa26b462164387a38ef7e2c9b0ef5f492e82a9810a",
+     "n_unique_texts": 96
+    },
+    "implicit/test": {
+     "n": 144,
+     "n_families": 3,
+     "n_scenes": 12,
+     "class_counts": {
+      "February": 12,
+      "March": 12,
+      "April": 12,
+      "May": 12,
+      "June": 12,
+      "July": 12,
+      "August": 12,
+      "September": 12,
+      "October": 12,
+      "November": 12,
+      "December": 12,
+      "January": 12
+     },
+     "ids_sha256": "d8ecdeae48733ba2cb187c044e87ee179aac284181422caef28e943711d91c03",
+     "n_unique_texts": 144
+    }
+   },
+   "prefix_identical_fraction": 1.0
+  },
+  "integer": {
+   "file": "data/stage1/integer.jsonl",
+   "file_sha256": "0b2f2b6df0fa41baf699e4bd653b09f0b0f04d93d3a546798529017e0c00251d",
+   "n_explicit": 2600,
+   "n_implicit": 0,
+   "family_split": {
+    "integer-f00": "train",
+    "integer-f01": "train",
+    "integer-f02": "train",
+    "integer-f03": "train",
+    "integer-f04": "val",
+    "integer-f05": "train",
+    "integer-f06": "train",
+    "integer-f07": "train",
+    "integer-f08": "test",
+    "integer-f09": "test",
+    "integer-f10": "train",
+    "integer-f11": "train",
+    "integer-f12": "val",
+    "integer-f13": "train",
+    "integer-f14": "train",
+    "integer-f15": "val",
+    "integer-f16": "train",
+    "integer-f17": "train",
+    "integer-f18": "train",
+    "integer-f19": "test",
+    "integer-f20": "test",
+    "integer-f21": "train",
+    "integer-f22": "train",
+    "integer-f23": "test",
+    "integer-f24": "train",
+    "integer-f25": "train",
+    "integer-f26": "val",
+    "integer-f27": "test",
+    "integer-f28": "val",
+    "integer-f29": "test",
+    "integer-f30": "val",
+    "integer-f31": "test"
+   },
+   "implicit_family_split": {},
+   "splits": {
+    "explicit/train": {
+     "n": 1440,
+     "n_families": 18,
+     "n_scenes": 72,
+     "class_counts": {
+      "0": 72,
+      "1": 72,
+      "2": 72,
+      "3": 72,
+      "4": 72,
+      "5": 72,
+      "6": 72,
+      "7": 72,
+      "8": 72,
+      "9": 72,
+      "10": 72,
+      "11": 72,
+      "12": 72,
+      "13": 72,
+      "14": 72,
+      "15": 72,
+      "16": 72,
+      "17": 72,
+      "18": 72,
+      "19": 72
+     },
+     "ids_sha256": "819dda2f77adc2b551f0ecd0785cb7198ba6a965b9cda500a06470078b2854f2",
+     "n_unique_texts": 1440
+    },
+    "explicit/val": {
+     "n": 360,
+     "n_families": 6,
+     "n_scenes": 18,
+     "class_counts": {
+      "0": 18,
+      "1": 18,
+      "2": 18,
+      "3": 18,
+      "4": 18,
+      "5": 18,
+      "6": 18,
+      "7": 18,
+      "8": 18,
+      "9": 18,
+      "10": 18,
+      "11": 18,
+      "12": 18,
+      "13": 18,
+      "14": 18,
+      "15": 18,
+      "16": 18,
+      "17": 18,
+      "18": 18,
+      "19": 18
+     },
+     "ids_sha256": "1fe274c5716fa7f636c3e145cf8c1fa4c7516eb598f5d12e6fd901af0613e81f",
+     "n_unique_texts": 360
+    },
+    "explicit/test": {
+     "n": 800,
+     "n_families": 8,
+     "n_scenes": 40,
+     "class_counts": {
+      "0": 40,
+      "1": 40,
+      "2": 40,
+      "3": 40,
+      "4": 40,
+      "5": 40,
+      "6": 40,
+      "7": 40,
+      "8": 40,
+      "9": 40,
+      "10": 40,
+      "11": 40,
+      "12": 40,
+      "13": 40,
+      "14": 40,
+      "15": 40,
+      "16": 40,
+      "17": 40,
+      "18": 40,
+      "19": 40
+     },
+     "ids_sha256": "cc71a7767001b1a3337b1f7e25dc931845e208a95ea549fa46940865c6676042",
+     "n_unique_texts": 800
+    }
+   },
+   "prefix_identical_fraction": 1.0
+  },
+  "symbol": {
+   "file": "data/stage1/symbol.jsonl",
+   "file_sha256": "8cc31a074956077cef51a31649880e89a734c00b556ef98ba7ba997845718a4d",
+   "n_explicit": 2328,
+   "n_implicit": 0,
+   "family_split": {
+    "symbol-f00": "train",
+    "symbol-f01": "test",
+    "symbol-f02": "val",
+    "symbol-f03": "test",
+    "symbol-f04": "train",
+    "symbol-f05": "test",
+    "symbol-f06": "test",
+    "symbol-f07": "val",
+    "symbol-f08": "train",
+    "symbol-f09": "train",
+    "symbol-f10": "val",
+    "symbol-f11": "train",
+    "symbol-f12": "train",
+    "symbol-f13": "test",
+    "symbol-f14": "test",
+    "symbol-f15": "train",
+    "symbol-f16": "train",
+    "symbol-f17": "val",
+    "symbol-f18": "train",
+    "symbol-f19": "train",
+    "symbol-f20": "train",
+    "symbol-f21": "val",
+    "symbol-f22": "train",
+    "symbol-f23": "train",
+    "symbol-f24": "train",
+    "symbol-f25": "train",
+    "symbol-f26": "train",
+    "symbol-f27": "train",
+    "symbol-f28": "test",
+    "symbol-f29": "val",
+    "symbol-f30": "train",
+    "symbol-f31": "test"
+   },
+   "implicit_family_split": {},
+   "splits": {
+    "explicit/train": {
+     "n": 1296,
+     "n_families": 18,
+     "n_scenes": 108,
+     "class_counts": {
+      "Apple": 108,
+      "River": 108,
+      "Hammer": 108,
+      "Tiger": 108,
+      "Silver": 108,
+      "Planet": 108,
+      "Garden": 108,
+      "Rocket": 108,
+      "Falcon": 108,
+      "Basket": 108,
+      "Willow": 108,
+      "Thunder": 108
+     },
+     "ids_sha256": "9b9b359750ec16ca47d8e73e8ba5e0feddd6511676128eb5e601037af7075774",
+     "n_unique_texts": 1296
+    },
+    "explicit/val": {
+     "n": 360,
+     "n_families": 6,
+     "n_scenes": 30,
+     "class_counts": {
+      "Apple": 30,
+      "River": 30,
+      "Hammer": 30,
+      "Tiger": 30,
+      "Silver": 30,
+      "Planet": 30,
+      "Garden": 30,
+      "Rocket": 30,
+      "Falcon": 30,
+      "Basket": 30,
+      "Willow": 30,
+      "Thunder": 30
+     },
+     "ids_sha256": "1bb11468c3c6a211f4fea8c2c56ad4d5f9c971572d1a579fc2e64eec03db3657",
+     "n_unique_texts": 360
+    },
+    "explicit/test": {
+     "n": 672,
+     "n_families": 8,
+     "n_scenes": 56,
+     "class_counts": {
+      "Apple": 56,
+      "River": 56,
+      "Hammer": 56,
+      "Tiger": 56,
+      "Silver": 56,
+      "Planet": 56,
+      "Garden": 56,
+      "Rocket": 56,
+      "Falcon": 56,
+      "Basket": 56,
+      "Willow": 56,
+      "Thunder": 56
+     },
+     "ids_sha256": "05e1c5658fb82fc086b7a10c2fd9f749749d0f035d87017c5f0d104349726cb8",
+     "n_unique_texts": 672
+    }
+   },
+   "prefix_identical_fraction": 1.0
+  }
+ },
+ "leadins": [
+  "",
+  "As {name2} mentioned, ",
+  "Last time I checked, ",
+  "{name2} reminded everyone that ",
+  "Apparently, ",
+  "It turns out that ",
+  "Just to confirm, ",
+  "{name2} told me that ",
+  "For the record, ",
+  "People in {city2} know that "
+ ],
+ "manifest_sha256": "b662ed848a9a9d0dea8e0f3a7a41a975e73cfe0c1e781c428904c6ffa5953b19"
+}

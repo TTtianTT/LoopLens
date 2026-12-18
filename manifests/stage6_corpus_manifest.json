@@ -1,0 +1,12 @@
+{
+ "source": "Salesforce/wikitext wikitext-103-raw-v1 train (local cache)",
+ "snapshot": "/dataset1/zailong/cache/huggingface/hub/datasets--Salesforce--wikitext/snapshots/b08601e04326c79dfdd32d625aee71d232d685c3/wikitext-103-raw-v1",
+ "license": "CC BY-SA 3.0 / GFDL",
+ "n_docs_scanned_until_full": 14908,
+ "n_excluded_weekday_month_or_template": 13408,
+ "n_docs": 1500,
+ "tokens_per_doc": 16,
+ "n_pairs_train": 19200,
+ "n_pairs_val": 4800,
+ "sha256": "39cbb04500a277350ae31e9f62edc5bd6f656b6e6c58279c62c69511b609b5e0"
+}

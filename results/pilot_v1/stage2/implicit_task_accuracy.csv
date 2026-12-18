@@ -1,0 +1,4 @@
+domain,split,n,model_acc,predicts_mentioned
+weekday,train,245,0.9142857142857143,0.0
+weekday,val,70,0.8857142857142857,0.0
+weekday,test,105,0.8952380952380953,0.0

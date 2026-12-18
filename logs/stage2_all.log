@@ -1,0 +1,6 @@
+weekday explicit P1 label_idx done in 143s
+weekday explicit P2 label_idx done in 137s
+weekday implicit Plast label_idx done in 23s
+weekday implicit P1 input_label_idx done in 24s
+month explicit P1 label_idx done in 162s
+month explicit P2 label_idx done in 135s
