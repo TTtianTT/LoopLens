@@ -1,0 +1,44 @@
+{
+ "cache_max_logit_dev": 0.0,
+ "mode": "confirm",
+ "domain": "month",
+ "namespace": "confirm4",
+ "n_worlds": 300,
+ "n_items": 3600,
+ "n_valid": 3600,
+ "clean_acc": 1.0,
+ "eligible": 1.0,
+ "worlds_hash": "ce8d1dd6a04d1030bc1958d5118f356970edaa1640b76cf1231cd37b9abd61aa",
+ "clean_source": "/dataset1/zailong/workspace/LoopLens/cache/pilot_v4/clean_confirm4_month.npz",
+ "stages": [
+  "s20"
+ ],
+ "stage_info": {
+  "s20": {
+   "n_runs": 1317600,
+   "inference_sec": 1814.8155934810638
+  }
+ },
+ "sec": 2053.5734400749207,
+ "peak_mem_gb": 6.857549824,
+ "env": {
+  "time": "2026-12-18 21:27:07",
+  "host": "node01",
+  "python": "3.12.3",
+  "torch": "2.11.0+cu128",
+  "torch_cuda": "12.8",
+  "transformers": "4.54.1",
+  "slurm_job_id": "86537",
+  "gpu": "NVIDIA B300 SXM6 AC",
+  "gpu_count_visible": 1,
+  "driver": "615.71.09",
+  "model_id": "ByteDance/Ouro-1.4B",
+  "model_revision": "574fa66cb8bf5abdc979642d01cf2b79b16bfab1",
+  "dtype": "torch.bfloat16",
+  "attn_implementation": "sdpa",
+  "T": 4,
+  "L": 24,
+  "d": 2048
+ },
+ "config_sha256": "e25a80c7e0988c078edb12e8331651c0ac34af9b3a1f734c6d4ca673da9111fa"
+}

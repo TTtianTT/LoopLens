@@ -1,0 +1,27 @@
+name, memory.total [MiB], driver_version
+NVIDIA B300 SXM6 AC, 275040 MiB, 615.71.09
+CMD: scripts/v4_jacobian.py confirm month
+Fri Dec 18 08:53:08 PM +08 2026
+  grads loop 1: (3600, 5, 11, 2048) 315s
+  flushed 48208 runs (total 48208, 722 runs/s)
+  s23 month L3->L1 local: queued 133 blocks (519s)
+  flushed 48384 runs (total 96592, 724 runs/s)
+  s23 month L3->L1 path: queued 261 blocks (609s)
+  flushed 48384 runs (total 144976, 724 runs/s)
+  s23 month L3->L1 emp: queued 389 blocks (692s)
+  flushed 48384 runs (total 193360, 724 runs/s)
+  flushed 48128 runs (total 241488, 724 runs/s)
+  s23 month L3->L1 shared: queued 517 blocks (878s)
+  grads loop 3: (3600, 5, 11, 2048) 124s
+  flushed 48464 runs (total 289952, 724 runs/s)
+  s23 month L1->L3 local: queued 650 blocks (1162s)
+  flushed 48384 runs (total 338336, 724 runs/s)
+  s23 month L1->L3 path: queued 778 blocks (1251s)
+  flushed 48384 runs (total 386720, 724 runs/s)
+  flushed 48128 runs (total 434848, 724 runs/s)
+  s23 month L1->L3 emp: queued 906 blocks (1432s)
+  flushed 48384 runs (total 483232, 724 runs/s)
+  s23 month L1->L3 shared: queued 1034 blocks (1560s)
+  flushed 13568 runs (total 496800, 723 runs/s)
+done 1580 s 496800 runs
+Fri Dec 18 09:19:35 PM +08 2026

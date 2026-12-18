@@ -1,0 +1,40 @@
+name, memory.total [MiB], driver_version
+NVIDIA B300 SXM6 AC, 275040 MiB, 615.71.09
+CMD: scripts/v4_codebook.py confirm month s20
+Fri Dec 18 08:52:48 PM +08 2026
+{'cache_max_logit_dev': 0.0, 'mode': 'confirm', 'domain': 'month', 'namespace': 'confirm4', 'n_worlds': 300, 'n_items': 3600, 'n_valid': 3600, 'clean_acc': 1.0, 'eligible': 1.0, 'worlds_hash': 'ce8d1dd6a04d1030bc1958d5118f356970edaa1640b76cf1231cd37b9abd61aa', 'clean_source': '/dataset1/zailong/workspace/LoopLens/cache/pilot_v4/clean_confirm4_month.npz', 'stages': ['s20']}
+  flushed 50400 runs (total 50400, 716 runs/s)
+  flushed 50400 runs (total 100800, 721 runs/s)
+  flushed 50400 runs (total 151200, 722 runs/s)
+  flushed 50400 runs (total 201600, 721 runs/s)
+  s20 month post L1->L3: n=3600, queued 61 blocks
+  flushed 50400 runs (total 252000, 721 runs/s)
+  flushed 50400 runs (total 302400, 721 runs/s)
+  flushed 50400 runs (total 352800, 721 runs/s)
+  flushed 50400 runs (total 403200, 721 runs/s)
+  s20 month post L3->L1: n=3600, queued 122 blocks
+  flushed 50400 runs (total 453600, 721 runs/s)
+  flushed 50400 runs (total 504000, 721 runs/s)
+  flushed 50400 runs (total 554400, 721 runs/s)
+  flushed 50400 runs (total 604800, 721 runs/s)
+  flushed 50400 runs (total 655200, 721 runs/s)
+  s20 month post L2->L3: n=3600, queued 183 blocks
+  flushed 50400 runs (total 705600, 721 runs/s)
+  flushed 50400 runs (total 756000, 721 runs/s)
+  flushed 50400 runs (total 806400, 721 runs/s)
+  flushed 50400 runs (total 856800, 721 runs/s)
+  s20 month L12 L1->L3: n=3600, queued 244 blocks
+  flushed 50400 runs (total 907200, 721 runs/s)
+  flushed 50400 runs (total 957600, 719 runs/s)
+  flushed 50400 runs (total 1008000, 721 runs/s)
+  flushed 50400 runs (total 1058400, 721 runs/s)
+  s20 month L12 L3->L1: n=3600, queued 305 blocks
+  flushed 50400 runs (total 1108800, 721 runs/s)
+  flushed 50400 runs (total 1159200, 721 runs/s)
+  flushed 50400 runs (total 1209600, 721 runs/s)
+  flushed 50400 runs (total 1260000, 721 runs/s)
+  flushed 50400 runs (total 1310400, 721 runs/s)
+  s20 month L12 L2->L3: n=3600, queued 366 blocks
+  flushed 7200 runs (total 1317600, 717 runs/s)
+done 2054 s
+Fri Dec 18 09:27:08 PM +08 2026

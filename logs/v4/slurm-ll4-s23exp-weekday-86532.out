@@ -1,0 +1,21 @@
+name, memory.total [MiB], driver_version
+NVIDIA B300 SXM6 AC, 275040 MiB, 615.71.09
+CMD: scripts/v4_jacobian.py explore weekday 32
+Fri Dec 18 08:44:44 PM +08 2026
+  grads loop 1: (224, 5, 6, 2048) 10s
+  s23 weekday L3->L1 local: queued 21 blocks (38s)
+  s23 weekday L3->L1 path: queued 37 blocks (39s)
+  s23 weekday L3->L1 emp: queued 53 blocks (40s)
+  s23 weekday L3->L1 shared: queued 69 blocks (42s)
+  grads loop 3: (224, 5, 6, 2048) 4s
+  s23 weekday L1->L3 local: queued 90 blocks (60s)
+  s23 weekday L1->L3 path: queued 106 blocks (61s)
+  s23 weekday L1->L3 emp: queued 122 blocks (63s)
+  s23 weekday L1->L3 shared: queued 138 blocks (66s)
+  s23 weekday L2->L3 local: queued 159 blocks (67s)
+  s23 weekday L2->L3 path: queued 175 blocks (68s)
+  s23 weekday L2->L3 emp: queued 191 blocks (70s)
+  s23 weekday L2->L3 shared: queued 207 blocks (73s)
+  flushed 46368 runs (total 46368, 1069 runs/s)
+done 118 s 46368 runs
+Fri Dec 18 08:46:48 PM +08 2026

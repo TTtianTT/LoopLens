@@ -1,0 +1,142 @@
+{
+ "results/pilot_v4/runs/confirm_confirm4_month_s20_runs.parquet": {
+  "sha256": "519b4021209996e115a11d979a98129898d19ea5e6fa9b36eafc02bfdf90beda",
+  "bytes": 81929079
+ },
+ "results/pilot_v4/runs/confirm_confirm4_month_s21_runs.parquet": {
+  "sha256": "2795619782966dc97da98aaab726765c402ef76c0d1bbe3b2a7790dcb45ff1f3",
+  "bytes": 22539351
+ },
+ "results/pilot_v4/runs/confirm_confirm4_month_s22_runs.parquet": {
+  "sha256": "36400b8079a6810bf0eeacec7ba98b2894463ae24449c2f4a3d1952635e860dc",
+  "bytes": 14900373
+ },
+ "results/pilot_v4/runs/confirm_confirm4_month_s23_runs.parquet": {
+  "sha256": "4b4d9dc5ffd8f2e3b04bb75b830fd54ce940e984388a7c63961cf2b51f98ca67",
+  "bytes": 33288724
+ },
+ "results/pilot_v4/runs/confirm_confirm4_month_s24_runs.parquet": {
+  "sha256": "ba1f508208d5131694dd5401629808a5dbdebed286b9f9a3f1b8f4a9bd59cf81",
+  "bytes": 21889311
+ },
+ "results/pilot_v4/runs/confirm_confirm4_symbol_s20_runs.parquet": {
+  "sha256": "6d580c3527432b10c6f38b5b85ee325bcf4f2d12e14c787385ff1bada894e74c",
+  "bytes": 17696911
+ },
+ "results/pilot_v4/runs/confirm_confirm4_weekday_s20_runs.parquet": {
+  "sha256": "c3ebc30da45775ec02fb4c281e27254a6d35fc55279f70354e714eed038fff47",
+  "bytes": 46571254
+ },
+ "results/pilot_v4/runs/confirm_confirm4_weekday_s21_runs.parquet": {
+  "sha256": "bb4bbea4001771db16b8a9602a32a4813025effa5a957bc14533994691cc77e1",
+  "bytes": 13364436
+ },
+ "results/pilot_v4/runs/confirm_confirm4_weekday_s22_runs.parquet": {
+  "sha256": "7eacb30a0c0d10c7fa93b082589af0296fefcf498f4462ded809952cff6af1c6",
+  "bytes": 8700512
+ },
+ "results/pilot_v4/runs/confirm_confirm4_weekday_s23_runs.parquet": {
+  "sha256": "992b4637cf1b6b36e573a571d5a0479d07750ae3949decae081eb6ddb53c4940",
+  "bytes": 22368302
+ },
+ "results/pilot_v4/runs/confirm_confirm4_weekday_s24_runs.parquet": {
+  "sha256": "3ab3e8c9d4ef640ff7377c5884758063d778e7d71773c5f849a421fe78dd087a",
+  "bytes": 13097301
+ },
+ "results/pilot_v4/runs/explore_confirm3_month_s20_runs.parquet": {
+  "sha256": "929ec2846430f22d71e09108f4a45fc356d1dcf510e257036ec027781031f72d",
+  "bytes": 23392823
+ },
+ "results/pilot_v4/runs/explore_confirm3_month_s21_runs.parquet": {
+  "sha256": "4174483e794c946aacef078b5ac4b5685f9189324858317eb7c2146d04c198ec",
+  "bytes": 4807805
+ },
+ "results/pilot_v4/runs/explore_confirm3_month_s22_runs.parquet": {
+  "sha256": "b6339014eed97b285fc1978373a44e8f963ede05b9ad177c6918f21bfaf56cf6",
+  "bytes": 3107680
+ },
+ "results/pilot_v4/runs/explore_confirm3_month_s23_runs.parquet": {
+  "sha256": "c43b52c7c3fd862b2042870c2ca61f568d25cdb6431b8e872b95dc768ac91f6e",
+  "bytes": 6289719
+ },
+ "results/pilot_v4/runs/explore_confirm3_weekday_s20_runs.parquet": {
+  "sha256": "bae15fc8b5fb6f528adb5e97f4341f3295cbeb5943f9a9bd1b9d822ab07f27c0",
+  "bytes": 14385555
+ },
+ "results/pilot_v4/runs/explore_confirm3_weekday_s21_runs.parquet": {
+  "sha256": "c38b230e578ab4d6ad8315755346ced7a7704db3843807646519679b4c266968",
+  "bytes": 2814667
+ },
+ "results/pilot_v4/runs/explore_confirm3_weekday_s22_runs.parquet": {
+  "sha256": "de8c43f421850e37f3dd9c849cff644b25102786d05370739e368d85ca2eca1f",
+  "bytes": 1819593
+ },
+ "results/pilot_v4/runs/explore_confirm3_weekday_s23_runs.parquet": {
+  "sha256": "5c0fdc94a3c87e72828e9feac718e4e3229301fbcd2ffd11f74e3e045c79cce2",
+  "bytes": 3641535
+ },
+ "results/pilot_v4/runs/explore_o26test_month_s24_runs.parquet": {
+  "sha256": "382c1d72dc870428ce2a7b50fbfb387cb13d6d48d3fbdffcdbdd0f50887dd541",
+  "bytes": 4678188
+ },
+ "results/pilot_v4/runs/explore_o26test_weekday_s24_runs.parquet": {
+  "sha256": "0e71087322e699e80e24ad0ac9a7a4fedc29b818c98a9237354b0184b453a0b6",
+  "bytes": 2752401
+ },
+ "results/pilot_v4/runs/smoke_confirm3_weekday_s20_runs.parquet": {
+  "sha256": "e0beb560334e6bb2bb540f6362058f4883514ab4e384e70715131253d24d1316",
+  "bytes": 376611
+ },
+ "results/pilot_v4/runs/smoke_confirm3_weekday_s21_runs.parquet": {
+  "sha256": "ac103923588ac7dbc54ee6eb2aba944f9dacf0270f4621f3ea8b63b9c1e3f5dd",
+  "bytes": 71671
+ },
+ "results/pilot_v4/runs/smoke_confirm3_weekday_s22_runs.parquet": {
+  "sha256": "774f8dd7116ef8f2e44f82e101ec23e2826cbba8a7a3ce038ced1841fce24032",
+  "bytes": 64496
+ },
+ "results/pilot_v4/runs/smoke_confirm3_weekday_s23_runs.parquet": {
+  "sha256": "b28bf1c850efbc45f7854cd3ff656a63e3d50faf14d3e16ce8040a1770f41fe3",
+  "bytes": 456758
+ },
+ "results/pilot_v4/runs/confirm_confirm4_month_s21_logits.npz": {
+  "sha256": "a0b896c7579bc60485adee3c2728c2e24c9d9a699627b095acdeb00b8e1e576b",
+  "bytes": 7312091
+ },
+ "results/pilot_v4/runs/confirm_confirm4_month_s22_logits.npz": {
+  "sha256": "4ae6a61ba50ee4a207596f7add9c7b0e0260e23af43567659deeda7d96aaeaff",
+  "bytes": 4643409
+ },
+ "results/pilot_v4/runs/confirm_confirm4_weekday_s21_logits.npz": {
+  "sha256": "02fef3404066d9261d41386ce1f69a5cd40ede7a715960e4d1ffcc3ce0d34fb8",
+  "bytes": 4309404
+ },
+ "results/pilot_v4/runs/confirm_confirm4_weekday_s22_logits.npz": {
+  "sha256": "b2727c93c8811733a15398850bf229ea2b5df2009c3573de33e62bd56f781848",
+  "bytes": 2743393
+ },
+ "results/pilot_v4/runs/explore_confirm3_month_s21_logits.npz": {
+  "sha256": "8326486a6241f4a2a9f2411912a007a4ac21cfde6c018a4ce82dfdbc9201983d",
+  "bytes": 1558942
+ },
+ "results/pilot_v4/runs/explore_confirm3_month_s22_logits.npz": {
+  "sha256": "d413d2da2ba1a3accddbdaa37020aa6346e441781b410a3bbf8a75e752333923",
+  "bytes": 990517
+ },
+ "results/pilot_v4/runs/explore_confirm3_weekday_s21_logits.npz": {
+  "sha256": "adad6a0f53eed19ff3757fd636bb4cbc0aef3de543df82da5801e42218662ed7",
+  "bytes": 887115
+ },
+ "results/pilot_v4/runs/explore_confirm3_weekday_s22_logits.npz": {
+  "sha256": "75256a786db45ac2ce2c73af607d8d2cf6d6d0c036f920e1fdc5057f7fc22aa0",
+  "bytes": 557699
+ },
+ "results/pilot_v4/runs/smoke_confirm3_weekday_s21_logits.npz": {
+  "sha256": "ce92e17afdb433462876fc807f7fa695e607140c1ac0ad6c0a264f319b89a01d",
+  "bytes": 19301
+ },
+ "results/pilot_v4/runs/smoke_confirm3_weekday_s22_logits.npz": {
+  "sha256": "fcdf5a3a6d61587bdf2c20f9e2368b67541128ba8e9386b9eb1462f107cab18f",
+  "bytes": 16351
+ }
+}

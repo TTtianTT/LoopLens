@@ -1,0 +1,16 @@
+domain,group,pair,eligible_coverage
+month,L12,L1→L3,1.0
+month,L12,L2→L3,1.0
+month,L12,L3→L1,1.0
+month,post,L1→L3,1.0
+month,post,L2→L3,1.0
+month,post,L3→L1,1.0
+symbol,post,L1→L3,0.9955555555555555
+symbol,post,L2→L3,0.9955555555555555
+symbol,post,L3→L1,0.9955555555555555
+weekday,L12,L1→L3,1.0
+weekday,L12,L2→L3,1.0
+weekday,L12,L3→L1,1.0
+weekday,post,L1→L3,1.0
+weekday,post,L2→L3,1.0
+weekday,post,L3→L1,1.0

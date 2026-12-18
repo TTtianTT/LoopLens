@@ -1,0 +1,131 @@
+===== s21
+     mgroup     metric                       term  estimate     lo     hi
+168      G1  success_f        same_source (D2-D4)    -0.006 -0.008 -0.004
+169      G1  success_f        same_target (D3-D4)     0.267  0.260  0.275
+170      G1  success_f  interaction (D1-D2-D3+D4)     0.671  0.663  0.679
+171      G1  success_f                    D1 mean     0.942  0.937  0.946
+172      G1  success_f                    D2 mean     0.003  0.002  0.004
+173      G1  success_f                    D3 mean     0.276  0.269  0.284
+174      G1  success_f                    D4 mean     0.009  0.007  0.011
+175      G2  success_f        same_source (D2-D4)    -0.173 -0.181 -0.165
+176      G2  success_f        same_target (D3-D4)     0.561  0.554  0.569
+177      G2  success_f  interaction (D1-D2-D3+D4)     0.277  0.269  0.285
+178      G2  success_f                    D1 mean     0.975  0.972  0.977
+179      G2  success_f                    D2 mean     0.136  0.131  0.141
+180      G2  success_f                    D3 mean     0.870  0.865  0.876
+181      G2  success_f                    D4 mean     0.309  0.301  0.316
+182      G3  success_f        same_source (D2-D4)    -0.170 -0.178 -0.162
+183      G3  success_f        same_target (D3-D4)     0.552  0.545  0.560
+184      G3  success_f  interaction (D1-D2-D3+D4)     0.271  0.263  0.279
+185      G3  success_f                    D1 mean     0.975  0.973  0.978
+186      G3  success_f                    D2 mean     0.152  0.147  0.158
+187      G3  success_f                    D3 mean     0.875  0.869  0.880
+188      G3  success_f                    D4 mean     0.322  0.315  0.330
+924      G1       dl_B        same_source (D2-D4)    -0.148 -0.179 -0.118
+925      G1       dl_B        same_target (D3-D4)     1.864  1.826  1.900
+926      G1       dl_B  interaction (D1-D2-D3+D4)     3.085  3.042  3.125
+927      G1       dl_B                    D1 mean     4.880  4.852  4.906
+928      G1       dl_B                    D2 mean    -0.069 -0.094 -0.042
+929      G1       dl_B                    D3 mean     1.943  1.906  1.980
+930      G1       dl_B                    D4 mean     0.079  0.061  0.097
+931      G2       dl_B        same_source (D2-D4)    -0.928 -0.970 -0.886
+932      G2       dl_B        same_target (D3-D4)     2.714  2.682  2.747
+933      G2       dl_B  interaction (D1-D2-D3+D4)     1.406  1.365  1.446
+934      G2       dl_B                    D1 mean     5.019  4.992  5.043
+935      G2       dl_B                    D2 mean     0.899  0.869  0.928
+936      G2       dl_B                    D3 mean     4.541  4.514  4.566
+937      G2       dl_B                    D4 mean     1.827  1.793  1.859
+938      G3       dl_B        same_source (D2-D4)    -0.905 -0.947 -0.862
+939      G3       dl_B        same_target (D3-D4)     2.676  2.644  2.708
+940      G3       dl_B  interaction (D1-D2-D3+D4)     1.366  1.325  1.405
+941      G3       dl_B                    D1 mean     5.023  4.997  5.047
+942      G3       dl_B                    D2 mean     0.981  0.951  1.011
+943      G3       dl_B                    D3 mean     4.563  4.536  4.588
+944      G3       dl_B                    D4 mean     1.886  1.854  1.918
+1113     G1       dl_A        same_source (D2-D4)    -2.747 -2.796 -2.696
+1114     G1       dl_A        same_target (D3-D4)     0.009 -0.025  0.043
+1115     G1       dl_A  interaction (D1-D2-D3+D4)     0.074  0.027  0.118
+1116     G1       dl_A                    D1 mean    -4.542 -4.572 -4.512
+1117     G1       dl_A                    D2 mean    -4.625 -4.657 -4.592
+1118     G1       dl_A                    D3 mean    -1.869 -1.902 -1.835
+1119     G1       dl_A                    D4 mean    -1.878 -1.913 -1.845
+1120     G2       dl_A        same_source (D2-D4)    -0.912 -0.949 -0.871
+1121     G2       dl_A        same_target (D3-D4)    -0.102 -0.129 -0.074
+1122     G2       dl_A  interaction (D1-D2-D3+D4)     0.279  0.240  0.315
+1123     G2       dl_A                    D1 mean    -4.677 -4.705 -4.648
+1124     G2       dl_A                    D2 mean    -4.854 -4.882 -4.824
+1125     G2       dl_A                    D3 mean    -4.044 -4.073 -4.013
+1126     G2       dl_A                    D4 mean    -3.942 -3.972 -3.913
+1127     G3       dl_A        same_source (D2-D4)    -0.881 -0.919 -0.841
+1128     G3       dl_A        same_target (D3-D4)    -0.114 -0.141 -0.087
+1129     G3       dl_A  interaction (D1-D2-D3+D4)     0.269  0.231  0.303
+1130     G3       dl_A                    D1 mean    -4.678 -4.706 -4.649
+1131     G3       dl_A                    D2 mean    -4.833 -4.861 -4.804
+1132     G3       dl_A                    D3 mean    -4.066 -4.095 -4.035
+1133     G3       dl_A                    D4 mean    -3.952 -3.982 -3.923
+1680     G1  margin_BA        same_source (D2-D4)     2.600  2.537  2.659
+1681     G1  margin_BA        same_target (D3-D4)     1.855  1.798  1.912
+1682     G1  margin_BA  interaction (D1-D2-D3+D4)     3.011  2.948  3.076
+1683     G1  margin_BA                    D1 mean     9.422  9.369  9.474
+1684     G1  margin_BA                    D2 mean     4.557  4.513  4.600
+1685     G1  margin_BA                    D3 mean     3.812  3.746  3.875
+1686     G1  margin_BA                    D4 mean     1.957  1.916  1.998
+1687     G2  margin_BA        same_source (D2-D4)    -0.016 -0.078  0.044
+1688     G2  margin_BA        same_target (D3-D4)     2.816  2.768  2.864
+1689     G2  margin_BA  interaction (D1-D2-D3+D4)     1.127  1.071  1.187
+1690     G2  margin_BA                    D1 mean     9.696  9.646  9.743
+1691     G2  margin_BA                    D2 mean     5.753  5.710  5.792
+1692     G2  margin_BA                    D3 mean     8.585  8.532  8.633
+1693     G2  margin_BA                    D4 mean     5.769  5.718  5.818
+1694     G3  margin_BA        same_source (D2-D4)    -0.024 -0.084  0.037
+1695     G3  margin_BA        same_target (D3-D4)     2.790  2.744  2.838
+1696     G3  margin_BA  interaction (D1-D2-D3+D4)     1.097  1.041  1.154
+1697     G3  margin_BA                    D1 mean     9.702  9.651  9.748
+1698     G3  margin_BA                    D2 mean     5.814  5.772  5.855
+1699     G3  margin_BA                    D3 mean     8.629  8.577  8.677
+1700     G3  margin_BA                    D4 mean     5.838  5.788  5.888
+===== s22
+                             a                         b  mean_a  mean_b   diff     lo     hi  n_worlds
+60             T3_two_edge|raw       T6_random_edges|raw   0.932   0.040  0.893  0.888  0.898       600
+61             T3_two_edge|raw       T7_inconsistent|raw   0.932   0.397  0.535  0.525  0.546       600
+62            T2_same_edge|raw           T3_two_edge|raw   0.955   0.932  0.022  0.017  0.027       600
+63             T3_two_edge|raw         T4_three_edge|raw   0.932   0.912  0.021  0.015  0.026       600
+64            T5_prototype|raw           T3_two_edge|raw   0.982   0.932  0.050  0.046  0.054       600
+65           T8_potentials|raw           T3_two_edge|raw   0.982   0.932  0.049  0.045  0.053       600
+66              T3_two_edge|nm        T6_random_edges|nm   0.927   0.031  0.896  0.891  0.902       600
+67              T3_two_edge|nm        T7_inconsistent|nm   0.927   0.408  0.519  0.507  0.530       600
+68             T2_same_edge|nm            T3_two_edge|nm   0.954   0.927  0.027  0.022  0.032       600
+69               T1_target|raw           T3_two_edge|raw   0.999   0.932  0.067  0.062  0.071       600
+102   XT3_two_edge|train_scale          XT3_two_edge|raw   0.917   0.821  0.096  0.092  0.100       600
+103     XT3_two_edge|oracle_nm  XT3_two_edge|train_scale   0.907   0.917 -0.010 -0.013 -0.008       600
+104      XT3_two_edge|s3_scale  XT3_two_edge|train_scale   0.881   0.917 -0.036 -0.039 -0.033       600
+105  XT2_same_edge|train_scale  XT3_two_edge|train_scale   0.939   0.917  0.022  0.017  0.027       600
+===== s24
+             view   domain                    a                 b  mean_a  mean_b    diff      lo      hi  n_worlds
+54         domain    month             C_nm_src      E_cos_random  0.9707  0.7146  0.2562  0.2503  0.2621       300
+55         domain    month             C_nm_src         R1_iso_dm  0.9707  0.7403  0.2304  0.2249  0.2360       300
+56         domain    month             C_nm_src       H_flip_perp  0.9707  0.3101  0.6606  0.6534  0.6683       300
+57         domain    month             C_nm_src        R4_reflect  0.9707  0.3320  0.6387  0.6303  0.6470       300
+58         domain    month            R1_iso_dm      E_cos_random  0.7403  0.7146  0.0258  0.0224  0.0292       300
+59         domain    month     I_other_world_cm  F_wrong_class_cm  0.9222  0.2681  0.6541  0.6448  0.6635       300
+60         domain    month  N1_native_val_alpha   S3_example_norm  0.9648  0.9376  0.0272  0.0234  0.0310       300
+61         domain    month            N0_native   S3_example_norm  0.9231  0.9376 -0.0144 -0.0186 -0.0104       300
+62         domain    month  N1_native_val_alpha         N0_native  0.9648  0.9231  0.0417  0.0365  0.0469       300
+63         domain  weekday             C_nm_src      E_cos_random  0.9860  0.6536  0.3324  0.3234  0.3410       300
+64         domain  weekday             C_nm_src         R1_iso_dm  0.9860  0.7005  0.2855  0.2777  0.2932       300
+65         domain  weekday             C_nm_src       H_flip_perp  0.9860  0.3138  0.6722  0.6662  0.6784       300
+66         domain  weekday             C_nm_src        R4_reflect  0.9860  0.3160  0.6700  0.6635  0.6767       300
+67         domain  weekday            R1_iso_dm      E_cos_random  0.7005  0.6536  0.0469  0.0424  0.0517       300
+68         domain  weekday     I_other_world_cm  F_wrong_class_cm  0.9681  0.2294  0.7387  0.7279  0.7498       300
+69         domain  weekday  N1_native_val_alpha   S3_example_norm  0.9825  0.9544  0.0281  0.0233  0.0330       300
+70         domain  weekday            N0_native   S3_example_norm  0.9721  0.9544  0.0176  0.0125  0.0227       300
+71         domain  weekday  N1_native_val_alpha         N0_native  0.9825  0.9721  0.0105  0.0070  0.0146       300
+72  weekday+month      NaN             C_nm_src      E_cos_random  0.9784  0.6841  0.2943  0.2892  0.2993       600
+73  weekday+month      NaN             C_nm_src         R1_iso_dm  0.9784  0.7204  0.2579  0.2534  0.2623       600
+74  weekday+month      NaN             C_nm_src       H_flip_perp  0.9784  0.3120  0.6664  0.6616  0.6712       600
+75  weekday+month      NaN             C_nm_src        R4_reflect  0.9784  0.3240  0.6544  0.6491  0.6598       600
+76  weekday+month      NaN            R1_iso_dm      E_cos_random  0.7204  0.6841  0.0363  0.0335  0.0391       600
+77  weekday+month      NaN     I_other_world_cm  F_wrong_class_cm  0.9452  0.2488  0.6964  0.6891  0.7032       600
+78  weekday+month      NaN  N1_native_val_alpha   S3_example_norm  0.9737  0.9460  0.0277  0.0245  0.0309       600
+79  weekday+month      NaN            N0_native   S3_example_norm  0.9476  0.9460  0.0016 -0.0017  0.0049       600
+80  weekday+month      NaN  N1_native_val_alpha         N0_native  0.9737  0.9476  0.0261  0.0228  0.0293       600

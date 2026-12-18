@@ -1,0 +1,63 @@
+{
+ "cache_max_logit_dev": 0.0,
+ "mode": "explore",
+ "domain": "month",
+ "namespace": "confirm3",
+ "n_worlds": 64,
+ "n_items": 768,
+ "n_valid": 768,
+ "clean_acc": 1.0,
+ "eligible": 1.0,
+ "worlds_hash": "9496066c5eba92e170cd8a6db85708fbca0579b75588e56149219b852e73131a",
+ "clean_source": "v3 confirm3 cache (sliced)",
+ "stages": [
+  "s20",
+  "s21",
+  "s22"
+ ],
+ "stage_info": {
+  "s20": {
+   "n_runs": 317952,
+   "inference_sec": 437.9733204841614
+  },
+  "s21": {
+   "n_runs": 62208,
+   "inference_sec": 85.71052742004395,
+   "n_cases": 768,
+   "n_valid_cases": 768
+  },
+  "s22": {
+   "n_runs": 39936,
+   "inference_sec": 55.00853109359741,
+   "n_cases": 768,
+   "n_valid_cases": 768,
+   "ratio": {
+    "1->3": 1.6374044485018069,
+    "3->1": 0.6107227023232185,
+    "2->3": 1.2068351068330216
+   }
+  }
+ },
+ "sec": 678.9050445556641,
+ "peak_mem_gb": 6.857549824,
+ "env": {
+  "time": "2026-12-18 20:50:08",
+  "host": "node01",
+  "python": "3.12.3",
+  "torch": "2.11.0+cu128",
+  "torch_cuda": "12.8",
+  "transformers": "4.54.1",
+  "slurm_job_id": "86523",
+  "gpu": "NVIDIA B300 SXM6 AC",
+  "gpu_count_visible": 1,
+  "driver": "615.71.09",
+  "model_id": "ByteDance/Ouro-1.4B",
+  "model_revision": "574fa66cb8bf5abdc979642d01cf2b79b16bfab1",
+  "dtype": "torch.bfloat16",
+  "attn_implementation": "sdpa",
+  "T": 4,
+  "L": 24,
+  "d": 2048
+ },
+ "config_sha256": null
+}

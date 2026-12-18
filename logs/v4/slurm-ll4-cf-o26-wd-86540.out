@@ -1,0 +1,13 @@
+name, memory.total [MiB], driver_version
+NVIDIA B300 SXM6 AC, 275040 MiB, 615.71.09
+CMD: scripts/v4_o26.py confirm weekday
+Fri Dec 18 08:53:09 PM +08 2026
+  flushed 48300 runs (total 48300, 546 runs/s)
+  s24 weekday L1->L3: n=2100, queued 27 blocks
+  flushed 48300 runs (total 96600, 547 runs/s)
+  s24 weekday L3->L1: n=2100, queued 54 blocks
+  flushed 48300 runs (total 144900, 547 runs/s)
+  s24 weekday L2->L3: n=2100, queued 81 blocks
+  flushed 25200 runs (total 170100, 547 runs/s)
+done 348 s 170100 runs
+Fri Dec 18 08:59:03 PM +08 2026

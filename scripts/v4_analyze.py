@@ -154,6 +154,10 @@ def s20(setname):
     cov.to_csv(out / "eligible_coverage.csv", index=False)
     # ---------- paired contrasts
     wm = wmeans(df, ["group", "cond", "pair"], "success")
+    wm.to_parquet(out / "per_world_success.parquet")
+    df.groupby(["domain", "group", "pair", "cond", "world", "item"], observed=True).agg(
+        success=("success", "mean"), retain=("retain_source", "mean"), margin_change=("margin_change", "mean"),
+        eligible=("eligible", "first")).reset_index().to_parquet(out / "per_item.parquet")
     cs = []
     for label, frame, keys in pooled_views(wm, ["group", "cond"]):
         c = contrasts(frame, "cond", S20_CONTRASTS, [k for k in keys if k != "cond"])
@@ -254,14 +258,22 @@ def fig_s20(setname, T, CS):
         for c_, d in enumerate(doms):
             ax = axes[r_, c_]
             x = T[(T.metric == "success") & (T.view == "domain") & (T.group == g) & (T.domain == d)].set_index("cond")
-            ys = [c for c in S20_ORDER if c in x.index]
+            ys = list(S20_ORDER)  # fixed rows across panels; conditions not run in a domain stay empty
+            if not len(x):
+                ax.text(0.5, 0.5, f"{d}: not run at this site\n(symbol is post-norm only, core conditions)", transform=ax.transAxes,
+                        ha="center", va="center", fontsize=7, color=INK2)
             for yi, cnd in enumerate(ys):
+                if cnd not in x.index:
+                    continue
                 v = x.loc[cnd]
                 ax.plot([100 * v.lo, 100 * v.hi], [yi, yi], color=fam[cnd], lw=1.6, solid_capstyle="round")
                 ax.plot(100 * v.value, yi, "o", ms=4.5, color=fam[cnd], mec="white", mew=0.6)
                 ax.text(min(100 * v.hi + 2, 101), yi, f"{100 * v.value:.0f}", va="center", fontsize=6, color=INK2)
             ax.set_yticks(range(len(ys)))
             ax.set_yticklabels([S20_LBL[c] for c in ys] if c_ == 0 else [])
+            for yi, cnd in enumerate(ys):
+                if len(x) and cnd not in x.index:
+                    ax.text(1, yi, "not run", va="center", fontsize=5.5, color="#9c9c9c")
             ax.set_ylim(len(ys) - 0.5, -0.5)
             ax.set_xlim(-3, 112)
             ax.grid(axis="x", color="#ececec", lw=0.5)
@@ -279,8 +291,9 @@ def fig_s20(setname, T, CS):
                 if len(v):
                     v = v.iloc[0]
                     y = yi + (di_ - (len(doms) - 1) / 2) * 0.22
-                    ax.plot([100 * v.lo, 100 * v.hi], [y, y], color=SLOTS[di_], lw=1.6)
-                    ax.plot(100 * v["diff"], y, "o", ms=4, color=SLOTS[di_], mec="white", mew=0.5, label=d if yi == 0 else None)
+                    col, mk = (("#191919", "o"), ("#666666", "s"), ("#9c9c9c", "D"))[di_]
+                    ax.plot([100 * v.lo, 100 * v.hi], [y, y], color=col, lw=1.6)
+                    ax.plot(100 * v["diff"], y, mk, ms=4, color=col, mec="white", mew=0.5, label=d if yi == 0 else None)
         ax.axvline(0, color=INK2, lw=0.6)
         ax.set_yticks(range(len(order)), lbl)
         ax.set_ylim(len(order) - 0.5, -0.5)
@@ -377,6 +390,7 @@ def s21(setname):
         rows.append(t)
     M = pd.concat(rows, ignore_index=True)
     M.to_csv(out / "donor_transition_matrix.csv", index=False)
+    df.groupby(["domain", "pair", "cell", "tau", "world"], observed=True)[metrics].mean().reset_index().to_parquet(out / "per_world.parquet")
     M[M.metric.isin(["dl_B", "dl_A", "src_suppression", "dl_dt", "margin_BA"])].to_csv(out / "donor_logit_effects.csv", index=False)
     # factorial: same_source x same_target on D1-D4 per matching group; per-world contrasts, cluster bootstrap
     fac = []
@@ -440,23 +454,24 @@ def fig_s21(setname, M, F):
             sc = 100 if value == "success_f" else 1
             for ss, ls in ((0, "--"), (1, "-")):
                 y = [x.loc[f"D{4 if ss == 0 else 2} mean", "estimate"], x.loc[f"D{3 if ss == 0 else 1} mean", "estimate"]]
-                ax.plot([0, 1], [sc * y[0], sc * y[1]], ls, color=SLOTS[gi], marker="o", ms=3.5,
+                ax.plot([0, 1], [sc * y[0], sc * y[1]], ls, color=SLOTS[gi], marker="o", ms=3.5, lw=1.6,
                         label=f"{mg} · same source={'yes' if ss else 'no'}")
         ax.set_xticks([0, 1], ["different target", "same target"])
         ax.set_title(lab, loc="left")
         ax.grid(axis="y", color="#ececec", lw=0.5)
         ax.axhline(0, color=INK2, lw=0.5)
-    axes[0].legend(frameon=False, fontsize=6)
+    h_, l_ = axes[0].get_legend_handles_labels()
+    fig.legend(h_, l_, loc="lower center", ncol=6, frameon=False, fontsize=6.5)
     fig.suptitle(f"Stage 21 erase/write factorial ({setname}; weekday+month, 3 pairs). G1 = norm only, G2 = v3 C projection on t, "
                  "G3 = span(h,t) double matching; donor deltas from independent edtrain worlds", x=0.01, ha="left", fontsize=7.5)
-    fig.tight_layout(rect=(0, 0, 1, 0.92))
+    fig.tight_layout(rect=(0, 0.08, 1, 0.92))
     save(fig, figdir(setname) / "erase_write_interactions")
     # transition specificity heatmap: donors x metrics per group
     from looplens.evaluation.plotting import heatmap
     donors = ["A", "D7", "D1", "D2", "D3", "D4", "D5", "D6"]
-    mets = [("success_f", "target B hit"), ("retain_f", "source A kept"), ("hit_dt", "donor-target hit"),
+    mets = [("success_f", "B (target)"), ("retain_f", "A (source)"), ("hit_dt", "donor's own target"),
             ("unrelated_f", "other code")]
-    fig, axes = plt.subplots(1, 3, figsize=(11, 3.4))
+    fig, axes = plt.subplots(1, 3, figsize=(12, 3.6))
     x = M[(M.view == "weekday+month")]
     for ax, mg in zip(axes, ("G1", "G2", "G3")):
         mat = np.full((len(donors), len(mets)), np.nan)
@@ -464,13 +479,15 @@ def fig_s21(setname, M, F):
             for c_, (mt, _) in enumerate(mets):
                 cell = dn + "|" + (mg if dn not in ("A", "D7") else "-")
                 v = x[(x.cell == cell) & (x.metric == mt)]
-                if len(v):
+                if len(v) and not (mt == "hit_dt" and dn not in ("D2", "D4")):
                     mat[r_, c_] = 100 * v.value.iloc[0]
-        heatmap(ax, mat, donors, [m[1] for m in mets], title=f"{mg}", xlabel="", ylabel="donor")
+        heatmap(ax, mat, donors, [m[1] for m in mets], title=f"{mg}", xlabel="predicted code", ylabel="")
+        ax.set_aspect("auto")
+        ax.tick_params(axis="x", labelrotation=25)
         ax.set_yticks(range(len(donors)), ["A target patch", "D7 own-world A→B (=C)", "D1 A→B", "D2 A→C", "D3 C→B", "D4 C→D",
                                            "D5 B→A", "D6 random"])
     fig.suptitle(f"Stage 21 transition specificity ({setname}): % of runs whose prediction is the target code B, the source "
-                 "code A, the donor's own target code, or another code", x=0.01, ha="left", fontsize=7.5)
+                 "code A, the donor's own target code (D2: C, D4: D; – where it coincides with A or B), or another code", x=0.01, ha="left", fontsize=7.5)
     fig.tight_layout(rect=(0, 0, 1, 0.92))
     save(fig, figdir(setname) / "transition_specificity")
 
@@ -492,6 +509,7 @@ def s22(setname):
             rows.append(t)
     Tb = pd.concat(rows, ignore_index=True)
     Tb.to_csv(out / "cross_world_composition.csv", index=False)
+    df.groupby(["domain", "pair", "cv", "world"], observed=True)[["success", "cos_t", "rel_norm_err", "margin_change"]].mean().reset_index().to_parquet(out / "per_world.parquet")
     # held-out contrasts (within-loop)
     W = df[df.loopkind == "within"]
     wm = wmeans(W, ["cv", "pair"], "success")
@@ -547,14 +565,15 @@ def fig_s22(setname, Tb):
         ys = [x[(x.metric == "success") & (x.cv == f"{c}|{var}")] for c in ("T2_same_edge", "T3_two_edge", "T4_three_edge")]
         ax.errorbar([1, 2, 3], [100 * y.value.iloc[0] for y in ys],
                     yerr=[[100 * (y.value.iloc[0] - y.lo.iloc[0]) for y in ys], [100 * (y.hi.iloc[0] - y.value.iloc[0]) for y in ys]],
-                    color=SLOTS[vi], marker="o", ms=4, lw=1.6, capsize=0, label=f"{var} (T2 = held-out edge itself, oracle)")
+                    color=SLOTS[vi], marker="o", ms=4, lw=1.6, capsize=0, label=f"{var} edges")
     for ci, (c, lab) in enumerate((("T6_random_edges", "random 2 edges"), ("T7_inconsistent", "inconsistent path"))):
         y = x[(x.metric == "success") & (x.cv == f"{c}|raw")]
-        ax.axhline(100 * y.value.iloc[0], color=[CONTROL, SLOTS[1]][ci], lw=1, ls="--", label=f"{lab} (raw)")
-    ax.set_xticks([1, 2, 3], ["1 edge (T2)", "2 edges (T3)", "3 edges (T4)"])
+        ax.axhline(100 * y.value.iloc[0], color=[CONTROL, "#191919"][ci], lw=1, ls=["--", ":"][ci], label=f"{lab} (raw)")
+    ax.set_xticks([1, 2, 3], ["1 edge (T2, the held-out\nedge itself: oracle)", "2 edges (T3)", "3 edges (T4)"])
     ax.set_ylabel("success on held-out edge (%)")
     ax.set_title("path length (within-loop, loops 3 and 1)", loc="left")
-    ax.legend(frameon=False, fontsize=6)
+    ax.set_ylim(-2, 102)
+    ax.legend(frameon=False, fontsize=6, loc="center left", bbox_to_anchor=(0.02, 0.66))
     ax.grid(axis="y", color="#ececec", lw=0.5)
     for ax, metric, lab in ((axes[1], "success", "success (%)"), (axes[2], "cos_t", "cos(δ, true held-out δ)")):
         conds = ["T1_target", "T2_same_edge", "T3_two_edge", "T4_three_edge", "T5_prototype", "T8_potentials", "T7_inconsistent", "T6_random_edges"]
@@ -643,6 +662,8 @@ def s23(setname):
         t["view"] = label
         rows.append(t)
     I = pd.concat(rows, ignore_index=True)
+    wm.to_parquet(out / "per_world_success.parquet")
+    S.to_parquet(out / "per_item_subspace.parquet")
     con = []
     for sub in ("local", "path", "emp", "shared"):
         con += [(f"F1x_keep_Rplus|{sub}", "R1_iso_dm|-"), (f"C_nm_src|-", f"F2x_rand_Rprime|{sub}"),
@@ -673,38 +694,42 @@ def fig_s23(setname, I, A1, A2):
            "F1_keep_in": "F1 keep in-R, rest random", "F2_keep_out": "F2 keep out-of-R, in-R random", "F3_in_only": "F3 in-R part only",
            "F4_out_only": "F4 out-of-R part only", "F5_in_matched": "F5 in-R matched (norm, cos t), rest random"}
     subs = ["local", "path", "emp", "shared"]
+    scol = {"local": SLOTS[0], "path": SLOTS[1], "emp": SLOTS[6], "shared": SLOTS[3]}
     for si, sub in enumerate(subs):
         for yi, c in enumerate(conds):
             y = x[x.cs == f"{c}|{sub}"]
             if not len(y):
                 continue
             yy = yi + (si - 1.5) * 0.18
-            ax.plot([100 * y.lo.iloc[0], 100 * y.hi.iloc[0]], [yy, yy], color=SLOTS[si], lw=1.5)
-            ax.plot(100 * y.value.iloc[0], yy, "o", ms=3.5, color=SLOTS[si], mec="white", mew=0.5, label=sub if yi == 0 else None)
-    for c, col, lab in (("C_nm_src|-", SLOTS[2], "C"), ("R1_iso_dm|-", CONTROL, "R1")):
+            ax.plot([100 * y.lo.iloc[0], 100 * y.hi.iloc[0]], [yy, yy], color=scol[sub], lw=1.5)
+            ax.plot(100 * y.value.iloc[0], yy, "o", ms=3.5, color=scol[sub], mec="white", mew=0.5, label=sub if yi == 0 else None)
+    for c, col, lab in (("C_nm_src|-", "#191919", "C (unmodified)"), ("R1_iso_dm|-", CONTROL, "R1")):
         y = x[x.cs == c]
         if len(y):
             ax.axvline(100 * y.value.iloc[0], color=col, lw=1, ls="--", label=lab)
     ax.set_yticks(range(len(conds)), [lbl[c] for c in conds])
     ax.set_ylim(len(conds) - 0.5, -0.5)
     ax.set_xlabel("causal success (%) · 95% world CI")
-    ax.legend(frameon=False, fontsize=6, ncol=3, loc="lower right")
+    ax.legend(frameon=False, fontsize=6.5, ncol=6, loc="upper center", bbox_to_anchor=(0.45, -0.17))
     ax.grid(axis="x", color="#ececec", lw=0.5)
     ax.set_title("interventions on C (weekday+month, pairs pooled)", loc="left")
     ax = axes[1]
     y = A1.groupby("sub")[["frac_s_in", "frac_t_in"]].mean().reindex(subs)
-    ax.bar(np.arange(4) - 0.18, 100 * y.frac_s_in, 0.34, color=SLOTS[2], label="share of |C|² in R")
-    ax.bar(np.arange(4) + 0.18, 100 * y.frac_t_in, 0.34, color=CONTROL, label="share of |t|² in R")
+    ax.bar(np.arange(4) - 0.18, 100 * y.frac_s_in, 0.34, color=[scol[x] for x in subs], label="share of |C|² in R")
+    ax.bar(np.arange(4) + 0.18, 100 * y.frac_t_in, 0.34, color=CONTROL, label="share of |t|² in R (gray)")
     dims = A1.groupby("sub").dim.median().reindex(subs)
-    ax.set_xticks(range(4), [f"{s}\n(dim {dims[s]:.0f})" for s in subs])
+    for xi, sub in enumerate(subs):
+        ax.text(xi - 0.18, 100 * y.frac_s_in[sub] + 1, f"{100 * y.frac_s_in[sub]:.0f}", ha="center", fontsize=6, color=INK2)
+        ax.text(xi + 0.18, 100 * y.frac_t_in[sub] + 1, f"{100 * y.frac_t_in[sub]:.0f}", ha="center", fontsize=6, color=INK2)
+    ax.set_xticks(range(4), [f"{s}\nmed. dim {dims[s]:.0f}" for s in subs], fontsize=6.5)
     ax.set_ylabel("% of squared norm")
-    ax.legend(frameon=False, fontsize=6)
-    ax.set_title("energy inside each subspace", loc="left")
+    ax.legend(frameon=False, fontsize=6, loc="upper left")
+    ax.set_title("energy inside each subspace (colored = C, gray = t)", loc="left")
     ax.grid(axis="y", color="#ececec", lw=0.5)
     fig.suptitle(f"Stage 23 readout-relevant subspaces ({setname}). local = margin gradients at h; path = gradients along h + τt "
                  "(oracle); emp = training-delta PCA; shared = path gradients pooled on independent edtrain worlds",
                  x=0.01, ha="left", fontsize=7.5)
-    fig.tight_layout(rect=(0, 0, 1, 0.92))
+    fig.tight_layout(rect=(0, 0.04, 1, 0.92))
     save(fig, figdir(setname) / "local_vs_path_jacobian")
 
 
@@ -727,6 +752,7 @@ def s24(setname):
     T = pd.concat(rows, ignore_index=True)
     T.to_csv(out / "o26_conditions.csv", index=False)
     wm = wmeans(df, ["cond", "pair"], "success")
+    wm.to_parquet(out / "per_world_success.parquet")
     cs = []
     for label, frame, keys in pooled_views(wm, ["cond"]):
         c = contrasts(frame, "cond", S24_CONTRASTS, [k for k in keys if k != "cond"])
@@ -765,6 +791,35 @@ def s24(setname):
                      x=0.01, ha="left", fontsize=7.5)
         fig.tight_layout(rect=(0, 0, 1, 0.9))
         save(fig, figdir(setname) / "ouro14_vs_ouro26")
+
+
+def consistency(setname):
+    """Recompute key point estimates from the raw run files with an independent minimal code path and compare
+    with the CSV tables (|diff| must be < 1e-9)."""
+    rows = []
+    out = outdir(setname)
+
+    def simple(df, a, b):
+        x = (df.groupby(["cond", "domain", "pair", "world", "item"]).success.mean().groupby(["cond", "domain", "pair", "world"]).mean()
+             .groupby(["cond", "domain", "world"]).mean().unstack(0))
+        return float((x[a] - x[b]).mean())
+
+    df = pd.concat([load(setname, d, "s20") for d in PRIMARY])
+    df = df[(df.stage == 20) & (df.group == "post")]
+    t = pd.read_csv(out / "stage20/radial_controls_paired_ci.csv")
+    for a, b in (("C_nm_src", "R1_iso_dm"), ("R1_iso_dm", "E_cos_random"), ("C_nm_src", "E_cos_random")):
+        v = t[(t.view == "weekday+month") & (t.group == "post") & (t.a == a) & (t.b == b) & (t.metric == "success")]["diff"].iloc[0]
+        rows.append({"table": "stage20", "contrast": f"{a}-{b}", "csv": v, "recomputed": simple(df, a, b)})
+    for st, path, a, b, col in (("s24", "stage24/o26_paired_ci.csv", "C_nm_src", "R1_iso_dm", "cond"),):
+        df = pd.concat([load(setname, d, st) for d in PRIMARY])
+        t = pd.read_csv(out / path)
+        v = t[(t.view == "weekday+month") & (t.a == a) & (t.b == b)]["diff"].iloc[0]
+        rows.append({"table": st, "contrast": f"{a}-{b}", "csv": v, "recomputed": simple(df, a, b)})
+    R = pd.DataFrame(rows)
+    R["abs_diff"] = (R.csv - R.recomputed).abs()
+    R.to_csv(out / "table_recompute_consistency.csv", index=False)
+    print(R.to_string())
+    assert (R.abs_diff < 1e-9).all()
 
 
 if __name__ == "__main__":

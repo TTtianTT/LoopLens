@@ -8,6 +8,8 @@
 #        smoke | prep | val | freeze | test | confirm | s7 | s9 | s10 | s11 | s12 | s13 | analyze | budget
 #   scripts/run_all.sh v3 STEP          # Pilot v3 (see PILOT_V3_PLAN.md); STEP in:
 #        smoke | prep | val | select | surface | explore | s17fit | binding | freeze | confirm | s19 | analyze | budget
+#   scripts/run_all.sh v4 STEP          # Pilot v4 (see PILOT_V4_PLAN.md); STEP in:
+#        smoke | explore | prep | freeze | confirm | analyze | budget
 # GPU work is ALWAYS submitted through Slurm (B300q). Extraction steps are resumable: each writes a
 # .done.json marker and is skipped when re-run; delete the marker (and the .npy) to recompute.
 set -euo pipefail
@@ -101,5 +103,27 @@ case "${1:-help}" in
       budget)  $PY scripts/v3_budget.py ;;
       *) sed -n 10,11p "$0"; exit 1 ;;
     esac ;;
-  *) sed -n 2,11p "$0" ;;
+  v4)
+    # Pilot v4. GPU steps via sbatch (B300q, 1 GPU); CPU steps locally. `confirm` runs ONCE, after `freeze` + git commit.
+    SBV="sbatch --wait --output=logs/v4/slurm-%x-%j.out scripts/slurm/gpu_job.sbatch"
+    mkdir -p logs/v4
+    case "${2:-}" in
+      smoke)   $PY -m pytest -q tests/test_v4.py && $SBV scripts/v4_codebook.py smoke weekday && $SBV scripts/v4_jacobian.py smoke weekday ;;
+      explore) for d in weekday month; do $SBV scripts/v4_codebook.py explore $d 64; $SBV scripts/v4_jacobian.py explore $d 32; done
+               $SBV scripts/v4_o26.py prep
+               for d in weekday month; do $SBV scripts/v4_o26.py explore $d 64; done
+               $PY scripts/v4_analyze.py explore all && $PY scripts/v4_report_tables.py explore ;;
+      prep)    $PY scripts/v4_confirm_manifest.py
+               for d in weekday month symbol; do $SBV scripts/v4_codebook.py prep $d; done ;;   # confirm4 clean states (no interventions)
+      freeze)  $PY scripts/v4_freeze.py '[[1, 3], [3, 1]]' 300 ;;                           # then: git commit, before confirm
+      confirm) $SBV scripts/v4_codebook.py confirm weekday s20,s21,s22
+               $SBV scripts/v4_codebook.py confirm month s20 && $SBV scripts/v4_codebook.py confirm month s21,s22
+               $SBV scripts/v4_codebook.py confirm symbol s20
+               for d in weekday month; do $SBV scripts/v4_o26.py confirm $d; $SBV scripts/v4_jacobian.py confirm $d; done ;;
+      analyze) $PY scripts/v4_analyze.py explore all && $PY scripts/v4_analyze.py confirm all
+               $PY scripts/v4_analyze.py confirm consistency && $PY scripts/v4_report_tables.py explore && $PY scripts/v4_report_tables.py confirm ;;
+      budget)  $PY scripts/v4_budget.py ;;
+      *) sed -n 12,13p "$0"; exit 1 ;;
+    esac ;;
+  *) sed -n 2,13p "$0" ;;
 esac

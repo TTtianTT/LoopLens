@@ -35,6 +35,18 @@ cross-model evidence (Ouro-2.6B, Qwen reference; 19).
 * Code: `src/looplens/v3/` (matched-control constructions, world-bootstrap statistics, binding task, freeze/verify),
   `scripts/v3_*.py`; entry point `scripts/run_all.sh v3 <step>`; tests `tests/test_v3.py`
 
+**Pilot v4** (branch `cc/pilot-v4`): does the real-source-delta advantage survive radial matching, and what does the
+orthogonal component carry? Radial-matched controls that also match ⟨δ,h⟩, ⟨δ,t⟩ and the post-edit state geometry (Stage 20),
+erase / write / transition donor factorial (21), cross-world composition on held-out class edges (22), readout-relevant
+(Jacobian) subspaces (23) and an independent Ouro-2.6B confirmation (24).
+
+* Plan (written before any v4 run, with pre-freeze amendments): [`PILOT_V4_PLAN.md`](PILOT_V4_PLAN.md)
+* Report (Chinese): [`PILOT_V4_REPORT.md`](PILOT_V4_REPORT.md) · run log + GPU ledger: `results/pilot_v4/RUN_LOG.md`, `budget.json`
+* Frozen confirmation config: `configs/pilot_v4_confirm.json` · world manifest: `manifests/pilot_v4_confirm_manifest.json`
+* Results: `results/pilot_v4/{explore,confirm}/stage20…stage24/`, `report_tables.md` · Figures: `figures/v4/` (+ `explore/`)
+* Code: `src/looplens/v4/` (radial double matching, U ∩ S⊥ sampling, Stage 21/22 designs, run accumulator with BF16 /
+  RMSNorm geometry), `scripts/v4_*.py`; entry point `scripts/run_all.sh v4 <step>`; tests `tests/test_v4.py`
+
 ## Layout
 
 ```
@@ -71,6 +83,7 @@ scripts/run_all.sh budget       # GPU-hour ledger (sacct) -> results/pilot_v1/bu
 scripts/run_all.sh v2 test      # Pilot v2 steps: smoke prep val freeze test confirm s7 s9 s10 s11 s12 s13 analyze budget
 scripts/run_all.sh v2 analyze   # regenerate every v2 table/figure from results/pilot_v2 (+ cache for Stage 7/12)
 scripts/run_all.sh v3 analyze   # regenerate every v3 table/figure (needs the git-ignored per-run parquets)
+scripts/run_all.sh v4 analyze   # regenerate every v4 table/figure (needs the git-ignored per-run parquets)
 ```
 
 Pilot v2 per-run Stage-8 parquet files (~175 MB) are not in git; `results/pilot_v2/stage8/RUNS_MANIFEST.json`

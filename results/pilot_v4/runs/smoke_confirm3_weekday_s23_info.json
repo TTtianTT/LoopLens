@@ -1,0 +1,94 @@
+{
+ "mode": "smoke",
+ "domain": "weekday",
+ "namespace": "confirm3",
+ "n_worlds": 4,
+ "clean_source": "v3 confirm3 cache (sliced)",
+ "pairs": [
+  [
+   1,
+   3
+  ],
+  [
+   3,
+   1
+  ],
+  [
+   2,
+   3
+  ]
+ ],
+ "n_dirs": {
+  "F1": 2,
+  "F2": 2,
+  "F5": 2,
+  "F1x": 4,
+  "F2x": 4
+ },
+ "taus": [
+  0.0,
+  0.25,
+  0.5,
+  0.75,
+  1.0
+ ],
+ "sec_grads_loop1": 3.9322075843811035,
+ "n_items_loop1": 28,
+ "emp_loop1": {
+  "k": 9,
+  "energy": 0.9027396769970333
+ },
+ "shared_loop1": {
+  "k": 37,
+  "energy": 0.902644693486864,
+  "n_rows": 6720
+ },
+ "sec_grads_loop3": 0.46014904975891113,
+ "n_items_loop3": 28,
+ "emp_loop3": {
+  "k": 38,
+  "energy": 0.9011067250428753
+ },
+ "shared_loop3": {
+  "k": 42,
+  "energy": 0.900012260676751,
+  "n_rows": 6720
+ },
+ "n_runs": 5796,
+ "inference_sec": 5.387218713760376,
+ "sec": 53.89785552024841,
+ "peak_mem_gb": 40.987723776,
+ "env": {
+  "time": "2026-12-18 20:39:43",
+  "host": "node01",
+  "python": "3.12.3",
+  "torch": "2.11.0+cu128",
+  "torch_cuda": "12.8",
+  "transformers": "4.54.1",
+  "slurm_job_id": "86524",
+  "gpu": "NVIDIA B300 SXM6 AC",
+  "gpu_count_visible": 1,
+  "driver": "615.71.09",
+  "model_id": "ByteDance/Ouro-1.4B",
+  "model_revision": "574fa66cb8bf5abdc979642d01cf2b79b16bfab1",
+  "dtype": "torch.bfloat16",
+  "attn_implementation": "sdpa",
+  "T": 4,
+  "L": 24,
+  "d": 2048
+ },
+ "config_sha256": null,
+ "bf16_fp32_grad_cos_loop1": {
+  "median": 0.998461900530659,
+  "min": 0.9925721437864724
+ },
+ "fd_corr_loop1": 0.9996800573555114,
+ "fd_relerr_median_loop1": 0.020458430921508813,
+ "bf16_fp32_grad_cos_loop3": {
+  "median": 0.9993086047804391,
+  "min": 0.9979430925837475
+ },
+ "fd_corr_loop3": 0.9999594081430657,
+ "fd_relerr_median_loop3": 0.009273446918653592,
+ "peak_mem_gb_fp32": 40.987723776
+}

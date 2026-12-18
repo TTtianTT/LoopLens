@@ -1,0 +1,31 @@
+name, memory.total [MiB], driver_version
+NVIDIA B300 SXM6 AC, 275040 MiB, 615.71.09
+CMD: scripts/v4_codebook.py explore month 64
+Fri Dec 18 08:38:43 PM +08 2026
+{'cache_max_logit_dev': 0.0, 'mode': 'explore', 'domain': 'month', 'namespace': 'confirm3', 'n_worlds': 64, 'n_items': 768, 'n_valid': 768, 'clean_acc': 1.0, 'eligible': 1.0, 'worlds_hash': '9496066c5eba92e170cd8a6db85708fbca0579b75588e56149219b852e73131a', 'clean_source': 'v3 confirm3 cache (sliced)', 'stages': ['s20', 's21', 's22']}
+  flushed 48384 runs (total 48384, 719 runs/s)
+  s20 month post L1->L3: n=768, queued 109 blocks
+  flushed 48384 runs (total 96768, 721 runs/s)
+  s20 month post L3->L1: n=768, queued 170 blocks
+  flushed 48384 runs (total 145152, 721 runs/s)
+  s20 month post L2->L3: n=768, queued 231 blocks
+  flushed 48384 runs (total 193536, 721 runs/s)
+  s20 month L12 L1->L3: n=768, queued 292 blocks
+  flushed 48384 runs (total 241920, 721 runs/s)
+  s20 month L12 L3->L1: n=768, queued 353 blocks
+  flushed 48384 runs (total 290304, 721 runs/s)
+  s20 month L12 L2->L3: n=768, queued 414 blocks
+  flushed 27648 runs (total 317952, 721 runs/s)
+  s21 month L1->L3: n=768, queued 27 blocks
+  s21 month L3->L1: n=768, queued 54 blocks
+  flushed 48384 runs (total 48384, 721 runs/s)
+  s21 month L2->L3: n=768, queued 81 blocks
+  flushed 13824 runs (total 62208, 721 runs/s)
+  s22 month within L3: n=768, queued 17 blocks
+  s22 month within L1: n=768, queued 34 blocks
+  s22 month cross L1->L3: queued 40 blocks
+  s22 month cross L3->L1: queued 46 blocks
+  s22 month cross L2->L3: queued 52 blocks
+  flushed 39936 runs (total 39936, 721 runs/s)
+done 679 s
+Fri Dec 18 08:50:09 PM +08 2026
