@@ -1,0 +1,51 @@
+name, memory.total [MiB], driver_version
+NVIDIA B300 SXM6 AC, 275040 MiB, 615.71.09
+CMD: scripts/v3_binding.py calib
+Fri Dec 18 06:21:18 PM +08 2026
+{'template': 'B1', 'n': 2, 'n_items': 200, 'clean_acc': 0.995, 'cf_acc': 1.0, 'eligible': 0.995, 'chance': 0.5}
+{'template': 'B1', 'n': 3, 'n_items': 300, 'clean_acc': 1.0, 'cf_acc': 1.0, 'eligible': 1.0, 'chance': 0.3333333333333333}
+{'template': 'B1', 'n': 4, 'n_items': 400, 'clean_acc': 0.995, 'cf_acc': 0.995, 'eligible': 0.99, 'chance': 0.25}
+{'template': 'B2', 'n': 2, 'n_items': 200, 'clean_acc': 0.99, 'cf_acc': 0.99, 'eligible': 0.99, 'chance': 0.5}
+{'template': 'B2', 'n': 3, 'n_items': 300, 'clean_acc': 1.0, 'cf_acc': 0.9933333333333333, 'eligible': 0.9933333333333333, 'chance': 0.3333333333333333}
+{'template': 'B2', 'n': 4, 'n_items': 400, 'clean_acc': 1.0, 'cf_acc': 1.0, 'eligible': 1.0, 'chance': 0.25}
+choice {'template': 'B2', 'n': 4, 'rule': 'largest N with clean and cf acc >= 0.85; tie -> higher min(acc)'}
+patched loop 1 22s
+patched loop 2 25s
+patched loop 3 29s
+                       name         scope  loop                                  positions  success  success_eligible  retain_source    n  n_eligible
+0              query_entity      a_single     1                                       [25]      0.0               0.0         1.0000  400         400
+1                 suffix_+1      a_single     1                                       [26]      0.0               0.0         1.0000  400         400
+2                 suffix_+2      a_single     1                                       [27]      0.0               0.0         1.0000  400         400
+3                 suffix_+3      a_single     1                                       [28]      0.0               0.0         1.0000  400         400
+4                 suffix_+4      a_single     1                                       [29]      0.0               0.0         1.0000  400         400
+5                 suffix_+5      a_single     1                                       [30]      0.0               0.0         1.0000  400         400
+6                     final      a_single     1                                       [31]      0.0               0.0         1.0000  400         400
+7              query+suffix       b_multi     1               [25, 26, 27, 28, 29, 30, 31]      0.0               0.0         1.0000  400         400
+8   persistent_query_entity  c_persistent     1                               [25, 25, 25]      0.0               0.0         1.0000  400         400
+9          persistent_final  c_persistent     1                               [31, 31, 31]      0.0               0.0         0.9975  400         400
+10        post_binding_span        d_full     1  [3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14]      1.0               1.0         0.0000  400         400
+11             query_entity      a_single     2                                       [25]      0.0               0.0         1.0000  400         400
+12                suffix_+1      a_single     2                                       [26]      0.0               0.0         1.0000  400         400
+13                suffix_+2      a_single     2                                       [27]      0.0               0.0         1.0000  400         400
+14                suffix_+3      a_single     2                                       [28]      0.0               0.0         1.0000  400         400
+15                suffix_+4      a_single     2                                       [29]      0.0               0.0         1.0000  400         400
+16                suffix_+5      a_single     2                                       [30]      0.0               0.0         1.0000  400         400
+17                    final      a_single     2                                       [31]      0.0               0.0         1.0000  400         400
+18             query+suffix       b_multi     2               [25, 26, 27, 28, 29, 30, 31]      0.0               0.0         1.0000  400         400
+19  persistent_query_entity  c_persistent     2                                   [25, 25]      0.0               0.0         1.0000  400         400
+20         persistent_final  c_persistent     2                                   [31, 31]      0.0               0.0         0.9975  400         400
+21        post_binding_span        d_full     2  [3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14]      1.0               1.0         0.0000  400         400
+22             query_entity      a_single     3                                       [25]      0.0               0.0         1.0000  400         400
+23                suffix_+1      a_single     3                                       [26]      0.0               0.0         1.0000  400         400
+24                suffix_+2      a_single     3                                       [27]      0.0               0.0         1.0000  400         400
+25                suffix_+3      a_single     3                                       [28]      0.0               0.0         1.0000  400         400
+26                suffix_+4      a_single     3                                       [29]      0.0               0.0         1.0000  400         400
+27                suffix_+5      a_single     3                                       [30]      0.0               0.0         1.0000  400         400
+28                    final      a_single     3                                       [31]      0.0               0.0         0.9975  400         400
+29             query+suffix       b_multi     3               [25, 26, 27, 28, 29, 30, 31]      0.0               0.0         0.9975  400         400
+30  persistent_query_entity  c_persistent     3                                       [25]      0.0               0.0         1.0000  400         400
+31         persistent_final  c_persistent     3                                       [31]      0.0               0.0         0.9975  400         400
+32        post_binding_span        d_full     3  [3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14]      1.0               1.0         0.0000  400         400
+mediator None
+done 41
+Fri Dec 18 06:22:06 PM +08 2026

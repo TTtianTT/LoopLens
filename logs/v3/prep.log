@@ -1,0 +1,25 @@
+weekday it1_post k 11 kappa_norm 1.123 kappa_ls 0.986 in-sample 1.005 7s
+weekday it2_post k 25 kappa_norm 1.196 kappa_ls 0.994 in-sample 1.013 13s
+weekday it3_post k 40 kappa_norm 1.253 kappa_ls 0.99 in-sample 1.014 19s
+weekday it4_post k 32 kappa_norm 1.218 kappa_ls 0.997 in-sample 1.011 25s
+weekday it1_L12 k 9 kappa_norm 1.15 kappa_ls 0.992 in-sample 1.01 32s
+weekday it2_L12 k 14 kappa_norm 1.177 kappa_ls 0.972 in-sample 1.014 38s
+weekday it3_L12 k 15 kappa_norm 1.237 kappa_ls 0.994 in-sample 1.023 45s
+weekday it4_L12 k 13 kappa_norm 1.24 kappa_ls 0.997 in-sample 1.023 51s
+month it1_post k 15 kappa_norm 1.105 kappa_ls 1.0 in-sample 1.006 61s
+month it2_post k 24 kappa_norm 1.136 kappa_ls 0.997 in-sample 1.012 69s
+month it3_post k 46 kappa_norm 1.209 kappa_ls 0.994 in-sample 1.013 77s
+month it4_post k 36 kappa_norm 1.159 kappa_ls 0.997 in-sample 1.008 85s
+month it1_L12 k 17 kappa_norm 1.117 kappa_ls 0.985 in-sample 1.01 93s
+month it2_L12 k 20 kappa_norm 1.163 kappa_ls 0.998 in-sample 1.015 100s
+month it3_L12 k 21 kappa_norm 1.2 kappa_ls 0.995 in-sample 1.018 109s
+month it4_L12 k 19 kappa_norm 1.183 kappa_ls 0.998 in-sample 1.016 117s
+symbol it1_post k 10 kappa_norm 1.046 kappa_ls 0.998 in-sample 1.002 129s
+symbol it2_post k 25 kappa_norm 1.135 kappa_ls 0.996 in-sample 1.01 136s
+symbol it3_post k 34 kappa_norm 1.145 kappa_ls 0.998 in-sample 1.005 144s
+symbol it4_post k 29 kappa_norm 1.11 kappa_ls 0.999 in-sample 1.003 153s
+symbol it1_L12 k 12 kappa_norm 1.064 kappa_ls 0.995 in-sample 1.007 161s
+symbol it2_L12 k 17 kappa_norm 1.115 kappa_ls 0.998 in-sample 1.009 170s
+symbol it3_L12 k 19 kappa_norm 1.139 kappa_ls 0.995 in-sample 1.01 178s
+symbol it4_L12 k 17 kappa_norm 1.121 kappa_ls 0.997 in-sample 1.009 187s
+done 191s

@@ -1,0 +1,22 @@
+{
+ "binding": {
+  "template": "B2",
+  "n": 4,
+  "position_kind": "q_attr",
+  "pairs": [
+   [
+    1,
+    3
+   ],
+   [
+    3,
+    1
+   ],
+   [
+    2,
+    3
+   ]
+  ],
+  "status": "exploratory draft (bcalib); lexical attribute-token replication, not a non-lexical test"
+ }
+}

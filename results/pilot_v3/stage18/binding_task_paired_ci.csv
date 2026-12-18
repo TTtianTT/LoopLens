@@ -1,0 +1,29 @@
+set,ns,scope,a,b,mean_a,mean_b,diff,lo,hi,n_worlds,rel
+"exploration (bcalib, 100 worlds)",bcalib,pooled 3 pairs,C7_nm_src_oracle,E_cos_random,0.9858333333333333,0.8757291666666667,0.11010416666666666,0.09447656249999999,0.12552083333333333,100,0.1257285595337219
+"exploration (bcalib, 100 worlds)",bcalib,pooled 3 pairs,C3_pred_transplant,N0_native,0.9091666666666669,0.9858333333333333,-0.07666666666666667,-0.08166666666666672,-0.07000000000000002,100,-0.07776838546069316
+"exploration (bcalib, 100 worlds)",bcalib,pooled 3 pairs,C2_direct,N0_native,0.9825,0.9858333333333333,-0.003333333333333337,-0.008333333333333337,0.0008333333333333314,100,-0.0033812341504649234
+"exploration (bcalib, 100 worlds)",bcalib,pooled 3 pairs,C7_nm_src_oracle,C4_src_oracle,0.9858333333333333,0.9008333333333334,0.08500000000000005,0.07833333333333335,0.09083333333333339,100,0.09435707678075861
+"exploration (bcalib, 100 worlds)",bcalib,pooled 3 pairs,C5_target_patch,C7_nm_src_oracle,0.9891666666666665,0.9858333333333333,0.003333333333333335,0.0008333333333333337,0.00666666666666667,100,0.0033812341504649212
+"exploration (bcalib, 100 worlds)",bcalib,pooled 3 pairs,E_cos_random,D_random_nm,0.8757291666666667,0.015416666666666667,0.8603125000000001,0.8432265625,0.8773984374999999,100,55.80405405405406
+"exploration (bcalib, 100 worlds)",bcalib,pooled 3 pairs,C7_nm_src_oracle,F_wrong_attr_nm,0.9858333333333333,0.0016666666666666666,0.9841666666666667,0.9741666666666667,0.9924999999999998,100,590.5000000000001
+"exploration (bcalib, 100 worlds)",bcalib,L1→L3,C7_nm_src_oracle,E_cos_random,0.9825,0.8121875,0.1703125,0.1484296875,0.19125,100,0.2096960369372836
+"exploration (bcalib, 100 worlds)",bcalib,L1→L3,C3_pred_transplant,N0_native,0.75,0.98,-0.23,-0.2425,-0.215,100,-0.23469387755102042
+"exploration (bcalib, 100 worlds)",bcalib,L1→L3,C2_direct,N0_native,0.975,0.98,-0.005,-0.0125,0.0,100,-0.005102040816326531
+"exploration (bcalib, 100 worlds)",bcalib,L1→L3,C7_nm_src_oracle,C4_src_oracle,0.9825,0.745,0.2375,0.2225,0.25,100,0.3187919463087248
+"exploration (bcalib, 100 worlds)",bcalib,L1→L3,C5_target_patch,C7_nm_src_oracle,0.985,0.9825,0.0025,0.0,0.0075,100,0.0025445292620865138
+"exploration (bcalib, 100 worlds)",bcalib,L1→L3,E_cos_random,D_random_nm,0.8121875,0.02125,0.7909375,0.7699921875,0.8128125,100,37.220588235294116
+"exploration (bcalib, 100 worlds)",bcalib,L1→L3,C7_nm_src_oracle,F_wrong_attr_nm,0.9825,0.005,0.9775,0.9625,0.99,100,195.5
+"exploration (bcalib, 100 worlds)",bcalib,L2→L3,C7_nm_src_oracle,E_cos_random,0.98,0.92125,0.05875,0.0409375,0.07657031249999996,100,0.06377204884667571
+"exploration (bcalib, 100 worlds)",bcalib,L2→L3,C3_pred_transplant,N0_native,0.98,0.98,0.0,-0.0075,0.0075,100,0.0
+"exploration (bcalib, 100 worlds)",bcalib,L2→L3,C2_direct,N0_native,0.985,0.98,0.005,0.0,0.0125,100,0.005102040816326531
+"exploration (bcalib, 100 worlds)",bcalib,L2→L3,C7_nm_src_oracle,C4_src_oracle,0.98,0.9625,0.0175,0.005,0.03,100,0.018181818181818184
+"exploration (bcalib, 100 worlds)",bcalib,L2→L3,C5_target_patch,C7_nm_src_oracle,0.985,0.98,0.005,0.0,0.0125,100,0.005102040816326531
+"exploration (bcalib, 100 worlds)",bcalib,L2→L3,E_cos_random,D_random_nm,0.92125,0.01625,0.905,0.88375,0.9259375,100,55.69230769230769
+"exploration (bcalib, 100 worlds)",bcalib,L2→L3,C7_nm_src_oracle,F_wrong_attr_nm,0.98,0.0,0.98,0.965,0.9925,100,
+"exploration (bcalib, 100 worlds)",bcalib,L3→L1,C7_nm_src_oracle,E_cos_random,0.995,0.89375,0.10125,0.0821796875,0.11969531249999996,100,0.11328671328671329
+"exploration (bcalib, 100 worlds)",bcalib,L3→L1,C3_pred_transplant,N0_native,0.9975,0.9975,0.0,0.0,0.0,100,0.0
+"exploration (bcalib, 100 worlds)",bcalib,L3→L1,C2_direct,N0_native,0.9875,0.9975,-0.01,-0.02,-0.0025,100,-0.010025062656641603
+"exploration (bcalib, 100 worlds)",bcalib,L3→L1,C7_nm_src_oracle,C4_src_oracle,0.995,0.995,0.0,-0.0075,0.0075,100,0.0
+"exploration (bcalib, 100 worlds)",bcalib,L3→L1,C5_target_patch,C7_nm_src_oracle,0.9975,0.995,0.0025,0.0,0.0075,100,0.002512562814070352
+"exploration (bcalib, 100 worlds)",bcalib,L3→L1,E_cos_random,D_random_nm,0.89375,0.00875,0.885,0.86625,0.905,100,101.14285714285714
+"exploration (bcalib, 100 worlds)",bcalib,L3→L1,C7_nm_src_oracle,F_wrong_attr_nm,0.995,0.0,0.995,0.9875,1.0,100,

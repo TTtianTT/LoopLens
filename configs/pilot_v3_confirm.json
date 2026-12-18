@@ -1,0 +1,351 @@
+{
+ "name": "Pilot v3 confirmation config (frozen)",
+ "frozen_at": "2026-12-18 18:49:33 +0800",
+ "base_commit": "9b5a688c32a70ee4b8007b6041bdcdf6ef86b3bb",
+ "rule": "No parameter in this file may be changed after confirmation jobs start; confirmation worlds are never used to choose scalars, ranks, methods, positions or thresholds. Confirmation jobs verify every hash below.",
+ "model": {
+  "id": "ByteDance/Ouro-1.4B",
+  "revision": "574fa66cb8bf5abdc979642d01cf2b79b16bfab1",
+  "dtype": "bfloat16",
+  "exit_at_step": 3,
+  "use_cache": false
+ },
+ "codebook": {
+  "task": "T2 codebook, c -> succ(c) within world; success = argmax over the world's table codes == target code",
+  "domains": [
+   "weekday",
+   "month",
+   "symbol"
+  ],
+  "namespace": "confirm3",
+  "worlds": [
+   0,
+   299
+  ],
+  "sites": [
+   "post",
+   "L12"
+  ],
+  "seed_root": 20261219,
+  "bootstrap": {
+   "B": 2000,
+   "seed": 3101,
+   "unit": "world, stratified by domain"
+  }
+ },
+ "stage14": {
+  "pairs": [
+   [
+    1,
+    3
+   ],
+   [
+    3,
+    1
+   ],
+   [
+    2,
+    3
+   ]
+  ],
+  "conditions": [
+   "A_target",
+   "B_src_oracle",
+   "C_nm_src_oracle",
+   "D_random_nm(4)",
+   "E_cos_random(8)",
+   "E_cos_random_extra(+24; weekday & month, post, L1->L3)",
+   "F_wrong_class_nm",
+   "F_wrong_class_cm",
+   "G_projection",
+   "H_flip_perp",
+   "I_other_world_nm",
+   "I_other_world_cm",
+   "J_cov_random(8)",
+   "K_subspace_random(8; skipped if PCA k < 4)"
+  ],
+  "K_subspace": {
+   "energy": 0.9,
+   "kmax": 64,
+   "fit": "uncentred PCA of training deltas of the source loop"
+  },
+  "primary": "post, weekday + month, world mean over the 3 pairs, C - E (and C - J, C - K for Case B)"
+ },
+ "stage16": {
+  "primary_scalar": "S3_example_norm",
+  "selection": {
+   "criterion": "Pilot v3 Stage 16: pre-registered selection of the single primary unlabeled scalar on validation worlds\n(edtrain 192-239). Candidates {S1..S5} U {S1k..S5k}; criterion = mean success over the 18 cells\n(primary pairs L1>L3, L1>L2, L2>L3 x 3 domains x 2 sites), each cell = mean over its runs.\nTies (within 0.5 pp of the best) -> fewer information sources (no kappa before kappa) -> lower S-number.",
+   "scores": {
+    "S7_valscalar": 0.97711,
+    "S8_oracle_norm": 0.9767,
+    "S5k_wiki_median": 0.97473,
+    "S5t_task_median": 0.97279,
+    "S3k_example_norm": 0.9718,
+    "S3_example_norm": 0.97112,
+    "S4_example_cnorm": 0.97109,
+    "S4k_example_cnorm": 0.97007,
+    "S5_wiki_median": 0.96894,
+    "S1k_wiki_rms": 0.96101,
+    "S2k_wiki_crms": 0.95686,
+    "S6_editor_ratio": 0.95672,
+    "S1_wiki_rms": 0.9331,
+    "S2_wiki_crms": 0.92557,
+    "S0_unit": 0.83743
+   },
+   "best_value": 0.9747299382716049,
+   "tied_within_0.5pp": [
+    "S3_example_norm",
+    "S4_example_cnorm",
+    "S3k_example_norm",
+    "S4k_example_cnorm",
+    "S5k_wiki_median"
+   ],
+   "primary_unlabeled_scalar": "S3_example_norm"
+  },
+  "primary_pairs": [
+   [
+    1,
+    3
+   ],
+   [
+    1,
+    2
+   ],
+   [
+    2,
+    3
+   ]
+  ],
+  "offline_pairs": [
+   [
+    3,
+    1
+   ],
+   [
+    2,
+    1
+   ],
+   [
+    3,
+    2
+   ]
+  ],
+  "natives": [
+   "N0_native",
+   "N1_native_valscalar",
+   "N2_native_kappa",
+   "N2ls_native_lsslope"
+  ],
+  "kappa": {
+   "weekday": {
+    "it1_post": 1.123032150015738,
+    "it2_post": 1.1962923926419093,
+    "it3_post": 1.2532410012051973,
+    "it4_post": 1.2175688577305028,
+    "it1_L12": 1.1499673965455943,
+    "it2_L12": 1.1772955026636902,
+    "it3_L12": 1.2365534498697721,
+    "it4_L12": 1.2404255998898492
+   },
+   "month": {
+    "it1_post": 1.105300833067688,
+    "it2_post": 1.1356277946178321,
+    "it3_post": 1.2092266593020968,
+    "it4_post": 1.1589979783317528,
+    "it1_L12": 1.117457120374227,
+    "it2_L12": 1.163282163016611,
+    "it3_L12": 1.2001284203992375,
+    "it4_L12": 1.182937265292947
+   },
+   "symbol": {
+    "it1_post": 1.0459245774507404,
+    "it2_post": 1.1351011385402838,
+    "it3_post": 1.1447118075279914,
+    "it4_post": 1.1099496014561945,
+    "it1_L12": 1.0641891041932152,
+    "it2_L12": 1.1152730257209575,
+    "it3_L12": 1.1392459441888456,
+    "it4_L12": 1.1207735016450833
+   }
+  },
+  "kappa_ls": {
+   "weekday": {
+    "it1_post": 0.9855265101034241,
+    "it2_post": 0.9935392403170414,
+    "it3_post": 0.9898315953754713,
+    "it4_post": 0.996908484638934,
+    "it1_L12": 0.9920035934674019,
+    "it2_L12": 0.9720563732074137,
+    "it3_L12": 0.9942453651414742,
+    "it4_L12": 0.9971666935917467
+   },
+   "month": {
+    "it1_post": 1.000342233994727,
+    "it2_post": 0.9970206431177608,
+    "it3_post": 0.99412513029202,
+    "it4_post": 0.9973436755209534,
+    "it1_L12": 0.9854721124792857,
+    "it2_L12": 0.9982328107500678,
+    "it3_L12": 0.9953112958543539,
+    "it4_L12": 0.9976433217143225
+   },
+   "symbol": {
+    "it1_post": 0.997771250701753,
+    "it2_post": 0.9961693328159499,
+    "it3_post": 0.9983425614137101,
+    "it4_post": 0.9993705040520674,
+    "it1_L12": 0.99510204779082,
+    "it2_L12": 0.998200265544223,
+    "it3_L12": 0.9953623722948285,
+    "it4_L12": 0.99742101541227
+   }
+  },
+  "S7_C12p_from": "configs/pilot_v2_stage8.json alpha[d|group|i|j|C12p_scalar_pred]",
+  "primary": "N1_native_valscalar - primary scalar, 3 primary pairs x 3 domains x 2 sites (Case D: CI upper <= 3 pp)"
+ },
+ "stage17": {
+  "methods": [
+   "M1",
+   "M1full",
+   "M2",
+   "M2full",
+   "M3_LOLO23",
+   "LOLO12",
+   "LOLO13",
+   "M4",
+   "M5",
+   "M6",
+   "M7",
+   "M8",
+   "M9",
+   "M9full",
+   "M10",
+   "X_M1t1",
+   "X_M1t2",
+   "X_M1t3",
+   "AVG_train_loops"
+  ],
+  "primary": "M2 - M1, loops 1-3 x 3 domains x 2 sites (Case E: CI lower >= -1 pp, params(M2) <= 1/2 params(M1))"
+ },
+ "binding": {
+  "template": "B2",
+  "n": 4,
+  "position_kind": "q_attr",
+  "pairs": [
+   [
+    1,
+    3
+   ],
+   [
+    3,
+    1
+   ],
+   [
+    2,
+    3
+   ]
+  ],
+  "namespace": "bconfirm3",
+  "worlds": [
+   0,
+   299
+  ],
+  "label": "LEXICAL replication at the attribute token (q_attr). Never used for Case F; the non-lexical binding test is INCONCLUSIVE (no non-lexical causal mediator, plan amendment (d)).",
+  "conditions": [
+   "N0_native",
+   "C2_direct",
+   "C3_pred_transplant",
+   "C4_src_oracle",
+   "C7_nm_src_oracle",
+   "C5_target_patch",
+   "E_cos_random(8)",
+   "D_random_nm(2)",
+   "F_wrong_attr_nm"
+  ]
+ },
+ "stage19": {
+  "ouro_2p6b": {
+   "id": "ByteDance/Ouro-2.6B",
+   "revision": "1ed04250da1a9936042725d302e81c8fa2ab5abd",
+   "domains": [
+    "weekday",
+    "month"
+   ],
+   "site": "post",
+   "pairs": [
+    [
+     1,
+     3
+    ],
+    [
+     3,
+     1
+    ],
+    [
+     2,
+     3
+    ]
+   ],
+   "editors": "ridge-RRR rank N-1 on edtrain 0-191, lambda on 192-239",
+   "test": "o26test 0-149",
+   "conditions": [
+    "C1",
+    "C2",
+    "C3",
+    "C4",
+    "C5",
+    "C7",
+    "E(8)",
+    "S3 (frozen primary scalar)"
+   ],
+   "skip_rule": "hook checks fail or remaining budget < 0.6 GPU-h",
+   "status": "exploratory"
+  },
+  "qwen": {
+   "reuse": "v2 Stage 12 valid causal sites",
+   "add": "E (8 directions)",
+   "report": "C7 - E with the C5 ceiling; (C7 - E)/C5",
+   "status": "reference only"
+  }
+ },
+ "decision_rules": {
+  "A": "C - E >= 10 pp and CI lower > 0 (confirm, post, weekday + month, 3 pairs pooled)",
+  "B": "A holds and C - J, C - K CI lower > 0",
+  "C": "C - E CI inside [-5, +5] pp and Stage 15 isotropic M4 explains C7 within +-5 pp",
+  "D": "N1 - S* CI upper <= 3 pp (primary pairs x 3 domains x 2 sites)",
+  "E": "M2 - M1 CI lower >= -1 pp and params(M2) <= 1/2 params(M1)",
+  "F": "non-lexical binding transfer: not testable (INCONCLUSIVE) - no non-lexical mediator",
+  "G": "lexical-only: patterns hold only where the edited position carries the lexical token"
+ },
+ "artifacts_sha256": {
+  "cache/pilot_v3/prep_weekday.pt": "f13f1bcb562c6a130a53c036eeec2764c09d67573c3537a00cf2f028bedb9028",
+  "cache/pilot_v3/prep_month.pt": "f520b15bd8e9e3cd62690983b66b8c6b03cf61c8d602bb91fd8ae00cda500040",
+  "cache/pilot_v3/prep_symbol.pt": "9cce92f49b6a1e27e8ba1b82c3b35b5bc79dd6665be4743b331a2d28fd99a97d",
+  "cache/pilot_v3/stage17/specs_weekday.pt": "3a5465c4081cd6c1abf7074490f6a60e59ede7cda9ddd572169ea67ebb855640",
+  "cache/pilot_v3/stage17/specs_month.pt": "136ee7bd15d3dd56fbf0a1ae7196e0602ac622efffdf8cf6cfce35d003df1c34",
+  "cache/pilot_v3/stage17/specs_symbol.pt": "abc3f1debdf74712e5887bfdf9c02a2af8595e62f01aae8c99970aa4760c5b23",
+  "cache/stage4/fit_weekday.pt": "2c7116d0e5d8f022c4370d891f30dbf35213bf3927b6afa40980f73feb46ec71",
+  "cache/stage4/fit_month.pt": "c1378952bfdfb9ca1fcb56b9f23b49ce8143025987f223d467813795c5f0cd46",
+  "cache/stage4/fit_symbol.pt": "e6936747b2b07f4a9f3b50c25a2afecab2579bfc3557cdc011c3e21169dec279",
+  "cache/pilot_v3/wikitext_stats.pt": "26db2bec248bdd5ea58d5acab10fda5f725ac459f4a96aeba23ee40aaedca055",
+  "cache/pilot_v3/stage18/binding_fit_region.pt": "8c5989d71f5c76516b0c10b9e1a144389536665999b55d8638bb8758ff91a6c8",
+  "results/pilot_v3/prep/scalars.json": "c4e8b4e48a971afed89f9552637a54594d1a3870f73234a658b63b1b75cb2e90",
+  "results/pilot_v3/stage16/primary_selection.json": "29c0c3d5ee45ce79ab090e3ce5c9c015c6a3ce12e28c88c3e8427773c6c3b3bf",
+  "configs/pilot_v2_stage8.json": "be519e9faaeab2f1c84539ba8af2370b1d9098a59a1af016b1f6ccdf55bfb1eb"
+ },
+ "code_sha256": {
+  "scripts/v3_codebook.py": "948e07ca36c83fa591485e5f95e90c1b70fc0db84fc3afd94a85196016493ab7",
+  "scripts/v3_binding.py": "b195635f23d2fb0efc9c80099807288eefafd3fbf08f8b5fa9a760f18e2a2ea9",
+  "scripts/v3_prep.py": "d087de56dfcb8fa801900b3f1d0fbde765dca5c7bb6be84ee80daba2fa939627",
+  "scripts/v3_stage17_fit.py": "7d84c47cb8830ff681bd4d31a7018339d3bcd2fc6bb796b87179a00a9bb6401e",
+  "src/looplens/v3/controls.py": "99d52695df0d2b17856f430fa3620ce625f6d0e03b82c165b6abf1cd0c875c0a",
+  "src/looplens/v3/binding.py": "a611d1f9410861a91f933ddde8522eb76bff09b1316016b01d768acb32ebf57b",
+  "src/looplens/v3/stats.py": "013e7ead5e2bf26ffbd32c6c61bd1ff93ab37d5e55a4d29c275779bffdae0e0a",
+  "src/looplens/v3/freeze.py": "c65ed6e996c0bfe2c1d266b45ef42d05a0bc4f98371c20706756fa7b0b6541d4",
+  "src/looplens/v2/core.py": "9e756da5dff5b4b2d8720548a78fb5d2e297d2f7c268367d8650fd2ada9b1bb6",
+  "src/looplens/models/ouro_adapter.py": "f36988780dee07fdd17b26154c424c0af9743f855bbf23f835f309494f587b51",
+  "src/looplens/models/loop_hooks.py": "e27e212881adc0a61511629a480e99c00a4dee69a869190b8a6a8e9eb88e34af",
+  "src/looplens/data/codebook.py": "71f341c6c09945af7f71f12d614c41c59b21b095403386cacb84a031babba3ff"
+ },
+ "sha256_of_content": "6ddf91d480ce12c1218c5b2d1b62174bd586ede6dffdd67fbebbdbea2d7f1bf8"
+}

@@ -1,0 +1,16 @@
+name, memory.total [MiB], driver_version
+NVIDIA B300 SXM6 AC, 275040 MiB, 615.71.09
+CMD: scripts/v3_codebook.py surface weekday
+Fri Dec 18 06:21:18 PM +08 2026
+max |recomputed - cached clean logit| on 75 items: 0.0
+{'cache_max_logit_dev': 0.0, 'mode': 'surface', 'domain': 'weekday', 'namespace': 'test', 'n_worlds': 32, 'n_items': 224, 'n_valid': 224, 'clean_acc': 1.0, 'eligible': 1.0, 'worlds_hash': 'ac7a3c970a043656c7c7c2679c908bba9c6b4d85bfc9e84c86c911688194e8b3', 'clean_source': 'v2 test cache (sliced)'}
+  flushed 48160 runs (total 48160, 1061 runs/s)
+  flushed 48160 runs (total 96320, 1071 runs/s)
+  flushed 48160 runs (total 144480, 1072 runs/s)
+  flushed 48160 runs (total 192640, 1072 runs/s)
+  flushed 48160 runs (total 240800, 1072 runs/s)
+  flushed 48160 runs (total 288960, 1072 runs/s)
+  flushed 48160 runs (total 337120, 1072 runs/s)
+  flushed 26656 runs (total 363776, 1068 runs/s)
+done 378 s 363776 runs
+Fri Dec 18 06:27:45 PM +08 2026

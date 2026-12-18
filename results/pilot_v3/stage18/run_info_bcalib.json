@@ -1,0 +1,48 @@
+{
+ "ns": "bcalib",
+ "n_worlds": 100,
+ "n_items": 400,
+ "eligible": 1.0,
+ "n_runs": 20400,
+ "config": {
+  "template": "B2",
+  "n": 4,
+  "position_kind": "q_attr",
+  "pairs": [
+   [
+    1,
+    3
+   ],
+   [
+    3,
+    1
+   ],
+   [
+    2,
+    3
+   ]
+  ],
+  "status": "exploratory draft (bcalib); lexical attribute-token replication, not a non-lexical test"
+ },
+ "sec": 30.189914226531982,
+ "peak_mem_gb": 3.389728768,
+ "env": {
+  "time": "2026-12-18 18:31:05",
+  "host": "node01",
+  "python": "3.12.3",
+  "torch": "2.11.0+cu128",
+  "torch_cuda": "12.8",
+  "transformers": "4.54.1",
+  "slurm_job_id": "86487",
+  "gpu": "NVIDIA B300 SXM6 AC",
+  "gpu_count_visible": 1,
+  "driver": "615.71.09",
+  "model_id": "ByteDance/Ouro-1.4B",
+  "model_revision": "574fa66cb8bf5abdc979642d01cf2b79b16bfab1",
+  "dtype": "torch.bfloat16",
+  "attn_implementation": "sdpa",
+  "T": 4,
+  "L": 24,
+  "d": 2048
+ }
+}

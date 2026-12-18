@@ -13,3 +13,7 @@ logs/srun_*.log
 # Pilot v2: per-run Stage-8 files (~175 MB); sha256 in results/pilot_v2/stage8/RUNS_MANIFEST.json
 results/pilot_v2/stage8/runs_*.parquet
 results/pilot_v2/stage10/layerwise_dynamics.partial.csv
+
+# Pilot v3: per-run files; sha256 in results/pilot_v3/RUNS_MANIFEST.json
+results/pilot_v3/runs/*_runs.parquet
+results/pilot_v3/stage18/runs_*.parquet

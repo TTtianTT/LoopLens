@@ -1,0 +1,776 @@
+{
+ "post|M1_t1": {
+  "loops": [
+   1
+  ],
+  "n_pairs": 768,
+  "pairs_per_loop": {
+   "1": 768
+  },
+  "unique_worlds": 64,
+  "rank": 11,
+  "lam_rel": 0.1,
+  "val_mse": 0.006759293826881594,
+  "val_loops": [
+   1
+  ],
+  "val_pairs": 576,
+  "normalised": false,
+  "params": 49152,
+  "sec": 4.1
+ },
+ "post|M1_t2": {
+  "loops": [
+   2
+  ],
+  "n_pairs": 768,
+  "pairs_per_loop": {
+   "2": 768
+  },
+  "unique_worlds": 64,
+  "rank": 11,
+  "lam_rel": 1.0,
+  "val_mse": 0.017095718507080502,
+  "val_loops": [
+   2
+  ],
+  "val_pairs": 576,
+  "normalised": false,
+  "params": 49152,
+  "sec": 4.0
+ },
+ "post|M1_t3": {
+  "loops": [
+   3
+  ],
+  "n_pairs": 768,
+  "pairs_per_loop": {
+   "3": 768
+  },
+  "unique_worlds": 64,
+  "rank": 11,
+  "lam_rel": 1.0,
+  "val_mse": 0.032476509485652776,
+  "val_loops": [
+   3
+  ],
+  "val_pairs": 576,
+  "normalised": false,
+  "params": 49152,
+  "sec": 4.3
+ },
+ "post|M7_t1": {
+  "loops": [
+   1
+  ],
+  "n_pairs": 768,
+  "pairs_per_loop": {
+   "1": 768
+  },
+  "unique_worlds": 64,
+  "rank": 22,
+  "lam_rel": 1.0,
+  "val_mse": 0.004940526860415549,
+  "val_loops": [
+   1
+  ],
+  "val_pairs": 576,
+  "normalised": false,
+  "params": 94208,
+  "sec": 4.3
+ },
+ "post|M7_t2": {
+  "loops": [
+   2
+  ],
+  "n_pairs": 768,
+  "pairs_per_loop": {
+   "2": 768
+  },
+  "unique_worlds": 64,
+  "rank": 22,
+  "lam_rel": 1.0,
+  "val_mse": 0.01385538994079049,
+  "val_loops": [
+   2
+  ],
+  "val_pairs": 576,
+  "normalised": false,
+  "params": 94208,
+  "sec": 4.2
+ },
+ "post|M7_t3": {
+  "loops": [
+   3
+  ],
+  "n_pairs": 768,
+  "pairs_per_loop": {
+   "3": 768
+  },
+  "unique_worlds": 64,
+  "rank": 22,
+  "lam_rel": 1.0,
+  "val_mse": 0.027126271746983042,
+  "val_loops": [
+   3
+  ],
+  "val_pairs": 576,
+  "normalised": false,
+  "params": 94208,
+  "sec": 4.2
+ },
+ "post|M2": {
+  "loops": [
+   1,
+   2,
+   3
+  ],
+  "n_pairs": 2304,
+  "pairs_per_loop": {
+   "1": 768,
+   "2": 768,
+   "3": 768
+  },
+  "unique_worlds": 192,
+  "rank": 11,
+  "lam_rel": 0.1,
+  "val_mse": 0.025339372667535214,
+  "val_loops": [
+   1,
+   2,
+   3
+  ],
+  "val_pairs": 1728,
+  "normalised": false,
+  "params": 49152,
+  "sec": 5.1
+ },
+ "post|M2full": {
+  "loops": [
+   1,
+   2,
+   3
+  ],
+  "n_pairs": 6912,
+  "pairs_per_loop": {
+   "1": 2304,
+   "2": 2304,
+   "3": 2304
+  },
+  "unique_worlds": 192,
+  "rank": 11,
+  "lam_rel": 0.01,
+  "val_mse": 0.024955311453434978,
+  "val_loops": [
+   1,
+   2,
+   3
+  ],
+  "val_pairs": 1728,
+  "normalised": false,
+  "params": 49152,
+  "sec": 5.4
+ },
+ "post|M6": {
+  "loops": [
+   1,
+   2,
+   3
+  ],
+  "n_pairs": 2304,
+  "pairs_per_loop": {
+   "1": 768,
+   "2": 768,
+   "3": 768
+  },
+  "unique_worlds": 192,
+  "rank": 22,
+  "lam_rel": 0.1,
+  "val_mse": 0.018522937922324786,
+  "val_loops": [
+   1,
+   2,
+   3
+  ],
+  "val_pairs": 1728,
+  "normalised": false,
+  "params": 94208,
+  "sec": 5.4
+ },
+ "post|M8": {
+  "loops": [
+   1,
+   2,
+   3
+  ],
+  "n_pairs": 2304,
+  "pairs_per_loop": {
+   "1": 768,
+   "2": 768,
+   "3": 768
+  },
+  "unique_worlds": 192,
+  "rank": 33,
+  "lam_rel": 0.1,
+  "val_mse": 0.016544893038937292,
+  "val_loops": [
+   1,
+   2,
+   3
+  ],
+  "val_pairs": 1728,
+  "normalised": false,
+  "params": 139264,
+  "sec": 5.9
+ },
+ "post|M5": {
+  "loops": [
+   1,
+   2,
+   3
+  ],
+  "n_pairs": 2304,
+  "pairs_per_loop": {
+   "1": 768,
+   "2": 768,
+   "3": 768
+  },
+  "unique_worlds": 192,
+  "rank": 11,
+  "lam_rel": 0.1,
+  "val_mse": 0.00027169346578860977,
+  "val_loops": [
+   1,
+   2,
+   3
+  ],
+  "val_pairs": 1728,
+  "normalised": true,
+  "params": 49152,
+  "sec": 5.6
+ },
+ "post|M4_t23": {
+  "loops": [
+   2,
+   3
+  ],
+  "n_pairs": 1536,
+  "pairs_per_loop": {
+   "2": 768,
+   "3": 768
+  },
+  "unique_worlds": 128,
+  "rank": 11,
+  "lam_rel": 0.1,
+  "val_mse": 0.02945126995765644,
+  "val_loops": [
+   2,
+   3
+  ],
+  "val_pairs": 1152,
+  "normalised": false,
+  "params": 49152,
+  "sec": 4.8
+ },
+ "post|LOLO12": {
+  "loops": [
+   1,
+   2
+  ],
+  "n_pairs": 2304,
+  "pairs_per_loop": {
+   "1": 1152,
+   "2": 1152
+  },
+  "unique_worlds": 192,
+  "rank": 11,
+  "lam_rel": 0.1,
+  "val_mse": 0.015106655796604775,
+  "val_loops": [
+   1,
+   2
+  ],
+  "val_pairs": 1152,
+  "normalised": false,
+  "params": 49152,
+  "sec": 5.4
+ },
+ "post|LOLO13": {
+  "loops": [
+   1,
+   3
+  ],
+  "n_pairs": 2304,
+  "pairs_per_loop": {
+   "1": 1152,
+   "3": 1152
+  },
+  "unique_worlds": 192,
+  "rank": 11,
+  "lam_rel": 0.1,
+  "val_mse": 0.02549712888266724,
+  "val_loops": [
+   1,
+   3
+  ],
+  "val_pairs": 1152,
+  "normalised": false,
+  "params": 49152,
+  "sec": 5.4
+ },
+ "post|LOLO23": {
+  "loops": [
+   2,
+   3
+  ],
+  "n_pairs": 2304,
+  "pairs_per_loop": {
+   "2": 1152,
+   "3": 1152
+  },
+  "unique_worlds": 192,
+  "rank": 11,
+  "lam_rel": 0.1,
+  "val_mse": 0.029088822198937374,
+  "val_loops": [
+   2,
+   3
+  ],
+  "val_pairs": 1152,
+  "normalised": false,
+  "params": 49152,
+  "sec": 5.0
+ },
+ "post|M1full_t1": {
+  "loops": [
+   1
+  ],
+  "n_pairs": 2304,
+  "unique_worlds": 192,
+  "rank": 11,
+  "lam_rel": 0.1,
+  "source": "v1 cache/stage4/fit editors",
+  "params": 49152
+ },
+ "post|M1full_t2": {
+  "loops": [
+   2
+  ],
+  "n_pairs": 2304,
+  "unique_worlds": 192,
+  "rank": 11,
+  "lam_rel": 0.1,
+  "source": "v1 cache/stage4/fit editors",
+  "params": 49152
+ },
+ "post|M1full_t3": {
+  "loops": [
+   3
+  ],
+  "n_pairs": 2304,
+  "unique_worlds": 192,
+  "rank": 11,
+  "lam_rel": 0.1,
+  "source": "v1 cache/stage4/fit editors",
+  "params": 49152
+ },
+ "post|M9": {
+  "definition": "mean of M1 full operators W=LR and biases",
+  "params": 4196352
+ },
+ "post|M9full": {
+  "definition": "mean of M1full full operators",
+  "params": 4196352
+ },
+ "post|M10": {
+  "definition": "shared Vin/Uout (top-r singular subspaces of the M1 operators) + per-loop r x r cores",
+  "params": 57707
+ },
+ "L12|M1_t1": {
+  "loops": [
+   1
+  ],
+  "n_pairs": 768,
+  "pairs_per_loop": {
+   "1": 768
+  },
+  "unique_worlds": 64,
+  "rank": 11,
+  "lam_rel": 0.1,
+  "val_mse": 0.0019471088960143013,
+  "val_loops": [
+   1
+  ],
+  "val_pairs": 576,
+  "normalised": false,
+  "params": 49152,
+  "sec": 4.7
+ },
+ "L12|M1_t2": {
+  "loops": [
+   2
+  ],
+  "n_pairs": 768,
+  "pairs_per_loop": {
+   "2": 768
+  },
+  "unique_worlds": 64,
+  "rank": 11,
+  "lam_rel": 0.1,
+  "val_mse": 0.002755214323353436,
+  "val_loops": [
+   2
+  ],
+  "val_pairs": 576,
+  "normalised": false,
+  "params": 49152,
+  "sec": 4.5
+ },
+ "L12|M1_t3": {
+  "loops": [
+   3
+  ],
+  "n_pairs": 768,
+  "pairs_per_loop": {
+   "3": 768
+  },
+  "unique_worlds": 64,
+  "rank": 11,
+  "lam_rel": 1.0,
+  "val_mse": 0.003634088639991265,
+  "val_loops": [
+   3
+  ],
+  "val_pairs": 576,
+  "normalised": false,
+  "params": 49152,
+  "sec": 4.7
+ },
+ "L12|M7_t1": {
+  "loops": [
+   1
+  ],
+  "n_pairs": 768,
+  "pairs_per_loop": {
+   "1": 768
+  },
+  "unique_worlds": 64,
+  "rank": 22,
+  "lam_rel": 1.0,
+  "val_mse": 0.0014506683131345888,
+  "val_loops": [
+   1
+  ],
+  "val_pairs": 576,
+  "normalised": false,
+  "params": 94208,
+  "sec": 4.6
+ },
+ "L12|M7_t2": {
+  "loops": [
+   2
+  ],
+  "n_pairs": 768,
+  "pairs_per_loop": {
+   "2": 768
+  },
+  "unique_worlds": 64,
+  "rank": 22,
+  "lam_rel": 0.1,
+  "val_mse": 0.002107374983691358,
+  "val_loops": [
+   2
+  ],
+  "val_pairs": 576,
+  "normalised": false,
+  "params": 94208,
+  "sec": 4.6
+ },
+ "L12|M7_t3": {
+  "loops": [
+   3
+  ],
+  "n_pairs": 768,
+  "pairs_per_loop": {
+   "3": 768
+  },
+  "unique_worlds": 64,
+  "rank": 22,
+  "lam_rel": 1.0,
+  "val_mse": 0.002747722570656543,
+  "val_loops": [
+   3
+  ],
+  "val_pairs": 576,
+  "normalised": false,
+  "params": 94208,
+  "sec": 4.3
+ },
+ "L12|M2": {
+  "loops": [
+   1,
+   2,
+   3
+  ],
+  "n_pairs": 2304,
+  "pairs_per_loop": {
+   "1": 768,
+   "2": 768,
+   "3": 768
+  },
+  "unique_worlds": 192,
+  "rank": 11,
+  "lam_rel": 0.1,
+  "val_mse": 0.0033364858806345624,
+  "val_loops": [
+   1,
+   2,
+   3
+  ],
+  "val_pairs": 1728,
+  "normalised": false,
+  "params": 49152,
+  "sec": 5.2
+ },
+ "L12|M2full": {
+  "loops": [
+   1,
+   2,
+   3
+  ],
+  "n_pairs": 6912,
+  "pairs_per_loop": {
+   "1": 2304,
+   "2": 2304,
+   "3": 2304
+  },
+  "unique_worlds": 192,
+  "rank": 11,
+  "lam_rel": 0.01,
+  "val_mse": 0.0032737266676557074,
+  "val_loops": [
+   1,
+   2,
+   3
+  ],
+  "val_pairs": 1728,
+  "normalised": false,
+  "params": 49152,
+  "sec": 5.9
+ },
+ "L12|M6": {
+  "loops": [
+   1,
+   2,
+   3
+  ],
+  "n_pairs": 2304,
+  "pairs_per_loop": {
+   "1": 768,
+   "2": 768,
+   "3": 768
+  },
+  "unique_worlds": 192,
+  "rank": 22,
+  "lam_rel": 0.1,
+  "val_mse": 0.0024783936297561003,
+  "val_loops": [
+   1,
+   2,
+   3
+  ],
+  "val_pairs": 1728,
+  "normalised": false,
+  "params": 94208,
+  "sec": 5.5
+ },
+ "L12|M8": {
+  "loops": [
+   1,
+   2,
+   3
+  ],
+  "n_pairs": 2304,
+  "pairs_per_loop": {
+   "1": 768,
+   "2": 768,
+   "3": 768
+  },
+  "unique_worlds": 192,
+  "rank": 33,
+  "lam_rel": 0.1,
+  "val_mse": 0.002181545413365312,
+  "val_loops": [
+   1,
+   2,
+   3
+  ],
+  "val_pairs": 1728,
+  "normalised": false,
+  "params": 139264,
+  "sec": 5.2
+ },
+ "L12|M5": {
+  "loops": [
+   1,
+   2,
+   3
+  ],
+  "n_pairs": 2304,
+  "pairs_per_loop": {
+   "1": 768,
+   "2": 768,
+   "3": 768
+  },
+  "unique_worlds": 192,
+  "rank": 11,
+  "lam_rel": 0.1,
+  "val_mse": 0.0003012298993692606,
+  "val_loops": [
+   1,
+   2,
+   3
+  ],
+  "val_pairs": 1728,
+  "normalised": true,
+  "params": 49152,
+  "sec": 5.2
+ },
+ "L12|M4_t23": {
+  "loops": [
+   2,
+   3
+  ],
+  "n_pairs": 1536,
+  "pairs_per_loop": {
+   "2": 768,
+   "3": 768
+  },
+  "unique_worlds": 128,
+  "rank": 11,
+  "lam_rel": 0.1,
+  "val_mse": 0.0033807641542572217,
+  "val_loops": [
+   2,
+   3
+  ],
+  "val_pairs": 1152,
+  "normalised": false,
+  "params": 49152,
+  "sec": 4.6
+ },
+ "L12|LOLO12": {
+  "loops": [
+   1,
+   2
+  ],
+  "n_pairs": 2304,
+  "pairs_per_loop": {
+   "1": 1152,
+   "2": 1152
+  },
+  "unique_worlds": 192,
+  "rank": 11,
+  "lam_rel": 0.1,
+  "val_mse": 0.002788161643973335,
+  "val_loops": [
+   1,
+   2
+  ],
+  "val_pairs": 1152,
+  "normalised": false,
+  "params": 49152,
+  "sec": 5.1
+ },
+ "L12|LOLO13": {
+  "loops": [
+   1,
+   3
+  ],
+  "n_pairs": 2304,
+  "pairs_per_loop": {
+   "1": 1152,
+   "3": 1152
+  },
+  "unique_worlds": 192,
+  "rank": 11,
+  "lam_rel": 0.1,
+  "val_mse": 0.00337860505317099,
+  "val_loops": [
+   1,
+   3
+  ],
+  "val_pairs": 1152,
+  "normalised": false,
+  "params": 49152,
+  "sec": 5.2
+ },
+ "L12|LOLO23": {
+  "loops": [
+   2,
+   3
+  ],
+  "n_pairs": 2304,
+  "pairs_per_loop": {
+   "2": 1152,
+   "3": 1152
+  },
+  "unique_worlds": 192,
+  "rank": 11,
+  "lam_rel": 0.1,
+  "val_mse": 0.003354216230059605,
+  "val_loops": [
+   2,
+   3
+  ],
+  "val_pairs": 1152,
+  "normalised": false,
+  "params": 49152,
+  "sec": 5.5
+ },
+ "L12|M1full_t1": {
+  "loops": [
+   1
+  ],
+  "n_pairs": 2304,
+  "unique_worlds": 192,
+  "rank": 11,
+  "lam_rel": 0.01,
+  "source": "v1 cache/stage4/fit editors",
+  "params": 49152
+ },
+ "L12|M1full_t2": {
+  "loops": [
+   2
+  ],
+  "n_pairs": 2304,
+  "unique_worlds": 192,
+  "rank": 11,
+  "lam_rel": 0.1,
+  "source": "v1 cache/stage4/fit editors",
+  "params": 49152
+ },
+ "L12|M1full_t3": {
+  "loops": [
+   3
+  ],
+  "n_pairs": 2304,
+  "unique_worlds": 192,
+  "rank": 11,
+  "lam_rel": 0.1,
+  "source": "v1 cache/stage4/fit editors",
+  "params": 49152
+ },
+ "L12|M9": {
+  "definition": "mean of M1 full operators W=LR and biases",
+  "params": 4196352
+ },
+ "L12|M9full": {
+  "definition": "mean of M1full full operators",
+  "params": 4196352
+ },
+ "L12|M10": {
+  "definition": "shared Vin/Uout (top-r singular subspaces of the M1 operators) + per-loop r x r cores",
+  "params": 57707
+ }
+}

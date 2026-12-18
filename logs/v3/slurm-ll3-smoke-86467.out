@@ -1,0 +1,25 @@
+name, memory.total [MiB], driver_version
+NVIDIA B300 SXM6 AC, 275040 MiB, 615.71.09
+CMD: scripts/v3_codebook.py smoke weekday
+Fri Dec 18 06:19:12 PM +08 2026
+{'mode': 'smoke', 'domain': 'weekday', 'namespace': 'test', 'n_worlds': 4, 'n_items': 28, 'n_valid': 28, 'clean_acc': 1.0, 'eligible': 1.0, 'worlds_hash': '31fb1244940075de9dcb4c125370e0931f68a36c199876e0f261acb42e5dcb13', 'clean_source': 'v2 test cache (sliced)'}
+  flushed 1736 runs (total 1736, 307 runs/s)
+cond
+A_target              1.000
+B_src_oracle          0.750
+C_nm_src_oracle       0.929
+D_random_nm           0.000
+E_cos_random          0.375
+E_cos_random_extra    0.353
+F_wrong_class_cm      0.000
+F_wrong_class_nm      0.000
+G_projection          0.357
+H_flip_perp           0.000
+I_other_world_cm      0.964
+I_other_world_nm      0.964
+J_cov_random          0.263
+K_subspace_random     0.272
+identity              0.000
+throughput {512: 1027.1044727038818, 1024: 1076.2904798562997, 2048: 1074.231182342036}
+done 22 s 1736 runs
+Fri Dec 18 06:19:40 PM +08 2026
