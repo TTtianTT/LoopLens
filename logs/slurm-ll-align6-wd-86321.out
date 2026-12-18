@@ -1,0 +1,19 @@
+name, memory.total [MiB], driver_version
+NVIDIA B300 SXM6 AC, 275040 MiB, 615.71.09
+CMD: scripts/stage6_causal.py weekday 300
+Fri Dec 18 12:27:12 PM +08 2026
+weekday runs 396900 297s
+site                   it1_L12  it1_post  it2_L12  ...  it3_L12  it3_post  it4_L12
+condition                                          ...                            
+aligned_A1               0.778     0.474    0.833  ...    0.690     0.661    0.006
+aligned_A2               0.634     0.765    0.832  ...    0.681     0.663    0.006
+aligned_A4               0.329     0.390    0.797  ...    0.592     0.637    0.004
+aligned_A5               0.499     0.033    0.745  ...    0.543     0.368    0.001
+aligned_A6best           0.844     0.528    0.852  ...    0.663     0.631    0.003
+aligned_shuf_A4          0.143     0.143    0.022  ...    0.048     0.037    0.000
+aligned_shuf_A5          0.000     0.000    0.000  ...    0.000     0.000    0.000
+normmatched_direct_A4    0.775     0.490    0.762  ...    0.605     0.604    0.005
+normmatched_direct_A5    0.373     0.102    0.485  ...    0.455     0.432    0.002
+
+[9 rows x 7 columns]
+Fri Dec 18 12:39:59 PM +08 2026

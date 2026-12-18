@@ -2,6 +2,8 @@
 
 Same inputs and token positions compared across sites. Subspaces fitted on the train split, captured-variance checks on the test split. Correlations are descriptive only: 12 ordered site pairs per domain × group, strongly dependent, so nominal p-values are not inferential.
 
+Caveat: `procrustes_resid_full` is fitted on the Stage-1 train split (n ≈ 1,260–1,440 < d = 2048), so the orthogonal map is under-determined and over-fits; test residuals near or above 1 reflect this, not geometry. The well-posed estimate is the Stage-6 WikiText A4 map (n = 19,200), reported in `stage6/alignment_summary.md`. `mean_shift_rel` = ‖μ_i − μ_j‖ / mean‖h_j‖ (normalised by the column site, hence asymmetric).
+
 ## Per-site metrics (P1)
 
 | domain   | group   | site     |   norm_mean |   norm_sd |   delta_norm_mean |   eff_rank |   participation_ratio |   semantic_var_frac |   B_test_centroid_var_captured |   C_test_delta_var_captured |

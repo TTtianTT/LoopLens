@@ -4,3 +4,13 @@ post it3_post 902s
 post it4_post 1157s
 L12 it1_L12 1413s
 L12 it2_L12 1639s
+L12 it3_L12 1858s
+L12 it4_L12 2090s
+weekday post 2659s
+weekday L12 2703s
+month post 2747s
+month L12 2792s
+integer post 2845s
+integer L12 2895s
+symbol post 2937s
+symbol L12 2981s

@@ -78,7 +78,7 @@ Tolerances: exact (0) where the computation graph is identical; for bf16 shape-d
 * **F locality** (add a random delta with i.i.d. N(0, 20²) entries at loop-2 post-norm, one row, one position p): other rows' logits change 0.0; all sites before the edit change 0.0; positions < p at all later sites change 0.0; positions ≥ p at every later site change (min over sites of max diff = 3.69); the injected delta is recovered at the edit site with rel. error 0.0016 (bf16 rounding).
 * **H shared references**: two identical rows, edit row 0 only → row 1 logits change 0.0, row 0 changes 2.29; the intervention value tensor is unchanged after use (`True`); hooks always `clone()` before writing.
 * **G cleanup**: registered hooks after runs = 0, after an exception inside the context = 0.
-* **J toy network** (`tests/test_toy_hooks.py`, fp64 toy looped net with causal token mixing; hand-injected reference): `9 passed in 2.52s`.
+* **J toy network** (`tests/test_toy_hooks.py`, fp64 toy looped net with causal token mixing; hand-injected reference): `9 passed in 2.97s`.
 
 ## 4. Per-loop readout and state norms
 

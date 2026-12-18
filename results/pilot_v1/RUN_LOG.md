@@ -1,10 +1,10 @@
 # Pilot v1 run log
 
-GPU budget 16 GPU-h; used **0.82 GPU-h** over 11 Slurm jobs (partition B300q, 1 GPU each; from `sacct`, `scripts/budget.py`).
+GPU budget 16 GPU-h; used **1.69 GPU-h** over 13 Slurm jobs (partition B300q, 1 GPU each; from `sacct`, `scripts/budget.py`).
 
 | job | name | command | state | wall | GPU-h | peak GPU mem (GB) | log |
 |---|---|---|---|---|---|---|---|
-| 86267 | looplens-fg | `(foreground `srun` attempt; hung at task launch, cancelled)` | CANCELLED by 2006 | 00:10:07 | 0.169 | not recorded | — |
+| 86267 | looplens-fg | foreground srun attempt (hung at task launch, cancelled) | CANCELLED by 2006 | 00:10:07 | 0.169 | not recorded | — |
 | 86270 | ll-stage0 | `scripts/stage0_audit.py` | COMPLETED | 00:00:42 | 0.012 | not recorded | logs/slurm-ll-stage0-86270.out |
 | 86271 | ll-stage0 | `scripts/stage0_audit.py` | COMPLETED | 00:00:26 | 0.007 | 8.66 | logs/slurm-ll-stage0-86271.out |
 | 86279 | ll-extract1 | `scripts/stage1_extract.py` | COMPLETED | 00:00:48 | 0.013 | 3.24 | logs/slurm-ll-extract1-86279.out |
@@ -14,7 +14,9 @@ GPU budget 16 GPU-h; used **0.82 GPU-h** over 11 Slurm jobs (partition B300q, 1 
 | 86291 | ll-test4-wd | `scripts/stage4_test.py weekday 300` | COMPLETED | 00:04:12 | 0.070 | 3.74 | logs/slurm-ll-test4-wd-86291.out |
 | 86296 | ll-test4-mo | `scripts/stage4_test.py month 300` | COMPLETED | 00:10:24 | 0.173 | 4.18 | logs/slurm-ll-test4-mo-86296.out |
 | 86305 | ll-test4-sy | `scripts/stage4_test.py symbol 300` | COMPLETED | 00:11:54 | 0.198 | 4.40 | logs/slurm-ll-test4-sy-86305.out |
-| 86317 | ll-test4-in | `scripts/stage4_test.py integer 300` | RUNNING | 00:07:07 | 0.119 | not recorded | logs/slurm-ll-test4-in-86317.out |
+| 86317 | ll-test4-in | `scripts/stage4_test.py integer 300` | COMPLETED | 00:24:55 | 0.415 | 5.15 | logs/slurm-ll-test4-in-86317.out |
+| 86321 | ll-align6-wd | `scripts/stage6_causal.py weekday 300` | COMPLETED | 00:12:48 | 0.213 | 3.74 | logs/slurm-ll-align6-wd-86321.out |
+| 86326 | ll-align6-mo | `scripts/stage6_causal.py month 300` | COMPLETED | 00:21:24 | 0.357 | 4.18 | logs/slurm-ll-align6-mo-86326.out |
 
 ## CPU steps (login node, no GPU; ≤16 threads each)
 

@@ -21,13 +21,13 @@ case "${1:-help}" in
     case "$2" in
       0) $SB scripts/stage0_audit.py && $PY scripts/write_model_audit.py ;;
       1) $PY scripts/stage1_build_data.py && sbatch --wait --job-name=ll-extract1 scripts/slurm/gpu_job.sbatch scripts/stage1_extract.py ;;
-      2) $PY scripts/stage2_probes.py && $PY scripts/analyze_stage2.py ;;
+      2) $PY scripts/stage2_probes.py && $PY scripts/stage2_implicit_readout.py && $PY scripts/analyze_stage2.py ;;
       3) $PY scripts/stage3_editors.py && $PY scripts/analyze_stage3.py ;;
       4) sbatch --wait --job-name=ll-calib4 scripts/slurm/gpu_job.sbatch scripts/stage4_calibrate.py
          sbatch --wait --job-name=ll-ext4 scripts/slurm/gpu_job.sbatch scripts/stage4_extract_train.py
          $PY scripts/stage4_fit.py weekday month symbol integer
          for d in weekday month symbol integer; do sbatch --wait --job-name=ll-test4-$d scripts/slurm/gpu_job.sbatch scripts/stage4_test.py $d 300; done
-         $PY scripts/analyze_stage4.py ;;
+         $PY scripts/analyze_stage4.py && $PY scripts/analyze_failure_types.py ;;
       5) $PY scripts/stage5_geometry.py ;;
       6) $PY scripts/stage6_build_corpus.py
          sbatch --wait --job-name=ll-ext6 scripts/slurm/gpu_job.sbatch scripts/stage6_extract.py
@@ -37,8 +37,8 @@ case "${1:-help}" in
       *) echo "unknown stage $2"; exit 1 ;;
     esac ;;
   analyze)
-    $PY scripts/analyze_stage2.py; $PY scripts/analyze_stage3.py; $PY scripts/analyze_stage4.py; $PY scripts/analyze_stage56.py
-    $PY scripts/write_model_audit.py ;;
+    $PY scripts/analyze_stage2.py; $PY scripts/analyze_stage3.py; $PY scripts/analyze_stage4.py; $PY scripts/analyze_failure_types.py
+    $PY scripts/analyze_stage56.py; $PY scripts/write_model_audit.py; $PY scripts/write_run_log.py ;;
   budget) $PY scripts/budget.py ;;
   *) sed -n 2,7p "$0" ;;
 esac

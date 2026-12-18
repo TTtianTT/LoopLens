@@ -1,0 +1,111 @@
+ok
+ok
+     domain              condition      site  ... local_fail  delta_norm  delta_cos
+0   weekday         clean_original         -  ...        NaN         NaN        NaN
+1   weekday   clean_counterfactual         -  ...        NaN         NaN        NaN
+2   weekday      eligible_coverage         -  ...        NaN         NaN        NaN
+91  weekday  suffix_multipos_patch  it1_post  ...        NaN         NaN        NaN
+92  weekday  suffix_multipos_patch  it2_post  ...        NaN         NaN        NaN
+0     month         clean_original         -  ...        NaN         NaN        NaN
+1     month   clean_counterfactual         -  ...        NaN         NaN        NaN
+2     month      eligible_coverage         -  ...        NaN         NaN        NaN
+91    month  suffix_multipos_patch  it1_post  ...        NaN         NaN        NaN
+92    month  suffix_multipos_patch  it2_post  ...        NaN         NaN        NaN
+0    symbol         clean_original         -  ...        NaN         NaN        NaN
+1    symbol   clean_counterfactual         -  ...        NaN         NaN        NaN
+2    symbol      eligible_coverage         -  ...        NaN         NaN        NaN
+91   symbol  suffix_multipos_patch  it1_post  ...        NaN         NaN        NaN
+92   symbol  suffix_multipos_patch  it2_post  ...        NaN         NaN        NaN
+0   integer         clean_original         -  ...        NaN         NaN        NaN
+1   integer   clean_counterfactual         -  ...        NaN         NaN        NaN
+2   integer      eligible_coverage         -  ...        NaN         NaN        NaN
+91  integer  suffix_multipos_patch  it1_post  ...        NaN         NaN        NaN
+92  integer  suffix_multipos_patch  it2_post  ...        NaN         NaN        NaN
+
+[20 rows x 19 columns]
+                            success_  T1_local_ok_output_unchanged  T2_local_fail  T4_model_cannot_lookup
+domain  kind          grp                                                                                
+integer direct        L12       91.8                           6.6            1.6                    15.7
+                      post      83.8                          10.3            5.9                    15.7
+        full_patch    L12       98.0                           2.0            0.0                    15.7
+                      post      96.4                           3.6            0.0                    15.7
+        native        L12       95.5                           4.5            0.0                    15.7
+                      post      93.6                           6.4            0.0                    15.7
+        stage1_native L12       90.2                           6.5            3.4                    15.7
+                      post      68.6                           3.1           28.3                    15.7
+month   direct        L12       94.3                           4.5            1.2                     0.0
+                      post      81.5                           7.2           11.3                     0.0
+        full_patch    L12      100.0                           0.0            0.0                     0.0
+                      post      99.9                           0.1            0.0                     0.0
+        native        L12       99.4                           0.6            0.0                     0.0
+                      post      99.0                           1.0            0.0                     0.0
+        stage1_native L12       94.3                           5.5            0.2                     0.0
+                      post      65.8                          11.4           22.8                     0.0
+symbol  direct        L12       94.5                           2.8            2.7                     0.6
+                      post      85.3                           6.7            8.0                     0.6
+        full_patch    L12       99.8                           0.2            0.0                     0.6
+                      post      99.1                           0.9            0.0                     0.6
+        native        L12       99.3                           0.7            0.0                     0.6
+                      post      98.7                           1.3            0.0                     0.6
+        stage1_native L12       85.3                           6.1            8.5                     0.6
+                      post      42.2                           8.6           49.2                     0.6
+weekday direct        L12       75.2                          10.9           13.9                     0.0
+                      post      64.3                           8.3           27.4                     0.0
+        full_patch    L12      100.0                           0.0            0.0                     0.0
+                      post      99.9                           0.1            0.0                     0.0
+        native        L12       94.0                           3.1            2.9                     0.0
+                      post      96.6                           2.7            0.7                     0.0
+        stage1_native L12       92.9                           7.1            0.0                     0.0
+                      post      37.2                           6.4           56.4                     0.0
+                             decoded_first  decoded_final  T3_overwritten  recovered_later
+domain  kind       position                                                               
+integer direct     last               88.0           94.4             0.3              6.7
+                   qpos               83.0           95.8             0.9             13.7
+        full_patch last               99.9          100.0             0.0              0.1
+                   qpos              100.0          100.0             0.0              0.0
+        native     last               99.9          100.0             0.0              0.1
+                   qpos              100.0          100.0             0.0              0.0
+month   direct     last               85.3           87.7             1.6              4.0
+                   qpos               84.6           90.2             0.2              5.9
+        full_patch last              100.0          100.0             0.0              0.0
+                   qpos              100.0          100.0             0.0              0.0
+        native     last              100.0          100.0             0.0              0.0
+                   qpos              100.0          100.0             0.0              0.0
+symbol  direct     last               79.9           90.3             0.5             10.8
+                   qpos               88.1           91.7             1.0              4.6
+        full_patch last               98.9          100.0             0.0              1.1
+                   qpos              100.0          100.0             0.0              0.0
+        native     last               98.6          100.0             0.0              1.4
+                   qpos              100.0          100.0             0.0              0.0
+weekday direct     last               60.2           65.3             3.2              8.4
+                   qpos               63.0           72.0             1.7             10.7
+        full_patch last               98.4          100.0             0.0              1.6
+                   qpos              100.0          100.0             0.0              0.0
+        native     last               93.1           97.7             0.2              4.8
+                   qpos               98.7           98.8             0.4              0.5
+ok
+wrote MODEL_AUDIT.md
+# Pilot v1 run log
+
+GPU budget 16 GPU-h; used **1.69 GPU-h** over 13 Slurm jobs (partition B300q, 1 GPU each; from `sacct`, `scripts/budget.py`).
+
+| job | name | command | state | wall | GPU-h | peak GPU mem (GB) | log |
+|---|---|---|---|---|---|---|---|
+| 86267 | looplens-fg | foreground srun attempt (hung at task launch, cancelled) | CANCELLED by 2006 | 00:10:07 | 0.169 | not recorded | — |
+| 86270 | ll-stage0 | `scripts/stage0_audit.py` | COMPLETED | 00:00:42 | 0.012 | not recorded | logs/slurm-ll-stage0-86270.out |
+| 86271 | ll-stage0 | `scripts/stage0_audit.py` | COMPLETED | 00:00:26 | 0.007 | 8.66 | logs/slurm-ll-stage0-86271.out |
+| 86279 | ll-extract1 | `scripts/stage1_extract.py` | COMPLETED | 00:00:48 | 0.013 | 3.24 | logs/slurm-ll-extract1-86279.out |
+| 86288 | ll-calib4 | `scripts/stage4_calibrate.py` | COMPLETED | 00:01:46 | 0.029 | not recorded | logs/slurm-ll-calib4-86288.out |
+| 86289 | ll-ext4 | `scripts/stage4_extract_train.py` | COMPLETED | 00:01:11 | 0.020 | not recorded | logs/slurm-ll-ext4-86289.out |
+| 86290 | ll-ext6 | `scripts/stage6_extract.py` | COMPLETED | 00:00:33 | 0.009 | not recorded | logs/slurm-ll-ext6-86290.out |
+| 86291 | ll-test4-wd | `scripts/stage4_test.py weekday 300` | COMPLETED | 00:04:12 | 0.070 | 3.74 | logs/slurm-ll-test4-wd-86291.out |
+| 86296 | ll-test4-mo | `scripts/stage4_test.py month 300` | COMPLETED | 00:10:24 | 0.173 | 4.18 | logs/slurm-ll-test4-mo-86296.out |
+| 86305 | ll-test4-sy | `scripts/stage4_test.py symbol 300` | COMPLETED | 00:11:54 | 0.198 | 4.40 | logs/slurm-ll-test4-sy-86305.out |
+| 86317 | ll-test4-in | `scripts/stage4_test.py integer 300` | COMPLETED | 00:24:55 | 0.415 | 5.15 | logs/slurm-ll-test4-in-86317.out |
+| 86321 | ll-align6-wd | `scripts/stage6_causal.py weekday 300` | COMPLETED | 00:12:48 | 0.213 | 3.74 | logs/slurm-ll-align6-wd-86321.out |
+| 86326 | ll-align6-mo | `scripts/stage6_causal.py month 300` | COMPLETED | 00:21:24 | 0.357 | 4.18 | logs/slurm-ll-align6-mo-86326.out |
+
+## CPU steps (login node, no GPU; ≤16 threads each)
+
+| step | command | log |
+|---|---|---|

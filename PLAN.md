@@ -72,6 +72,18 @@ Pre-specified decisions (fixed before seeing test results):
 ## 6. Budget (cap 16 GPU-hours)
 
 Pre-smoke estimate: total ≤ 4 GPU-h (1.4B model, ×4 loops, short prompts). Updated after smoke test — see `results/pilot_v1/budget.json`.
+
+**Actual (2026-12-18, end of Pilot v1): 1.69 GPU-h over 13 Slurm jobs** (incl. 0.17 GPU-h lost to a hung foreground `srun`,
+after which all GPU work went through `sbatch`). Per-job ledger: `results/pilot_v1/RUN_LOG.md`, `results/pilot_v1/budget.json`.
+
+## 6b. Deviations from this plan (recorded after the fact)
+
+* Bootstrap clustering for Stages 2–3 uses **test scenes** (nested in template families) instead of template families; with only
+  8 unseen test families per domain, family-clustered CIs of native−direct are reported alongside as a sensitivity check (≈1.6× wider).
+* Stage 3 λ grid {1e-4…1}: a wider grid up to 100 (seed 42, weekday+month) never selected λ > 1 and changed no result.
+* Stage 3/4 editors and readers were fitted for post-norm and layer-12 sites only; P2 editors and layers 6/18/24 editors: NOT RUN.
+* Stage 6 causal alignment (condition 8) run for weekday and month only (P4 for integer/symbol: NOT RUN).
+* Added after seeing Stage 2 results (exploratory): per-loop lm_head readout for implicit prompts; Stage 4 failure taxonomy script.
 Hard rules: one B300 at a time unless two independent jobs; every job writes resumable shards; GPU-hours from `sacct`.
 
 ## 7. Outputs

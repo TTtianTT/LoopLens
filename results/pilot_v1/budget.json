@@ -1,7 +1,7 @@
 {
  "budget_gpu_hours": 16,
- "used_gpu_hours": 0.819,
- "n_jobs": 11,
+ "used_gpu_hours": 1.686,
+ "n_jobs": 13,
  "jobs": [
   {
    "job": "86267",
@@ -116,13 +116,35 @@
   {
    "job": "86317",
    "name": "ll-test4-in",
-   "state": "RUNNING",
-   "elapsed": "00:07:07",
+   "state": "COMPLETED",
+   "elapsed": "00:24:55",
    "gpus": 1,
-   "gpu_hours": 0.1186,
+   "gpu_hours": 0.4153,
    "node": "node01",
    "start": "2026-12-18T12:05:01",
-   "end": "Unknown"
+   "end": "2026-12-18T12:29:56"
+  },
+  {
+   "job": "86321",
+   "name": "ll-align6-wd",
+   "state": "COMPLETED",
+   "elapsed": "00:12:48",
+   "gpus": 1,
+   "gpu_hours": 0.2133,
+   "node": "node01",
+   "start": "2026-12-18T12:27:11",
+   "end": "2026-12-18T12:39:59"
+  },
+  {
+   "job": "86326",
+   "name": "ll-align6-mo",
+   "state": "COMPLETED",
+   "elapsed": "00:21:24",
+   "gpus": 1,
+   "gpu_hours": 0.3567,
+   "node": "node01",
+   "start": "2026-12-18T12:30:42",
+   "end": "2026-12-18T12:52:06"
   }
  ],
  "note": "includes job 86267 (foreground srun that hung at task launch, cancelled after ~10 min)"

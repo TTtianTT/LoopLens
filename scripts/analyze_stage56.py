@@ -201,7 +201,8 @@ def causal_alignment():
         dr = dr[["world", "query", "site", "src_site", "success"]].rename(columns={"success": "direct"})
         for cond, g in al.groupby("condition"):
             m = g.merge(dr, on=["world", "query", "site", "src_site"]).merge(nat, on=["world", "query", "site"])
-            for grp, gg in m.groupby(m.site.str.endswith("post").map({True: "post", False: "L12"})):
+            mp = m[~m.site.str.startswith("it4")]  # loop-4 sites are terminal controls: never pooled with loops 1-3
+            for grp, gg in mp.groupby(mp.site.str.endswith("post").map({True: "post", False: "L12"})):
                 e = paired_diff(gg.success.astype(float).values, gg.direct.astype(float).values, gg.world.values)
                 a, b, n = gg.success.mean(), gg.direct.mean(), gg.native.mean()
                 out.append(dict(domain=d, group=grp, condition=cond, aligned=a, direct=b, native=n, aligned_minus_direct=e[0],
@@ -218,51 +219,58 @@ def causal_alignment():
 
 
 def fig3(agg, C):
+    """Bars coloured by ROLE (native / direct / aligned / control); method identity on the x axis."""
     import matplotlib.pyplot as plt
     P.setup()
-    cols = [("native", "native", P.ROLE["native"]), ("direct", "direct", P.ROLE["direct"]),
-            ("aligned A4 (Procrustes)", "A4", P.ROLE["aligned"]), ("aligned A5 (ridge)", "A5", "#008a17"),
-            ("norm-matched direct (A4)", "nm", P.CONTROL), ("shuffled-pair A4", "shuf", "#cfcfcf")]
-    panels = []
-    for d in ["weekday", "month"]:
-        for grp in ["post", "L12"]:
-            panels.append(("Stage 3 (reader)", d, grp))
+    M = [("native", "native", P.ROLE["native"]), ("direct", "direct", P.ROLE["direct"]),
+         ("A1 centre", "A1", P.ROLE["aligned"]), ("A2 scale", "A2", P.ROLE["aligned"]), ("A4 Procrustes", "A4", P.ROLE["aligned"]),
+         ("A5 ridge", "A5", P.ROLE["aligned"]), ("A6 low-rank", "A6best", P.ROLE["aligned"]),
+         ("norm-matched direct", "nm", P.CONTROL), ("shuffled-pair A4", "shuf", P.CONTROL)]
+    panels = [("Stage-1 sentences · reader", d, g) for d in ["weekday", "month"] for g in ["post", "L12"]]
     if len(C):
-        for d in ["weekday", "month"]:
-            for grp in ["post", "L12"]:
-                panels.append(("Stage 4 (causal)", d, grp))
-    n = len(panels)
-    fig, axes = plt.subplots(2, n // 2, figsize=(2.3 * n // 2 + 1, 5.4), squeeze=False, sharey=True)
+        panels += [("codebook · causal", d, g) for d in ["weekday", "month"] for g in ["post", "L12"]]
+    ncol = 4
+    nrow = (len(panels) + ncol - 1) // ncol
+    fig, axes = plt.subplots(nrow, ncol, figsize=(11, 3.1 * nrow), squeeze=False, sharey=True)
     for k, (src, d, grp) in enumerate(panels):
-        ax = axes[k // (n // 2), k % (n // 2)]
-        vals = []
-        if src.startswith("Stage 3"):
+        ax = axes[k // ncol, k % ncol]
+        if src.startswith("Stage-1"):
             a = agg[(agg.domain == d) & (agg.group == grp)].set_index("method")
             if a.empty:
-                continue
-            vals = [a.loc["A4", "edit_native"], a.loc["A4", "edit_direct"], a.loc["A4", "edit_aligned"], a.loc["A5", "edit_aligned"],
-                    a.loc["A4", "edit_normmatched_direct"], a.loc["shuf_A4", "edit_aligned"]]
+                ax.set_axis_off(); continue
+            vals = [a.loc["A4", "edit_native"], a.loc["A4", "edit_direct"]] + [a.loc[m, "edit_aligned"] for m in ["A1", "A2", "A4", "A5", "A6best"]] + \
+                   [a.loc["A4", "edit_normmatched_direct"], a.loc["shuf_A4", "edit_aligned"]]
         else:
             c = C[(C.domain == d) & (C.group == grp)].set_index("condition")
             if c.empty:
-                continue
-            vals = [c.loc["aligned_A4", "native"], c.loc["aligned_A4", "direct"], c.loc["aligned_A4", "aligned"],
-                    c.loc["aligned_A5", "aligned"], c.loc["normmatched_direct_A4", "aligned"], c.loc["aligned_shuf_A4", "aligned"]]
+                ax.text(0.5, 0.5, "NOT RUN", ha="center", va="center", transform=ax.transAxes, color=P.INK2); ax.set_axis_off(); continue
+            vals = [c.loc["aligned_A4", "native"], c.loc["aligned_A4", "direct"]] + \
+                   [c.loc["aligned_" + m, "aligned"] for m in ["A1", "A2", "A4", "A5", "A6best"]] + \
+                   [c.loc["normmatched_direct_A4", "aligned"], c.loc["aligned_shuf_A4", "aligned"]]
         x = np.arange(len(vals))
-        ax.bar(x, np.array(vals) * 100, color=[c[2] for c in cols], width=0.72, edgecolor="white", linewidth=1)
+        ax.bar(x, np.array(vals) * 100, color=[m[2] for m in M], width=0.72, edgecolor="white", linewidth=1)
         for xi, v in zip(x, vals):
             ax.text(xi, v * 100 + 1.5, f"{v * 100:.0f}", ha="center", va="bottom", fontsize=6.5, color=P.INK)
-        ax.set_xticks([])
+        ax.axhline(vals[1] * 100, color=P.ROLE["direct"], lw=0.8, ls=":")
+        ax.set_xticks(x)
+        ax.set_xticklabels([m[0] for m in M], rotation=60, ha="right", fontsize=6.5)
         ax.set_ylim(0, 112)
         ax.grid(axis="y")
-        ax.set_title(f"{src}\n{d} · {'post-norm' if grp == 'post' else 'layer 12'}", loc="left", fontsize=7.5)
-    axes[0, 0].set_ylabel("edit success %")
-    axes[1, 0].set_ylabel("edit success %")
+        ax.set_title(f"{src}\n{d} · {'post-norm' if grp == 'post' else 'layer 12'} (loops 1–3 pooled)" if src.startswith("code")
+                     else f"{src}\n{d} · {'post-norm' if grp == 'post' else 'layer 12'}", loc="left", fontsize=7.5)
+    for r in range(nrow):
+        axes[r, 0].set_ylabel("edit success %")
     from matplotlib.patches import Patch
-    fig.legend(handles=[Patch(color=c[2], label=c[0]) for c in cols], loc="lower center", ncol=6, frameon=False, fontsize=7)
-    fig.suptitle("Fig. 3  Native vs direct vs WikiText-aligned editing (cross-loop pairs pooled; rank N−1)", x=0.01, ha="left", fontsize=9)
-    fig.tight_layout(rect=(0, 0.06, 1, 1))
+    fig.legend(handles=[Patch(color=P.ROLE["native"], label="native editor"), Patch(color=P.ROLE["direct"], label="direct transfer"),
+                        Patch(color=P.ROLE["aligned"], label="WikiText-aligned transfer"), Patch(color=P.CONTROL, label="control")],
+               loc="lower center", ncol=4, frameon=False, fontsize=7.5)
+    fig.suptitle("Fig. 3  Native vs direct vs task-independent aligned editing (rank N−1; cross-loop pairs pooled; dotted = direct)",
+                 x=0.01, ha="left", fontsize=9)
+    fig.tight_layout(rect=(0, 0.04, 1, 1))
     P.save(fig, ROOT / "figures/fig3_native_direct_aligned")
+    import shutil
+    for ext in ("pdf", "png"):
+        shutil.copy(ROOT / f"figures/fig3_native_direct_aligned.{ext}", S6 / f"native_direct_aligned.{ext}")
 
 
 def main():
