@@ -1,0 +1,2 @@
+Fetching 10 files:   0%|          | 0/10 [00:00<?, ?it/s]Fetching 10 files:  10%|█         | 1/10 [00:00<00:06,  1.29it/s]Fetching 10 files:  70%|███████   | 7/10 [00:00<00:00,  9.54it/s]Fetching 10 files:  90%|█████████ | 9/10 [00:20<00:00,  9.54it/s]Fetching 10 files: 100%|██████████| 10/10 [00:30<00:00,  3.87s/it]Fetching 10 files: 100%|██████████| 10/10 [00:30<00:00,  3.02s/it]
+DONE /dataset1/zailong/cache/huggingface/hub/models--ByteDance--Ouro-1.4B/snapshots/574fa66cb8bf5abdc979642d01cf2b79b16bfab1

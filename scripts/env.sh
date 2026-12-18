@@ -1,0 +1,6 @@
+# Common environment for LoopLens runs (sourced by Slurm jobs and CPU scripts).
+export HF_HOME=/dataset1/zailong/cache/huggingface
+export HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 HF_HUB_DISABLE_TELEMETRY=1
+export OMP_NUM_THREADS=${OMP_NUM_THREADS:-8} OPENBLAS_NUM_THREADS=${OMP_NUM_THREADS:-8} MKL_NUM_THREADS=${OMP_NUM_THREADS:-8}
+export TOKENIZERS_PARALLELISM=false PYTHONUNBUFFERED=1
+export PYTHONPATH="$(pwd)/src${PYTHONPATH:+:$PYTHONPATH}"

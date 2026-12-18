@@ -1,0 +1,11 @@
+.venv/
+cache/
+__pycache__/
+*.pyc
+.pytest_cache/
+*.npy
+*.npz
+*.pt
+*.safetensors
+data/raw/
+logs/srun_*.log
